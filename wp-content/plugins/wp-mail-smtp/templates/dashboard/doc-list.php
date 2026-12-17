@@ -4,7 +4,7 @@
  *
  * @since 4.10.0
  *
- * @var array $links Documentation links: each item has `label` and `url`.
+ * @var array $links Documentation links: each item has `label` and `url`, and optionally `id` (sent as the `doc` property), `feature` and `control`.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,10 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 			continue;
 		}
 		?>
-		<li>
+		<li<?php echo empty( $doc_link['id'] ) ? '' : ' data-prop-doc="' . esc_attr( $doc_link['id'] ) . '"'; ?><?php echo empty( $doc_link['feature'] ) ? '' : ' data-prop-feature="' . esc_attr( $doc_link['feature'] ) . '"'; ?>>
 			<?php
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_mail_smtp_render() returns escaped HTML.
-			echo wp_mail_smtp_render( 'dashboard/doc-link', $doc_link, true );
+			wp_mail_smtp_render( 'dashboard/doc-link', $doc_link, true );
 			?>
 		</li>
 	<?php endforeach; ?>

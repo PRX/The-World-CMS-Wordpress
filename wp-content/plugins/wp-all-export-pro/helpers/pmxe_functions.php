@@ -3,6 +3,7 @@
 	// Generate standardized text links
 	if ( ! function_exists('wp_all_export_generate_link')){
 		function wp_all_export_generate_link( $text, $href ){
+			$href = \Wpae\Telemetry\Telemetry::link($href, 'export_help');
 
 			?>
 
@@ -68,6 +69,16 @@ if ( ! function_exists( 'wp_all_export_rrmdir' ) ) {
 				}
 			}
 			rmdir( $dir );
+		}
+	}
+}
+
+if ( ! function_exists( 'wp_all_export_remove_legacy_split_bundles' ) ) {
+	function wp_all_export_remove_legacy_split_bundles() {
+		$uploads = wp_upload_dir();
+		$pattern = $uploads['basedir'] . DIRECTORY_SEPARATOR . WP_ALL_EXPORT_TEMP_DIRECTORY . DIRECTORY_SEPARATOR . '*' . DIRECTORY_SEPARATOR . 'split_files';
+		foreach ( glob( $pattern, GLOB_ONLYDIR ) ?: array() as $split_dir ) {
+			wp_all_export_rrmdir( dirname( $split_dir ) );
 		}
 	}
 }

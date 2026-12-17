@@ -10,6 +10,7 @@
  * @var string $product_name   Displayed product name.
  * @var string $version        Installed plugin version.
  * @var string $license_label  License CTA label (license variant).
+ * @var string $license_control License CTA action id: 'activate_license', 'renew_license' or 'manage_license' (license variant).
  * @var string $license_url    License CTA URL (license variant).
  * @var string $license_notice What the license state means for the site, as escaped markup
  *                             (license variant).
@@ -40,17 +41,19 @@ $cta_color = $license_tone === 'error' ? 'wp-mail-smtp-btn-red' : 'wp-mail-smtp-
 
 		<?php if ( $variant === 'data' ) : ?>
 			<a href="<?php echo esc_url( $whats_new_url ); ?>" class="wpms-text-link wpms-dashboard-version__link"
-				target="_blank" rel="noopener noreferrer">
+				data-control="open_changelog" target="_blank" rel="noopener noreferrer">
 				<?php echo esc_html__( "What's New", 'wp-mail-smtp' ); ?>
 			</a>
 		<?php elseif ( $variant === 'update' ) : ?>
 			<a href="<?php echo esc_url( $update_url ); ?>"
-				class="wp-mail-smtp-btn wp-mail-smtp-btn-sm wpms-dashboard-version__cta wpms-dashboard-version__cta--update">
+				class="wp-mail-smtp-btn wp-mail-smtp-btn-sm wpms-dashboard-version__cta wpms-dashboard-version__cta--update"
+				data-control="update_plugin">
 				<?php echo esc_html__( 'Update Now', 'wp-mail-smtp' ); ?>
 			</a>
 		<?php elseif ( $variant === 'license' ) : ?>
 			<a href="<?php echo esc_url( $license_url ); ?>"
-				class="wp-mail-smtp-btn wp-mail-smtp-btn-sm <?php echo esc_attr( $cta_color ); ?> wpms-dashboard-version__cta">
+				class="wp-mail-smtp-btn wp-mail-smtp-btn-sm <?php echo esc_attr( $cta_color ); ?> wpms-dashboard-version__cta"
+				<?php echo empty( $license_control ) ? '' : 'data-control="' . esc_attr( $license_control ) . '"'; ?>>
 				<?php echo esc_html( $license_label ); ?>
 			</a>
 		<?php else : ?>
@@ -64,11 +67,7 @@ $cta_color = $license_tone === 'error' ? 'wp-mail-smtp-btn-red' : 'wp-mail-smtp-
 
 	<?php if ( $variant === 'license' && $license_notice !== '' ) : ?>
 		<p class="wpms-dashboard-version__notice">
-			<?php
-			// Built from escaped strings.
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo $license_notice;
-			?>
+			<?php echo wp_kses_post( $license_notice ); ?>
 		</p>
 	<?php endif; ?>
 </div>

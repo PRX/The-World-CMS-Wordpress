@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: User Role Editor 4.67\n"
+"Project-Id-Version: User Role Editor 4.68\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/user-role-editor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-03T05:08:59+00:00\n"
+"POT-Creation-Date: 2026-11-29T14:36:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: user-role-editor\n"
@@ -19,12 +19,12 @@ msgstr ""
 #: includes/classes/capabilities-groups-manager.php:86
 #: includes/classes/editor.php:1534
 #: includes/classes/lib.php:378
-#: includes/classes/user-role-editor.php:556
-#: includes/classes/user-role-editor.php:557
-#: includes/classes/user-role-editor.php:569
-#: includes/classes/user-role-editor.php:570
-#: includes/classes/user-role-editor.php:585
-#: includes/classes/user-role-editor.php:586
+#: includes/classes/user-role-editor.php:565
+#: includes/classes/user-role-editor.php:566
+#: includes/classes/user-role-editor.php:578
+#: includes/classes/user-role-editor.php:579
+#: includes/classes/user-role-editor.php:594
+#: includes/classes/user-role-editor.php:595
 msgid "User Role Editor"
 msgstr ""
 
@@ -44,7 +44,7 @@ msgstr ""
 msgid "Vladimir Garagulya"
 msgstr ""
 
-#: includes/classes/ajax-processor.php:250
+#: includes/classes/ajax-processor.php:255
 msgid "Can not edit user or invalid data at the users list"
 msgstr ""
 
@@ -66,7 +66,7 @@ msgid "All"
 msgstr ""
 
 #: includes/classes/capabilities-groups-manager.php:142
-#: includes/classes/user-role-editor.php:525
+#: includes/classes/user-role-editor.php:534
 #: includes/settings-template.php:22
 msgid "General"
 msgstr ""
@@ -92,7 +92,7 @@ msgid "Users"
 msgstr ""
 
 #: includes/classes/capabilities-groups-manager.php:189
-#: includes/classes/user-role-editor.php:543
+#: includes/classes/user-role-editor.php:552
 #: includes/settings-template.php:38
 msgid "Multisite"
 msgstr ""
@@ -125,7 +125,7 @@ msgstr ""
 #: includes/classes/editor.php:1166
 #: includes/classes/editor.php:1324
 #: includes/classes/editor.php:1363
-#: includes/classes/user-role-editor.php:636
+#: includes/classes/user-role-editor.php:645
 msgid "Insufficient permissions to work with User Role Editor"
 msgstr ""
 
@@ -565,129 +565,128 @@ msgstr ""
 msgid "Export"
 msgstr ""
 
-#: includes/classes/grant-roles.php:49
+#: includes/classes/grant-roles.php:204
 msgid "Invalid data at the users list"
 msgstr ""
 
-#: includes/classes/grant-roles.php:53
+#: includes/classes/grant-roles.php:208
 msgid "You can not change own user role"
 msgstr ""
 
-#: includes/classes/grant-roles.php:57
+#: includes/classes/grant-roles.php:212
 msgid "You can not edit this user"
 msgstr ""
 
-#: includes/classes/grant-roles.php:62
+#: includes/classes/grant-roles.php:217
 msgid "User does not belong to this blog"
 msgstr ""
 
-#: includes/classes/grant-roles.php:82
-#: includes/classes/grant-roles.php:163
-#: includes/classes/grant-roles.php:362
-#: includes/classes/grant-roles.php:491
+#: includes/classes/grant-roles.php:237
+#: includes/classes/grant-roles.php:318
+#: includes/classes/grant-roles.php:615
+#: includes/classes/grant-roles.php:769
 msgid "Not enough permissions"
 msgstr ""
 
 #. translators: template %d is a quantity of users to whom role was added
-#: includes/classes/grant-roles.php:112
+#: includes/classes/grant-roles.php:267
 #, php-format
 msgid "Role added to %d user(s)."
 msgstr ""
 
-#: includes/classes/grant-roles.php:115
+#: includes/classes/grant-roles.php:270
 msgid "Error: Role not added"
 msgstr ""
 
 #. translators: template %d is a quantity of users to whom role was added
-#: includes/classes/grant-roles.php:196
+#: includes/classes/grant-roles.php:351
 #, php-format
 msgid "Role revoked from %d user(s)."
 msgstr ""
 
-#: includes/classes/grant-roles.php:199
+#: includes/classes/grant-roles.php:354
 msgid "Error: Role not revoked"
 msgstr ""
 
-#: includes/classes/grant-roles.php:248
+#: includes/classes/grant-roles.php:440
 msgid "Invalid user roles data"
 msgstr ""
 
-#: includes/classes/grant-roles.php:257
+#: includes/classes/grant-roles.php:449
 msgid "User role is not allowed"
 msgstr ""
 
-#: includes/classes/grant-roles.php:263
+#: includes/classes/grant-roles.php:455
 msgid "Target role contains capabilities you are not allowed to assign."
 msgstr ""
 
-#: includes/classes/grant-roles.php:376
-msgid "Primary role"
+#. translators: %s is the comma separated list of role names which were not assigned
+#: includes/classes/grant-roles.php:520
+#: includes/classes/user-other-roles.php:477
+#, php-format
+msgid "These roles are not assigned, as you are not allowed to grant them: %s."
 msgstr ""
 
-#: includes/classes/grant-roles.php:391
-msgid "Other roles"
-msgstr ""
-
-#: includes/classes/grant-roles.php:401
+#: includes/classes/grant-roles.php:670
 msgid "Roles were granted to users successfully"
 msgstr ""
 
-#: includes/classes/grant-roles.php:439
+#: includes/classes/grant-roles.php:712
 msgid "Primary Role: "
 msgstr ""
 
-#: includes/classes/grant-roles.php:445
+#: includes/classes/grant-roles.php:718
 #: includes/classes/user-view.php:98
 msgid "&mdash; No role for this site &mdash;"
 msgstr ""
 
-#: includes/classes/grant-roles.php:460
+#: includes/classes/grant-roles.php:738
 msgid "Other Roles: "
 msgstr ""
 
-#: includes/classes/grant-roles.php:531
+#: includes/classes/grant-roles.php:817
 msgid "Grant Roles"
 msgstr ""
 
-#: includes/classes/grant-roles.php:533
-#: includes/classes/grant-roles.php:535
+#: includes/classes/grant-roles.php:819
+#: includes/classes/grant-roles.php:821
 msgid "Add role&hellip;"
 msgstr ""
 
-#: includes/classes/grant-roles.php:539
+#: includes/classes/grant-roles.php:825
 msgid "Add"
 msgstr ""
 
-#: includes/classes/grant-roles.php:541
-#: includes/classes/grant-roles.php:543
+#: includes/classes/grant-roles.php:827
+#: includes/classes/grant-roles.php:829
 msgid "Revoke role&hellip;"
 msgstr ""
 
-#: includes/classes/grant-roles.php:547
+#: includes/classes/grant-roles.php:833
 msgid "Revoke"
 msgstr ""
 
-#: includes/classes/grant-roles.php:576
+#: includes/classes/grant-roles.php:862
 msgid "Grant roles to selected users"
 msgstr ""
 
-#: includes/classes/grant-roles.php:577
+#: includes/classes/grant-roles.php:863
 msgid "Select users to which you wish to grant roles!"
 msgstr ""
 
-#: includes/classes/grant-roles.php:578
+#: includes/classes/grant-roles.php:864
 msgid "Select role(s) which you wish to grant!"
 msgstr ""
 
-#: includes/classes/grant-roles.php:579
+#: includes/classes/grant-roles.php:865
 msgid "Select role first!"
 msgstr ""
 
-#: includes/classes/grant-roles.php:580
+#: includes/classes/grant-roles.php:866
 msgid "Select users to which you wish to add role!"
 msgstr ""
 
-#: includes/classes/grant-roles.php:581
+#: includes/classes/grant-roles.php:867
 msgid "Select users from which you wish revoke role!"
 msgstr ""
 
@@ -708,7 +707,7 @@ msgid "Plugin download"
 msgstr ""
 
 #: includes/classes/lib.php:384
-#: includes/classes/user-role-editor.php:502
+#: includes/classes/user-role-editor.php:511
 msgid "Changelog"
 msgstr ""
 
@@ -763,39 +762,39 @@ msgid "Capability name (ID): "
 msgstr ""
 
 #: includes/classes/role-view.php:302
-#: includes/classes/user-role-editor.php:730
+#: includes/classes/user-role-editor.php:739
 msgid "Update"
 msgstr ""
 
 #: includes/classes/role-view.php:314
-#: includes/classes/user-role-editor.php:737
+#: includes/classes/user-role-editor.php:746
 msgid "Add Role"
 msgstr ""
 
 #: includes/classes/role-view.php:318
-#: includes/classes/user-role-editor.php:733
-#: includes/classes/user-role-editor.php:738
+#: includes/classes/user-role-editor.php:742
+#: includes/classes/user-role-editor.php:747
 msgid "Rename Role"
 msgstr ""
 
 #: includes/classes/role-view.php:324
-#: includes/classes/user-role-editor.php:742
+#: includes/classes/user-role-editor.php:751
 msgid "Add Capability"
 msgstr ""
 
 #: includes/classes/role-view.php:332
-#: includes/classes/user-role-editor.php:739
+#: includes/classes/user-role-editor.php:748
 msgid "Delete Role"
 msgstr ""
 
 #: includes/classes/role-view.php:341
-#: includes/classes/user-role-editor.php:743
-#: includes/classes/user-role-editor.php:746
+#: includes/classes/user-role-editor.php:752
+#: includes/classes/user-role-editor.php:755
 msgid "Delete Capability"
 msgstr ""
 
 #: includes/classes/role-view.php:347
-#: includes/classes/user-role-editor.php:744
+#: includes/classes/user-role-editor.php:753
 msgid "Default Role"
 msgstr ""
 
@@ -979,7 +978,7 @@ msgid "Reset Roles to its original state"
 msgstr ""
 
 #: includes/classes/tools.php:41
-#: includes/classes/user-role-editor.php:779
+#: includes/classes/user-role-editor.php:788
 msgid "Reset"
 msgstr ""
 
@@ -987,150 +986,150 @@ msgstr ""
 msgid "Tools: Reset: User Roles were initialized"
 msgstr ""
 
-#: includes/classes/user-other-roles.php:128
-#: includes/classes/user-other-roles.php:267
+#: includes/classes/user-other-roles.php:130
+#: includes/classes/user-other-roles.php:269
 msgid "Other Roles"
 msgstr ""
 
-#: includes/classes/user-other-roles.php:129
+#: includes/classes/user-other-roles.php:131
 msgid "Select additional roles for this user"
 msgstr ""
 
 #. translators: placeholder %s is replaced by denied user capability id string value
-#: includes/classes/user-other-roles.php:231
+#: includes/classes/user-other-roles.php:233
 #, php-format
 msgid "Denied: %s"
 msgstr ""
 
-#: includes/classes/user-other-roles.php:246
-#: includes/classes/user-role-editor.php:369
+#: includes/classes/user-other-roles.php:248
+#: includes/classes/user-role-editor.php:378
 msgid "Capabilities"
 msgstr ""
 
-#: includes/classes/user-other-roles.php:253
+#: includes/classes/user-other-roles.php:255
 msgid "Edit"
 msgstr ""
 
-#: includes/classes/user-other-roles.php:322
+#: includes/classes/user-other-roles.php:331
 msgid "Additional Capabilities"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:260
+#: includes/classes/user-role-editor.php:269
 msgid "Change role for users without role"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:261
+#: includes/classes/user-role-editor.php:270
 msgid "To:"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:262
+#: includes/classes/user-role-editor.php:271
 msgid "No rights"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:263
+#: includes/classes/user-role-editor.php:272
 msgid "Provide new role"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:341
-#: includes/classes/user-role-editor.php:343
+#: includes/classes/user-role-editor.php:350
+#: includes/classes/user-role-editor.php:352
 msgid "You do not have permission to edit this user."
 msgstr ""
 
-#: includes/classes/user-role-editor.php:477
-#: includes/classes/user-role-editor.php:489
+#: includes/classes/user-role-editor.php:486
+#: includes/classes/user-role-editor.php:498
 msgid "Settings"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:531
+#: includes/classes/user-role-editor.php:540
 #: includes/settings-template.php:28
 msgid "Additional Modules"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:537
+#: includes/classes/user-role-editor.php:546
 #: includes/settings-template.php:33
 msgid "Default Roles"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:602
+#: includes/classes/user-role-editor.php:611
 msgid "You do not have sufficient permissions to manage options for User Role Editor."
 msgstr ""
 
-#: includes/classes/user-role-editor.php:727
-#: includes/classes/user-role-editor.php:776
+#: includes/classes/user-role-editor.php:736
+#: includes/classes/user-role-editor.php:785
 msgid "Confirm"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:728
-#: includes/classes/user-role-editor.php:777
+#: includes/classes/user-role-editor.php:737
+#: includes/classes/user-role-editor.php:786
 msgid "Yes"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:729
-#: includes/classes/user-role-editor.php:778
+#: includes/classes/user-role-editor.php:738
+#: includes/classes/user-role-editor.php:787
 msgid "No"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:731
+#: includes/classes/user-role-editor.php:740
 msgid "Please confirm permissions update"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:732
+#: includes/classes/user-role-editor.php:741
 msgid "Add New Role"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:734
+#: includes/classes/user-role-editor.php:743
 msgid " Role name (ID) can not be empty!"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:735
+#: includes/classes/user-role-editor.php:744
 msgid " Role name (ID) must contain latin characters, digits, hyphens or underscore only!"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:736
+#: includes/classes/user-role-editor.php:745
 msgid " WordPress does not support numeric Role name (ID). Add latin characters to it."
 msgstr ""
 
-#: includes/classes/user-role-editor.php:740
+#: includes/classes/user-role-editor.php:749
 msgid "Please select at least one role to delete"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:741
+#: includes/classes/user-role-editor.php:750
 msgid "Cancel"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:745
+#: includes/classes/user-role-editor.php:754
 msgid "Set New Default Role"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:747
+#: includes/classes/user-role-editor.php:756
 msgid "Warning! Be careful - removing critical capability could crash some plugin or other custom code"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:748
+#: includes/classes/user-role-editor.php:757
 msgid " Capability name (ID) can not be empty!"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:749
+#: includes/classes/user-role-editor.php:758
 msgid " Capability name (ID) must contain latin characters, digits, hyphens or underscore only!"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:780
+#: includes/classes/user-role-editor.php:789
 msgid "DANGER!"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:781
+#: includes/classes/user-role-editor.php:790
 msgid " Resetting will restore default user roles and capabilities from WordPress core."
 msgstr ""
 
-#: includes/classes/user-role-editor.php:782
+#: includes/classes/user-role-editor.php:791
 msgid "If any plugins (such as WooCommerce, S2Member and many others) have changed user roles and capabilities during installation, all those changes will be LOST!"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:783
+#: includes/classes/user-role-editor.php:792
 msgid "For more information on how to undo undesired changes and restore plugin capabilities go to"
 msgstr ""
 
-#: includes/classes/user-role-editor.php:785
+#: includes/classes/user-role-editor.php:794
 msgid "Continue?"
 msgstr ""
 
@@ -1174,27 +1173,27 @@ msgstr ""
 msgid "Working..."
 msgstr ""
 
-#: includes/classes/view.php:323
+#: includes/classes/view.php:324
 msgid "Group"
 msgstr ""
 
-#: includes/classes/view.php:323
+#: includes/classes/view.php:324
 msgid "Total"
 msgstr ""
 
-#: includes/classes/view.php:323
+#: includes/classes/view.php:324
 msgid "Granted"
 msgstr ""
 
-#: includes/classes/view.php:336
+#: includes/classes/view.php:337
 msgid "Quick filter:"
 msgstr ""
 
-#: includes/classes/view.php:339
+#: includes/classes/view.php:340
 msgid "Granted Only"
 msgstr ""
 
-#: includes/classes/view.php:342
+#: includes/classes/view.php:343
 msgid "Columns:"
 msgstr ""
 

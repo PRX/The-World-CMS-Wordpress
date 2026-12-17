@@ -3,7 +3,7 @@
 Plugin Name: WP All Export Pro
 Plugin URI: http://www.wpallimport.com/export/
 Description: Export any post type to a CSV or XML file. Edit the exported data, and then re-import it later using WP All Import.
-Version: 2.0.2
+Version: 2.2.0
 Author: Soflyy
 */
 
@@ -46,7 +46,7 @@ if (class_exists('PMXE_Plugin') and PMXE_EDITION == "free") {
      */
     define('PMXE_PREFIX', 'pmxe_');
 
-    define('PMXE_VERSION', '2.0.2');
+    define('PMXE_VERSION', '2.2.0');
 
     /**
      * Tells the addon-installer SDK that this core fires pmxe_scheduled_request_authenticated
@@ -56,6 +56,11 @@ if (class_exists('PMXE_Plugin') and PMXE_EDITION == "free") {
     define('PMXE_SCHEDULED_REQUEST_AUTH_HOOK', true);
 
     define('PMXE_EDITION', 'paid');
+
+    // The bundled PhpSpreadsheet 1.x is patched with this plugin, so its end-of-support notice is noise.
+    if (!defined('PHPSPREADSHEET_SILENCE_DEPRECATION')) {
+        define('PHPSPREADSHEET_SILENCE_DEPRECATION', true);
+    }
 
     /**
      * Plugin root uploads folder name
@@ -360,6 +365,7 @@ if (class_exists('PMXE_Plugin') and PMXE_EDITION == "free") {
             register_activation_hook(self::FILE, array($this, 'activation'));
             register_deactivation_hook(self::FILE, ['Wpae\App\License\Licensing', 'deactivateHook']);
 
+            \Wpae\App\License\Licensing::sendInstallIdFrom(['Wpae\App\Service\License\UpdaterInstallId', 'get']);
             \Wpae\App\License\Licensing::instance()->boot();
 
             // register action handlers
@@ -470,29 +476,9 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
 		            'ajaxurl' => admin_url('admin-ajax.php')
 	            ) );
 
-	            // create history folder
+	            self::create_upload_directories();
+
 	            $uploads = wp_upload_dir();
-
-	            $wpallimportDirs = array(
-		            WP_ALL_EXPORT_UPLOADS_BASE_DIRECTORY,
-		            self::TEMP_DIRECTORY,
-		            self::UPLOADS_DIRECTORY,
-		            self::CRON_DIRECTORY
-	            );
-
-	            foreach ( $wpallimportDirs as $destination ) {
-
-		            $dir = $uploads['basedir'] . DIRECTORY_SEPARATOR . $destination;
-
-		            if ( ! is_dir( $dir ) ) {
-			            wp_mkdir_p( $dir );
-		            }
-
-		            if ( ! @file_exists( $dir . DIRECTORY_SEPARATOR . 'index.php' ) ) {
-			            @touch( $dir . DIRECTORY_SEPARATOR . 'index.php' );
-		            }
-
-	            }
 
 	            if ( ! is_dir( $uploads['basedir'] . DIRECTORY_SEPARATOR . WP_ALL_EXPORT_UPLOADS_BASE_DIRECTORY ) or ! pmxe_is_writable( $uploads['basedir'] . DIRECTORY_SEPARATOR . WP_ALL_EXPORT_UPLOADS_BASE_DIRECTORY ) ) {
 		            $this->showNoticeAndDisablePlugin( sprintf( esc_html__( 'Uploads folder %s must be writable', 'wp_all_export_plugin' ), $uploads['basedir'] . DIRECTORY_SEPARATOR . WP_ALL_EXPORT_UPLOADS_BASE_DIRECTORY ) );
@@ -503,33 +489,33 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
 	            }
 
 	            if ( ! $addons_not_included && $this->addons->userExportsExistAndAddonNotInstalled() && current_user_can( PMXE_Plugin::$capabilities ) ) {
-		            $this->showDismissibleNotice( __( '<strong style="font-size:16px">WP All Export Pro requires the User Export Add-On Pro</strong><p>Your User and Customer exports will not be able to run until you install the User Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>', 'wp_all_export_plugin' )
+		            $this->showDismissibleNotice( \Wpae\Telemetry\Upsells::notice('configured_user', '') .  __( '<strong style="font-size:16px">WP All Export Pro requires the User Export Add-On Pro</strong><p>Your User and Customer exports will not be able to run until you install the User Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>', 'wp_all_export_plugin' )
 		                                          . '<p><a class="button button-primary" href="https://wpallimport.com/portal/downloads" target="_blank">' . __( 'Download Add-On', 'wp_all_export_plugin' ) . '</a></p>', 'wpae_user_addon_not_installed_notice' );
 	            } elseif ( $this->addons->customerExportsExistAndProUserAddonNotInstalled() && current_user_can( PMXE_Plugin::$capabilities ) ) {
-		            $this->showDismissibleNotice( __( '<strong style="font-size:16px">WP All Export Pro requires the User Export Add-On Pro for Customer exports</strong><p>Your WooCommerce Customer exports will not be able to run until you install the User Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>', 'wp_all_export_plugin' )
+		            $this->showDismissibleNotice( \Wpae\Telemetry\Upsells::notice('configured_customer_user', '') .  __( '<strong style="font-size:16px">WP All Export Pro requires the User Export Add-On Pro for Customer exports</strong><p>Your WooCommerce Customer exports will not be able to run until you install the User Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>', 'wp_all_export_plugin' )
 		                                          . '<p><a class="button button-primary" href="https://wpallimport.com/portal/downloads" target="_blank">' . __( 'Download Add-On', 'wp_all_export_plugin' ) . '</a></p>', 'wpae_customer_export_pro_addon_notice' );
 	            }
 
 	            if ( ! $addons_not_included && $this->addons->wooCommerceExportsExistAndAddonNotInstalled() && current_user_can( PMXE_Plugin::$capabilities ) && \class_exists( 'WooCommerce' ) ) {
-		            $this->showDismissibleNotice( __( '<strong style="font-size:16px">WP All Export Pro requires the WooCommerce Export Add-On Pro</strong><p>Your Products, Orders, Reviews and Coupons exports will not be able to run until you install the WooCommerce Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>', 'wp_all_export_plugin' )
+		            $this->showDismissibleNotice( \Wpae\Telemetry\Upsells::notice('configured_woocommerce', '') .  __( '<strong style="font-size:16px">WP All Export Pro requires the WooCommerce Export Add-On Pro</strong><p>Your Products, Orders, Reviews and Coupons exports will not be able to run until you install the WooCommerce Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>', 'wp_all_export_plugin' )
 		                                          . '<p><a class="button button-primary" href="https://wpallimport.com/portal/downloads" target="_blank">' . __( 'Download Add-On', 'wp_all_export_plugin' ) . '</a></p>', 'wpae_woocommerce_addon_not_installed_notice' );
 	            }
 
 	            if ( ! $addons_not_included && $this->addons->acfExportsExistAndNotInstalled() && current_user_can( PMXE_Plugin::$capabilities ) ) {
-		            $this->showDismissibleNotice( __( '<strong style="font-size:16px">WP All Export Pro requires the ACF Export Add-On Pro</strong><p>Exports that contain ACF fields will not be able to run until you install the ACF Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>', 'wp_all_export_plugin' )
+		            $this->showDismissibleNotice( \Wpae\Telemetry\Upsells::notice('configured_acf', '') .  __( '<strong style="font-size:16px">WP All Export Pro requires the ACF Export Add-On Pro</strong><p>Exports that contain ACF fields will not be able to run until you install the ACF Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>', 'wp_all_export_plugin' )
 		                                          . '<p><a class="button button-primary" href="https://wpallimport.com/portal/downloads" target="_blank">' . __( 'Download Add-On', 'wp_all_export_plugin' ) . '</a></p>', 'wpae_acf_addon_not_installed_notice' );
 	            }
 
 	            if ( $this->addons->wooCommerceRealTimeExportsExistAndAddonNotInstalled() && current_user_can( PMXE_Plugin::$capabilities ) ) {
-		            $this->showDismissibleNotice( __( '<strong>WP All Export Pro:</strong> An export configured to run in real time requires the WooCommerce Export Add-On and will not export newly created records while the add-on is deactivated.</p>' ), 'wpae_real_time_woocommerce_addon_not_installed_notice' );
+		            $this->showDismissibleNotice( \Wpae\Telemetry\Upsells::notice('realtime_woocommerce', '') .  __( '<strong>WP All Export Pro:</strong> An export configured to run in real time requires the WooCommerce Export Add-On and will not export newly created records while the add-on is deactivated.</p>' ), 'wpae_real_time_woocommerce_addon_not_installed_notice' );
 	            }
 
 	            if ( $this->addons->userRealTimeExportsExistAndAddonNotInstalled() && current_user_can( PMXE_Plugin::$capabilities ) ) {
-		            $this->showDismissibleNotice( __( '<strong>WP All Export Pro:</strong> An export configured to run in real time requires the User Export Add-On and will not export newly created users while the add-on is deactivated.</p>' ), 'wpae_real_time_woocommerce_addon_not_installed_notice' );
+		            $this->showDismissibleNotice( \Wpae\Telemetry\Upsells::notice('realtime_user', '') .  __( '<strong>WP All Export Pro:</strong> An export configured to run in real time requires the User Export Add-On and will not export newly created users while the add-on is deactivated.</p>' ), 'wpae_real_time_woocommerce_addon_not_installed_notice' );
 	            }
 
 	            if ( $this->addons->acfRealTimeExportsExistAndNotInstalled() && current_user_can( PMXE_Plugin::$capabilities ) ) {
-		            $this->showDismissibleNotice( __( '<strong>WP All Export Pro:</strong> An export configured to run in real time requires the ACF Export Add-On and will not export newly created records while the add-on is deactivated.</p>' ), 'wpae_real_time_woocommerce_addon_not_installed_notice' );
+		            $this->showDismissibleNotice( \Wpae\Telemetry\Upsells::notice('realtime_acf', '') .  __( '<strong>WP All Export Pro:</strong> An export configured to run in real time requires the ACF Export Add-On and will not export newly created records while the add-on is deactivated.</p>' ), 'wpae_real_time_woocommerce_addon_not_installed_notice' );
 	            }
 
 	            $functions = $uploads['basedir'] . DIRECTORY_SEPARATOR . WP_ALL_EXPORT_UPLOADS_BASE_DIRECTORY . DIRECTORY_SEPARATOR . 'functions.php';
@@ -542,6 +528,10 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
 	            $page  = self::request_slug( $input->getpost( 'page', '' ) );
 
 	            if ( preg_match( '%^' . preg_quote( str_replace( '_', '-', self::PREFIX ), '%' ) . '([\w-]+)$%', $page ) ) {
+
+		            if ( ! wp_doing_ajax() && current_user_can( self::$capabilities ) ) {
+			            \Wpae\App\Service\PhpGate::renderBlockedNotice();
+		            }
 
 		            $action = self::request_slug( $input->getpost( 'action', 'index' ) ) . '_action';
 
@@ -624,7 +614,7 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
 			            $reviewsUI = new \Wpae\Reviews\ReviewsUI();
 			            add_action( 'admin_notices', [ $reviewsUI, 'render' ] );
 
-			            if ( $controller instanceof PMXE_Admin_Manage && $action == 'update_action' && isset( $_GET['id'] ) ) {
+			            if ( $controller instanceof PMXE_Admin_Manage && $action == 'update_action' && isset( $_GET['id'] ) && ! ( new \PMXE_Export_Record() )->getById( intval( $_GET['id'] ) )->isEmpty() ) {
 				            $addons   = new \Wpae\App\Service\Addons\AddonService();
 				            $exportId = intval( $_GET['id'] );
 
@@ -639,18 +629,18 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
 				            if ( isset( $export->options['export_type'] ) && $export->options['export_type'] === 'advanced' ) {
 
 					            if ( ! $addons->isWooCommerceAddonActive() && ! $addons->isWooCommerceProductAddonActive() && strpos( $export->options['wp_query'], 'product' ) !== false && \class_exists( 'WooCommerce' ) ) {
-						            die( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) );
+						            die(\Wpae\Telemetry\Telemetry::links( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) , 'addon_required'));
 					            } else if ( ! $addons->isWooCommerceAddonActive() && ! $addons->isWooCommerceOrderAddonActive() && strpos( $export->options['wp_query'], 'shop_order' ) !== false ) {
-						            die( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) );
+						            die(\Wpae\Telemetry\Telemetry::links( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) , 'addon_required'));
 					            } else if ( ! $addons->isWooCommerceAddonActive() && strpos( $export->options['wp_query'], 'shop_coupon' ) !== false ) {
-						            die( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) );
+						            die(\Wpae\Telemetry\Telemetry::links( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) , 'addon_required'));
 					            }
 				            }
 
 				            // Block Google Merchant Exports if the supporting add-on isn't active.
 				            if ( isset( $export->options['xml_template_type'] ) && $export->options['xml_template_type'] == \XmlExportEngine::EXPORT_TYPE_GOOLE_MERCHANTS && ! $addons->isWooCommerceAddonActive() ) {
 
-					            die( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) );
+					            die(\Wpae\Telemetry\Telemetry::links( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) , 'addon_required'));
 
 				            }
 
@@ -659,7 +649,7 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
 					            ( ( in_array( 'shop_customer', $cpt ) || in_array( 'shop_guest_customer', $cpt ) ) && ! $addons->isUserProAddonActive() ) ||
 					            ( $export->options['export_type'] == 'advanced' && $export->options['wp_query_selector'] == 'wp_user_query' && ! $addons->isUserAddonActive() )
 				            ) {
-					            die( \__( 'The User Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) );
+					            die(\Wpae\Telemetry\Telemetry::links( \__( 'The User Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) , 'addon_required'));
 				            }
 
 							if((
@@ -691,19 +681,19 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
 							   (
 								   ( in_array( 'shop_review', $cpt ) || in_array( 'shop_coupon', $cpt ) ) && ! $addons->isWooCommerceAddonActive()
 							   )){
-								die( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) );
+								die(\Wpae\Telemetry\Telemetry::links( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) , 'addon_required'));
 							}
 
 				            if ( ( in_array( 'product', $cpt ) && \class_exists( 'WooCommerce' ) ) && ! $addons->isWooCommerceAddonActive() && ! $addons->isWooCommerceProductAddonActive() ) {
-					            die( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) );
+					            die(\Wpae\Telemetry\Telemetry::links( \__( 'The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) , 'addon_required'));
 				            }
 
 				            if ( ( in_array( 'acf', $export->options['cc_type'] ) || $export->options['xml_template_type'] == 'custom' && in_array( 'acf', $export->options['custom_xml_template_options']['cc_type'] ) ) && ! $addons->isAcfAddonActive() ) {
-					            die( \__( 'The ACF Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) );
+					            die(\Wpae\Telemetry\Telemetry::links( \__( 'The ACF Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin' ) , 'addon_required'));
 				            }
 			            }
 
-			            if ( $controller instanceof PMXE_Admin_Manage && ( $action == 'update_action' || $action == 'template_action' || $action == 'options_action' ) && isset( $_GET['id'] ) ) {
+			            if ( $controller instanceof PMXE_Admin_Manage && ( $action == 'update_action' || $action == 'template_action' || $action == 'options_action' ) && isset( $_GET['id'] ) && ! ( new \PMXE_Export_Record() )->getById( intval( $_GET['id'] ) )->isEmpty() ) {
 
 				            $exportId = intval( $_GET['id'] );
 
@@ -718,7 +708,7 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
 
 				            if ( strpos( $cpt, 'custom_' ) === 0 && ! class_exists( 'GF_Export_Add_On' ) ) {
 
-					            die( 'The Gravity Forms Add-On Pro is required for this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">http://www.wpallimport.com/portal/</a>' );
+					            die(\Wpae\Telemetry\Telemetry::links( 'The Gravity Forms Add-On Pro is required for this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">http://www.wpallimport.com/portal/</a>' , 'addon_required'));
 				            }
 			            }
 
@@ -974,6 +964,23 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
 		    return preg_match('/^[a-f0-9]{32}$/', $encoded) ? $encoded : str_replace(array($salt, md5($salt)), '', base64_decode($encoded));
 	    }
 
+        public static function create_upload_directories()
+        {
+            $uploads = wp_upload_dir();
+
+            foreach (array(WP_ALL_EXPORT_UPLOADS_BASE_DIRECTORY, self::TEMP_DIRECTORY, self::UPLOADS_DIRECTORY, self::CRON_DIRECTORY) as $destination) {
+                $dir = $uploads['basedir'] . DIRECTORY_SEPARATOR . $destination;
+
+                if (!is_dir($dir)) {
+                    wp_mkdir_p($dir);
+                }
+
+                if (!@file_exists($dir . DIRECTORY_SEPARATOR . 'index.php')) {
+                    @touch($dir . DIRECTORY_SEPARATOR . 'index.php');
+                }
+            }
+        }
+
         /**
          * Plugin activation logic
          */
@@ -995,7 +1002,7 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
 
             // uncaught exception doesn't prevent plugin from being activated, therefore replace it with fatal error so it does
             set_exception_handler(function ($e) {
-                trigger_error($e->getMessage(), E_USER_ERROR);
+                throw $e;
             });
 
             // create plugin options
@@ -1067,6 +1074,8 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
             }
 
             if ($installed_ver == PMXE_VERSION) return true;
+
+            wp_all_export_remove_legacy_split_bundles();
 
 			// Declare variable to avoid nuisance notices when charset and collate aren't set.
 			$charset_collate = '';
@@ -1147,6 +1156,8 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
             if ( ! $rte_last_row ){
                 $wpdb->query("ALTER TABLE {$table} ADD `rte_last_row` MEDIUMTEXT NOT NULL DEFAULT '';");
             }
+
+            \Wpae\App\Service\RealTimeExports::rebuild();
 
             update_option("wp_all_export_pro_db_version", PMXE_VERSION);
         }
@@ -1336,6 +1347,8 @@ Some of the features you used in WP All Export Pro now require paid add-ons. If 
     }
 
     PMXE_Plugin::getInstance();
+
+    \Wpae\Telemetry\Telemetry::boot(__FILE__);
 
     function wp_all_export_pro_updater()
     {

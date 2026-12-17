@@ -114,6 +114,10 @@ class User_Role_Editor {
         // setup additional options hooks for the roles
         add_action('init', array($this, 'set_role_additional_options_hooks'), 9);
         
+        // The REST API does not load the admin back-end: this is the only place for the plugin's
+        // role assignment restrictions to exist there
+        add_filter('rest_pre_dispatch', array('URE_Grant_Roles', 'restrict_editable_roles_at_rest'), 10, 3);
+
         if (!is_admin()) {
             return;
         }
@@ -207,7 +211,12 @@ class User_Role_Editor {
             new URE_Grant_Roles();
         }
         add_action( 'load-users.php', ['URE_Grant_Roles', 'check_promote_bulk_action'] );
-	add_action('wp_ajax_ure_ajax', array($this, 'ure_ajax'));
+        // WordPress asks get_editable_roles() about the role before it gives the role to a user
+        // at the user profile page and at the "Add New User" page
+        add_action( 'personal_options_update', array( 'URE_Grant_Roles', 'restrict_editable_roles_at_profile' ), 1 );
+        add_action( 'edit_user_profile_update', array( 'URE_Grant_Roles', 'restrict_editable_roles_at_profile' ), 1 );
+        add_action( 'load-user-new.php', array( 'URE_Grant_Roles', 'restrict_editable_roles_at_user_new' ) );
+        add_action('wp_ajax_ure_ajax', array($this, 'ure_ajax'));
         
         add_action('editable_roles', array( $this, 'translate_custom_roles' ), 10, 1 );
         
@@ -446,13 +455,13 @@ class User_Role_Editor {
     
 
     /**
-     * Load plugin translation files - linked to the 'init' action
-     * 
+     * Register the plugin's translatable strings - linked to the 'init' action.
+     * The translation files themselves are not loaded here: WordPress 4.6+ loads
+     * them automatically for a plugin hosted at wordpress.org. Pro is distributed
+     * outside wordpress.org, so it loads them in its own load_translation().
      */
     public function load_translation() {
 
-        load_plugin_textdomain( 'user-role-editor', false, dirname( URE_Core::get_plugin_base_name() ) .'/lang');
-        
         if ( function_exists('pll_register_string') ) {   
             // Integration with PolyLang plugin (https://wordpress.org/plugins/polylang/)
             $all_roles = wp_roles()->roles;

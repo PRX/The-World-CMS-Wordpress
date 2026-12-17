@@ -250,6 +250,9 @@ $columns = apply_filters('pmxe_manage_imports_columns', $columns);
                                                                       href="<?php echo esc_url(add_query_arg(array('id' => $item['id'], 'action' => 'delete'), $this->baseUrl)) ?>"><?php esc_html_e('Delete', 'wp_all_export_plugin') ?></a></span>
                                         <?php } ?>
                                     </div>
+                                    <?php if ( ! \Wpae\App\Service\PhpGate::isAllowed() && \Wpae\App\Service\PhpGate::optionsCallPhp($item['options'])): ?>
+                                        <div class="wpae-row-notice wpae-php-blocked-notice" style="padding-top:10px;"><p><strong><?php esc_html_e('Will not run:', 'wp_all_export_plugin'); ?></strong> <?php echo esc_html(\Wpae\App\Service\PhpGate::blockedShortMessage()); ?></p></div>
+                                    <?php endif; ?>
 
                                 </td>
                                 <?php
@@ -523,13 +526,13 @@ $columns = apply_filters('pmxe_manage_imports_columns', $columns);
                                         echo '<br/>';
 
                                         if (is_real_time_exports($item)) {
-                                            printf(esc_html__('%d Records Exported since', 'wp_all_export_plugin'), $item['exported']);
+                                            printf(esc_html(_n('%d Record Exported since', '%d Records Exported since', (int) $item['exported'], 'wp_all_export_plugin')), $item['exported']);
                                             echo "<br/>";
 
 
                                             echo get_date_from_gmt($item['created_at_gmt'], $datetime_format);
                                         } else {
-                                            printf(esc_html__('%d Records Exported', 'wp_all_export_plugin'), $item['exported']);
+                                            printf(esc_html(_n('%d Record Exported', '%d Records Exported', (int) $item['exported'], 'wp_all_export_plugin')), $item['exported']);
                                         }
 
                                         echo '<br/>';

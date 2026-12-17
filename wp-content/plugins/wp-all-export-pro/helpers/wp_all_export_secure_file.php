@@ -3,6 +3,9 @@ if ( ! function_exists('wp_all_export_secure_file') ){
 
 	function wp_all_export_secure_file( $targetDir, $ID = false){
 
+		// Only an admin page load creates these, and a cron, CLI or real-time run may come first.
+		PMXE_Plugin::create_upload_directories();
+
 		$is_secure_import = PMXE_Plugin::getInstance()->getOption('secure');
 
 		if ( $is_secure_import ){

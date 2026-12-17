@@ -3,6 +3,8 @@
 namespace WPMailSMTP;
 
 use WPMailSMTP\Admin\DebugEvents\DebugEvents;
+use WPMailSMTP\Deprecated\WP as DeprecatedMethods;
+use WPMailSMTP\Helpers\EmailAddress;
 use WPMailSMTP\Helpers\Helpers;
 
 /**
@@ -11,6 +13,8 @@ use WPMailSMTP\Helpers\Helpers;
  * @since 1.0.0
  */
 class WP {
+
+	use DeprecatedMethods;
 
 	/**
 	 * The "queue" of notices.
@@ -248,7 +252,7 @@ class WP {
 			wp_enqueue_script(
 				'wp-mail-smtp-admin-notices',
 				wp_mail_smtp()->assets_url . '/js/smtp-admin-notices' . self::asset_min() . '.js',
-				[ 'jquery' ],
+				[ 'jquery', 'wp-a11y' ],
 				WPMS_PLUGIN_VER,
 				true
 			);
@@ -258,6 +262,10 @@ class WP {
 				'wp_mail_smtp_admin_notices',
 				[
 					'nonce' => wp_create_nonce( 'wp-mail-smtp-admin' ),
+					// Plain text for wp.a11y.speak(), which writes textContent: HTML entities would be read aloud.
+					'a11y'  => [
+						'copied' => __( 'The error code has been copied to your clipboard.', 'wp-mail-smtp' ),
+					],
 				]
 			);
 		}
@@ -428,25 +436,6 @@ class WP {
 	public static function admin_url( $path = '', $scheme = 'admin' ) {
 
 		return apply_filters( 'wp_mail_smtp_admin_url', \admin_url( $path, $scheme ), $path, $scheme );
-	}
-
-	/**
-	 * Check if the global plugin option in a multisite should be used.
-	 * If the global plugin option "multisite" is set and true.
-	 *
-	 * @since 2.2.0
-	 *
-	 * @return bool
-	 */
-	public static function use_global_plugin_settings() {
-
-		if ( ! is_multisite() ) {
-			return false;
-		}
-
-		$main_site_options = get_blog_option( get_main_site_id(), Options::META_KEY, [] );
-
-		return ! empty( $main_site_options['general']['network_wide'] );
 	}
 
 	/**
@@ -648,6 +637,33 @@ class WP {
 	public static function get_email_domain( $email ) {
 
 		return substr( strrchr( $email, '@' ), 1 );
+	}
+
+	/**
+	 * Whether the value is a valid email address.
+	 *
+	 * The single email validity check used across the plugin. Internationalized domains
+	 * are accepted.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param mixed $email Email address.
+	 *
+	 * @return bool
+	 */
+	public static function is_email( $email ) {
+
+		$is_valid = is_string( $email ) && (bool) is_email( EmailAddress::punyencode_email( $email ) );
+
+		/**
+		 * Filters whether the email address is valid.
+		 *
+		 * @since 4.11.0
+		 *
+		 * @param bool  $is_valid Whether the email address is valid.
+		 * @param mixed $email    Email address.
+		 */
+		return (bool) apply_filters( 'wp_mail_smtp_wp_is_email', $is_valid, $email );
 	}
 
 	/**
@@ -1002,8 +1018,26 @@ class WP {
 	}
 
 	/**
-	 * Get the current site URL,
-	 * or the network URL if using network-wide settings.
+	 * The site whose URL identifies this install, null for the current site.
+	 *
+	 * @since 4.10.5
+	 *
+	 * @return int|null
+	 */
+	public static function get_site_url_blog_id() {
+
+		/**
+		 * Filters the site whose URL identifies this install.
+		 *
+		 * @since 4.10.5
+		 *
+		 * @param int|null $blog_id Site ID, null for the current site.
+		 */
+		return apply_filters( 'wp_mail_smtp_wp_get_site_url_blog_id', null );
+	}
+
+	/**
+	 * Get the URL of the site that identifies this install: the current site, unless filtered.
 	 *
 	 * @since 4.4.0
 	 *
@@ -1011,11 +1045,7 @@ class WP {
 	 */
 	public static function get_site_url() {
 
-		$site_id = null;
-
-		if ( self::use_global_plugin_settings() ) {
-			$site_id = get_main_site_id();
-		}
+		$site_id = self::get_site_url_blog_id();
 
 		/**
 		 * Whether to return the unfiltered site URL.

@@ -58,6 +58,25 @@ function pp_revisions_sanitize_key( $key ) {
  * 
  * @return void
  */
+/**
+ * Make the user who created a duplicate its PublishPress Authors author.
+ */
+function rvy_set_duplicate_author_term($post_id, $user_id) {
+    if (!$post_id || !$user_id || !class_exists('\MultipleAuthors\Classes\Objects\Author') || !class_exists('\MultipleAuthors\Classes\Utils')) {
+        return;
+    }
+
+    $author = \MultipleAuthors\Classes\Objects\Author::get_by_user_id($user_id);
+
+    if (!$author && ($user = get_userdata($user_id))) {
+        $author = \MultipleAuthors\Classes\Objects\Author::create_from_user($user);
+    }
+
+    if ($author && !is_wp_error($author)) {
+        \MultipleAuthors\Classes\Utils::set_post_authors($post_id, [$author]);
+    }
+}
+
 function revisionary_copy_terms($from_post, $target_id, $args = []) {
     global $wpdb;
 
@@ -76,15 +95,23 @@ function revisionary_copy_terms($from_post, $target_id, $args = []) {
             return;
         }
 
+        $taxonomy_type = $from_post->post_type;
+        if ($taxonomy_type === 'revision') {
+            // Core archives do not record taxonomy snapshots. Workflow archives retain their source marker.
+            $source = get_post($from_post->post_parent);
+            if (!$source || !get_post_meta($from_post->ID, '_rvy_base_post_id', true)) { return; }
+            $taxonomy_type = $source->post_type;
+        }
+
         // Clear default category (added by wp_insert_post).
         if (!$empty_target_only || !wp_get_object_terms($target_id, 'category', ['fields' => 'ids'])) {
             wp_set_object_terms( $target_id, null, 'category' );
         }
 
-        $post_taxonomies = get_object_taxonomies( $from_post->post_type );
+        $post_taxonomies = get_object_taxonomies( $taxonomy_type );
         
         // Several plugins just add support to post-formats but don't register post_format taxonomy.
-        if (!in_array('post_format', $post_taxonomies, true) && post_type_supports($from_post->post_type, 'post-formats')) {
+        if (!in_array('post_format', $post_taxonomies, true) && post_type_supports($taxonomy_type, 'post-formats')) {
             $post_taxonomies[] = 'post_format';
         }
 
@@ -219,12 +246,35 @@ function revisionary_copy_postmeta($from_post, $to_post_id, $args = []) {
     );
 
     $copy_values = [];
+    $unsafe_meta_keys = [];
     foreach ($meta_keys as $meta_key) {
         if ($empty_target_only && in_array($meta_key, (array) $target_meta_keys, true)) {
             continue;
         }
         $copy_values[$meta_key] = (array) get_post_custom_values($meta_key, $from_post->ID);
+        if ('_elementor_page_settings' === $meta_key) {
+            foreach ($copy_values[$meta_key] as $index => $raw_value) {
+                // Elementor expects an array. Unwrap a legacy serialized array stored as a string.
+                $value = rvy_unserialize_meta_value($raw_value);
+                if (is_string($value)) {
+                    $settings = rvy_unserialize_meta_value($value);
+                    if (is_array($settings)) {
+                        $copy_values[$meta_key][$index] = $settings;
+                    }
+                }
+            }
+        }
         if (!rvy_revision_metadata_values_are_safe($copy_values[$meta_key])) {
+            if (!empty($args['skip_unsafe_meta'])) {
+                unset($copy_values[$meta_key]);
+                $unsafe_meta_keys[] = $meta_key;
+                if (empty($args['validate_only']) && defined('WP_DEBUG') && WP_DEBUG) {
+                    // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Log the key only, never its value.
+                    error_log(sprintf('PublishPress Revisions: skipped unsafe metadata key %s from post %d.', wp_json_encode($meta_key), $from_post->ID));
+                }
+                continue;
+            }
+
             if (empty($args['validate_only'])) {
                 do_action('revisionary_post_copy_postmeta', $from_post, $to_post_id, $args);
             }
@@ -234,6 +284,9 @@ function revisionary_copy_postmeta($from_post, $to_post_id, $args = []) {
     if (!empty($args['validate_only'])) {
         return true;
     }
+    $meta_keys = array_diff($meta_keys, $unsafe_meta_keys);
+    $skip_meta_keys = array_merge($skip_meta_keys, $unsafe_meta_keys);
+
     // Copy the validated snapshot, without re-reading values during writes.
     foreach ( $meta_keys as $meta_key ) {
         if ($empty_target_only && !empty($target_meta_keys) && is_array($target_meta_keys)) {
@@ -267,11 +320,23 @@ function revisionary_copy_postmeta($from_post, $to_post_id, $args = []) {
     $delete_meta_keys = [];
     if (!$empty_target_only && !empty($target_meta_keys) && is_array($target_meta_keys)) {
         if ($delete_meta_keys = array_diff($target_meta_keys, $meta_keys, $skip_meta_keys, revisionary_unrevisioned_postmeta())) {
-            $deletable_keys = apply_filters('revisionary_deletable_postmeta_keys', ['_links_to', '_links_to_target']);
+            $deletable_keys = ['_links_to', '_links_to_target'];
+            if ($from_post->post_type !== 'revision' && rvy_in_revision_workflow($from_post)) {
+                // A working copy contains the image snapshot; its native editor clears images by deleting this key.
+                $deletable_keys[] = '_thumbnail_id';
+            }
+            $deletable_keys = apply_filters('revisionary_deletable_postmeta_keys', $deletable_keys);
         }
         
         foreach($delete_meta_keys as $meta_key) {
             if (in_array($meta_key, $deletable_keys, true) || !empty($args['apply_deletions']) || defined('PP_REVISIONS_APPLY_POSTMETA_DELETION')) {
+                // A key skipped during creation is absent from the revision. Keep its live value.
+                if (('revision' === $from_post->post_type || rvy_in_revision_workflow($from_post))
+                    && !rvy_revision_metadata_values_are_safe((array) get_post_custom_values($meta_key, $to_post_id))
+                ) {
+                    continue;
+                }
+
                 // delete_post_meta() redirects native revisions to the live post.
                 delete_metadata('post', $to_post_id, $meta_key);
             }
@@ -365,6 +430,35 @@ function rvy_in_revision_workflow($post, $args = []) {
     }
 
     return rvy_is_revision_status($post->post_mime_type) ? $post->post_mime_type : false;
+}
+
+/** Whether approval will schedule publication for a future revision date. */
+function rvy_approval_will_schedule($revision) {
+    return strtotime($revision->post_date_gmt) > agp_time_gmt();
+}
+
+/** Hide the submit action when an approver has opted to approve directly. */
+function rvy_hide_submit_button($revision_id) {
+    return rvy_get_option('hide_submit_if_can_approve')
+        && current_user_can('approve_revision', $revision_id);
+}
+
+/** Resolve the editor caption from the persisted workflow status. */
+function rvy_editor_revision_status_label($post_id) {
+    $status = get_post_field('post_mime_type', $post_id, 'raw');
+    if (!$status || !rvy_is_revision_status($status)) {
+        return '';
+    }
+
+    if (class_exists('PublishPress_Statuses\\Revisions') && class_exists('PublishPress_Statuses')) {
+        $status_object = \PublishPress_Statuses::instance()->get_post_status_object($status);
+        if (!empty($status_object->label)) {
+            return $status_object->label;
+        }
+    }
+
+    $status_object = get_post_status_object($status);
+    return $status_object->label ?? $status;
 }
 
 function rvy_from_revision_workflow($post, $args=[]) {
@@ -684,14 +778,57 @@ function publishpress_get_revision_info($post) {
     ]);
 }
 
-function pp_revisions_plugin_updated($current_version, $args = []) {
-    global $wpdb;
-    
-    $last_ver = get_option('revisionary_last_version');
+function rvy_version_updates_disabled() {
+    return defined('REVISIONARY_DISABLE_VERSION_UPDATE') && REVISIONARY_DISABLE_VERSION_UPDATE;
+}
 
-    if ($current_version == $last_ver) {
+/** Serialize automatic upgrade work across requests sharing the site's database. */
+function rvy_with_version_update_lock($callback) {
+    global $wpdb;
+    static $running = false;
+
+    if ($running || rvy_version_updates_disabled()) {
         return;
     }
+
+    $key = 'rvy-version-' . md5(DB_NAME . ':' . $wpdb->options);
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Database session lock.
+    if ('1' !== (string) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)', $key))) {
+        return;
+    }
+
+    $running = true;
+    try {
+        $callback();
+    } finally {
+        $running = false;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Release the database session lock.
+        $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $key));
+    }
+}
+
+function pp_revisions_plugin_updated($current_version, $args = []) {
+    if (rvy_version_updates_disabled() || !is_string($current_version) || '' === $current_version
+        || !version_compare($current_version, (string) get_option('revisionary_last_version'), '>')) {
+        return;
+    }
+
+    rvy_with_version_update_lock(static function () use ($current_version, $args) {
+        global $wpdb;
+
+        // Another request may have completed the update since the cached read.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Read the shared version marker under the lock.
+        $last_ver = $wpdb->get_var($wpdb->prepare("SELECT option_value FROM $wpdb->options WHERE option_name = %s", 'revisionary_last_version'));
+        if ($wpdb->last_error || !version_compare($current_version, (string) $last_ver, '>')) {
+            return;
+        }
+
+        rvy_run_plugin_update((string) $last_ver, $current_version, $args);
+    });
+}
+
+function rvy_run_plugin_update($last_ver, $current_version, $args) {
+    global $wpdb;
 
     do_action('revisionary_plugin_updated', $last_ver, $current_version);
 
@@ -769,26 +906,21 @@ function pp_revisions_plugin_updated($current_version, $args = []) {
         }
     } 
 
-    if ($current_version != $last_ver) {
-        require_once( dirname(__FILE__).'/lib/agapetry_wp_core_lib.php');
-        require_once(dirname(__FILE__).'/rvy_init.php');
-        // Silent update reactivation skips activation hooks. Reconcile with the
-        // selected schema; enhanced mode intentionally retains custom statuses.
-        rvy_sync_revision_storage_schema();
-        revisionary_refresh_revision_flags();
+    require_once dirname(__FILE__) . '/lib/agapetry_wp_core_lib.php';
+    require_once dirname(__FILE__) . '/rvy_init.php';
 
-        // mirror to REVISIONARY_VERSION
-        update_option('revisionary_last_version', $current_version);
+    // Silent update reactivation skips activation hooks. Honor the selected schema.
+    rvy_sync_revision_storage_schema();
+    revisionary_refresh_revision_flags();
 
-        delete_option('revisionary_sent_mail');
+    delete_option('revisionary_sent_mail');
 
-        // Default-enable legacy notifications for existing installations
-        if (!empty($last_ver)) {
-            if (null === get_option('rvy_legacy_notifications', null)) {
-                update_option('rvy_legacy_notifications', 1);
-            }
-        }
+    // Default-enable legacy notifications for existing installations.
+    if (!empty($last_ver) && null === get_option('rvy_legacy_notifications', null)) {
+        update_option('rvy_legacy_notifications', 1);
     }
+
+    update_option('revisionary_last_version', $current_version);
 }
 
 function pp_revisions_get_revision_statuses() {
@@ -1036,6 +1168,17 @@ function rvy_has_revisor_capabilities($caps) {
 
 add_action('rest_api_init', function () {
     foreach (get_post_types(['show_in_rest' => true], 'objects') as $type) {
+        register_rest_field($type->name, 'rvy_revision_status_label', [
+            'get_callback' => static function ($record) {
+                $revision = get_post((int) ($record['id'] ?? 0));
+                if ($revision && rvy_in_revision_workflow($revision) && current_user_can('edit_post', $revision->ID)) {
+                    return rvy_editor_revision_status_label($revision->ID);
+                }
+                return '';
+            },
+            'schema' => ['type' => 'string', 'context' => ['edit']],
+        ]);
+
         add_filter('rest_pre_insert_' . $type->name, function ($prepared, $request) use ($type) {
             if (is_wp_error($prepared)) { return $prepared; }
             $id = absint($request->get_param('id'));
@@ -1107,7 +1250,8 @@ function rvy_can_access_copy_source($post_id, $revise = false) {
             // copy_post is the plugin's post-specific Create Revision capability.
             // It includes configured copy/revise permissions and full editors,
             // without requiring direct editing access to the published source.
-            return !$revise || current_user_can('copy_post', $source->ID);
+            return !$revise || ((empty($source->post_password) || current_user_can('edit_post', $source->ID))
+                && current_user_can('copy_post', $source->ID));
         }
     }
 
@@ -1119,6 +1263,38 @@ require_once __DIR__ . '/admin/duplicate-capabilities_rvy.php';
 
 require_once __DIR__ . '/permissions-read_rvy.php';
 
+/** Match workflow MIME statuses without a MIME subtype, as used by the native queue. */
+function rvy_revision_mime_where($where) {
+    $where = str_replace("-revision/%'", "-revision'", $where);
+    return preg_replace("#post_mime_type LIKE '([a-z0-9_\\-]*)/%'#", "post_mime_type LIKE '$1'", $where);
+}
+
+/** Save the post-author choice independently of the working copy's revision owner. */
+function rvy_set_revision_author($revision_id, $author_id) {
+    $revision = get_post($revision_id);
+    $type = $revision ? get_post_type_object($revision->post_type) : null;
+    if (!$revision || !rvy_in_revision_workflow($revision) || !rvy_get_option('allow_post_author_revision') || !$type
+        || !current_user_can('edit_post', $revision_id) || !is_user_member_of_blog($author_id)
+        || !user_can($author_id, $type->cap->edit_posts)) { return false; }
+    update_post_meta($revision_id, '_rvy_author_selection', (int) $author_id);
+    return (int) get_post_meta($revision_id, '_rvy_author_selection', true) === (int) $author_id;
+}
+
+/** Convert disabled native field switches into metadata keys; default to revision fields. */
+function revisionary_disabled_meta_keys($fields = null) {
+    if (null === $fields) {
+        global $revisionary;
+        $fields = $revisionary->enabled_fields ?? null;
+    }
+    if (!is_array($fields)) { return []; }
+    $keys = array_keys(array_filter($fields, static fn($enabled) => !$enabled));
+    return array_values(array_unique(array_map(static fn($key) => match ($key) {
+        'post_thumbnail' => '_thumbnail_id',
+        'post_template' => '_wp_page_template',
+        default => $key,
+    }, $keys)));
+}
+
 /** Visibility policy shared by preview, history and comparison. */
 function rvy_can_view_workflow_revision($revision) {
     $revision = get_post($revision);
@@ -1128,15 +1304,31 @@ function rvy_can_view_workflow_revision($revision) {
     return !rvy_get_option('revisor_hide_others_revisions');
 }
 
-/** Reading a revision may use its existing edit permission; source posts keep normal read checks. */
+/** Require the source post password unless the user can edit the source post. */
+function rvy_revision_parent_password_allows_read($parent_id) {
+    $parent = $parent_id ? get_post($parent_id) : null;
+    return $parent && (empty($parent->post_password)
+        || current_user_can('edit_post', $parent->ID)
+        || !post_password_required($parent));
+}
+
+/** Require password access and check read permissions for source posts and revisions. */
 function rvy_can_read_post($post_id) {
-    if (current_user_can('read_post', $post_id)) { return true; }
     $post = get_post($post_id);
     if (!$post) { return false; }
+
     $workflow = rvy_in_revision_workflow($post);
-    $parent_id = wp_is_post_revision($post) ?: ($workflow ? rvy_post_id($post->ID) : 0);
-    return $parent_id && (int) $parent_id !== (int) $post->ID
-        && (!$workflow || rvy_can_view_workflow_revision($post))
+    $is_revision = 'revision' === $post->post_type || $workflow;
+    $parent_id = $is_revision ? rvy_post_id($post->ID) : 0;
+    $source_id = $is_revision ? $parent_id : $post->ID;
+    if (($is_revision && (int) $parent_id === (int) $post->ID)
+        || !rvy_revision_parent_password_allows_read($source_id)) {
+        return false;
+    }
+
+    if (current_user_can('read_post', $post_id)) { return true; }
+
+    return $parent_id && (!$workflow || rvy_can_view_workflow_revision($post))
         && current_user_can('edit_post', $post_id)
         && current_user_can('read_post', $parent_id);
 }
@@ -1144,7 +1336,15 @@ function rvy_can_read_post($post_id) {
 function rvy_can_read_revision_and_parent($revision_id) {
     $revision = get_post($revision_id);
     if (!$revision) return false;
-    $parent_id = wp_is_post_revision($revision) ?: (rvy_in_revision_workflow($revision) ? rvy_post_id($revision->ID) : $revision->ID);
+    $is_revision = 'revision' === $revision->post_type || rvy_in_revision_workflow($revision);
+    $parent_id = $is_revision ? rvy_post_id($revision->ID) : $revision->ID;
+
+    // A preview token can grant read access, but cannot substitute for the parent password.
+    if ($is_revision && (!rvy_revision_parent_password_allows_read($parent_id)
+        || (int) $parent_id === (int) $revision->ID)) {
+        return false;
+    }
+
     $can_read = $parent_id && rvy_can_view_workflow_revision($revision)
         && rvy_can_read_post($revision->ID)
         && rvy_can_read_post($parent_id);
@@ -1154,6 +1354,38 @@ function rvy_can_read_revision_and_parent($revision_id) {
      * to grant read access to a specific revision for the current request.
      */
     return (bool) apply_filters('revisionary_can_read_revision_and_parent', $can_read, $revision->ID, (int) $parent_id);
+}
+
+/** A revision-specific grant cannot authorize writes to revisions of protected posts. */
+function rvy_limit_password_protected_revision_write_caps($caps, $cap, $user_id, $args) {
+    if (!in_array($cap, ['copy_post', 'edit_post', 'edit_page'], true) || empty($args[0])
+        || in_array('do_not_allow', $caps, true)) {
+        return $caps;
+    }
+
+    $post = get_post($args[0]);
+    if (!$post) {
+        return $caps;
+    }
+
+    if ('revision' === $post->post_type) {
+        $post = $post->post_parent ? get_post($post->post_parent) : null;
+    }
+
+    if ($post && rvy_in_revision_workflow($post)) {
+        $parent_id = (int) rvy_post_id($post->ID);
+        $post = $parent_id ? get_post($parent_id) : null;
+        if (!$post) {
+            return ['do_not_allow'];
+        }
+    } elseif ('copy_post' !== $cap) {
+        // Core handles edit checks for ordinary posts and their native revisions.
+        return $caps;
+    }
+
+    return $post && !empty($post->post_password) && !user_can($user_id, 'edit_post', $post->ID)
+        ? ['do_not_allow']
+        : $caps;
 }
 
 /**
@@ -1214,12 +1446,6 @@ function rvy_revision_metadata_values_are_safe($values) {
 /** Validate the same eligible values as copying, without changing either post. */
 function rvy_revision_metadata_is_safe($post_id, $target_id = 0, $args = []) {
     return !is_wp_error(revisionary_copy_postmeta($post_id, $target_id, array_merge($args, ['validate_only' => true])));
-}
-
-function rvy_disabled_revision_meta_keys() {
-    global $revisionary;
-    return is_array($revisionary->enabled_fields)
-        ? array_keys(array_filter($revisionary->enabled_fields, static function ($value) { return !$value; })) : [];
 }
 
 /**
@@ -1289,3 +1515,25 @@ function rvy_revision_author_diff($compare_from, $compare_to) {
         ),
     ];
 }
+
+add_filter('preview_post_link', static function ($url, $post) {
+    return rvy_in_revision_workflow($post) && !rvy_revision_has_public_preview($post) ? '' : $url;
+}, 100, 2);
+
+add_filter('rest_wp_block_query', static function ($args) {
+    $args['rvy_hide_workflow_patterns'] = true;
+    return $args;
+});
+
+add_filter('posts_where', static function ($where, $query) {
+    if ($query->get('rvy_hide_workflow_patterns') && 'wp_block' === $query->get('post_type')) {
+        global $wpdb;
+        $statuses = rvy_revision_statuses();
+        if ($statuses) {
+            $placeholders = implode(', ', array_fill(0, count($statuses), '%s'));
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Only generated %s placeholders are interpolated; all status values are bound.
+            $where .= $wpdb->prepare(" AND $wpdb->posts.post_mime_type NOT IN ($placeholders)", array_values($statuses));
+        }
+    }
+    return $where;
+}, 10, 2);

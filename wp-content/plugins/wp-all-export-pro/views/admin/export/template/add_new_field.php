@@ -393,7 +393,7 @@ if(!defined('ABSPATH')) {
         </div>
 
         <!-- Functions editor -->
-        <?php include_once 'functions_editor.php'; ?>
+        <?php if ( \Wpae\App\Service\PhpGate::isAllowed() ) include_once 'functions_editor.php'; ?>
 
     </div>
     <div style="width: 35%; float: right; margin-right: 33px; margin-top:10px; display: none;" class="wpae_available_data export-multiple"

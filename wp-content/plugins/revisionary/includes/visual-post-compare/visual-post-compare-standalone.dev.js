@@ -3205,6 +3205,13 @@
 			) : statusCaption(comparison.revision) || __('Revision', 'revisionary')) : null,
 			el('strong', null, comparison.revision.title || sprintf(__('Revision %d', 'revisionary'), comparison.revision.id)),
 			...details(comparison.revision),
+			comparison.revision.submitURL
+				? el(Button, {
+					variant: 'secondary',
+					href: comparison.revision.submitURL,
+					className: 'visual-post-compare-revision__submit',
+				}, __('Submit', 'revisionary'))
+				: null,
 			comparison.revision.canApprove
 				? el(Button, {
 					variant: 'primary',
@@ -3364,9 +3371,7 @@
 			el(
 				'div',
 				{ className: sidebarCollapsed ? 'visual-post-compare-revision__body is-sidebar-collapsed' : 'visual-post-compare-revision__body' },
-				diffResult.error
-					? el(Notice, { status: 'error', isDismissible: false }, diffResult.error.message)
-					: el(
+				el(
 						'div',
 						{ className: 'visual-post-compare-revision__canvas-shell' },
 						el('div', {
@@ -3393,7 +3398,10 @@
 						el(
 							'div',
 							{ className: 'visual-post-compare-revision__canvas', ref: canvasRef, tabIndex: 0, role: 'region', 'aria-label': __('Comparison preview', 'revisionary') },
-							activeCanvasTab === 'fields' ? fieldsSection : [
+							activeCanvasTab === 'fields' ? fieldsSection : (
+                                diffResult.error
+                                    ? el(Notice, { status: 'error', isDismissible: false }, diffResult.error.message)
+                                    : [
 							...editorStyleElements,
 						el('style', null, REVISION_DIFF_STYLES + (classicDiff ? classicDiff.styles : '')),
 							el('div', {
@@ -3440,8 +3448,9 @@
 							wp.hooks.applyFilters('visual_post_compare.render_content', el('div', previewProps), comparison, { displayedPost, comparisonBase, isCurrentReference, lacksPreviousRevision })
 						),
 							]
+							)
 						),
-						activeCanvasTab === 'content' ? wp.hooks.applyFilters('visual_post_compare.render_markers', diffMarkerNav, comparison) : null
+						activeCanvasTab === 'content' && !diffResult.error ? wp.hooks.applyFilters('visual_post_compare.render_markers', diffMarkerNav, comparison) : null
 					),
 				el(
 					'aside',

@@ -1,5 +1,64 @@
 <?php
 
+function pmxe_run_real_time_exports($post_id)
+{
+
+		        if (wp_is_post_revision($post_id)) {
+			        return;
+		        }
+
+		        // If it's not published, don't proceed
+		        if (get_post_status($post_id) != 'publish') {
+			        return;
+		        }
+
+		        $post = get_post($post_id);
+
+		        // Calculate difference between post date and modified date
+		        $post_date = strtotime($post->post_date_gmt);
+		        $modified_date = strtotime($post->post_modified_gmt);
+		        $date_diff = abs($post_date - $modified_date);
+
+		        // If the difference is 5 seconds or less, we can consider it as a newly published post.
+		        if ($date_diff > 5) {
+			        return;
+		        }
+
+		        if ($post->post_type === 'shop_order' || ($post->post_type === 'property' && class_exists('Easy_Real_Estate'))) {
+			        return;
+		        }
+
+		        if ($post->post_type === 'product' || $post->post_type === 'product_variation') {
+			        $addonsService = new \Wpae\App\Service\Addons\AddonService();
+
+			        if(!$addonsService->isWooCommerceProductAddonActive() && !$addonsService->isWooCommerceAddonActive()) {
+				        return;
+			        }
+		        }
+
+		        $exportList = \Wpae\App\Service\RealTimeExports::running();
+
+		        foreach ($exportList as $export) {
+			        if (
+				        isset($export['options']['enable_real_time_exports']) &&
+				        $export['options']['enable_real_time_exports'] &&
+				        isset($export['options']['enable_real_time_exports_running']) &&
+				        $export['options']['enable_real_time_exports_running']
+			        ) {
+				        if (in_array($post->post_type, $export['options']['cpt'])) {
+
+					        if ($post_id) {
+
+						        $exportRecord = new PMXE_Export_Record();
+						        $exportRecord->getById($export['id']);
+						        $exportRecord->execute(false, true, $post_id);
+					        }
+				        }
+			        }
+		        }
+
+}
+
 function pmxe_init()
 {
     if ( ! empty($_GET['zapier_auth']) )
@@ -9,7 +68,7 @@ function pmxe_init()
 
             $zapier_api_key = PMXE_Plugin::getInstance()->getOption('zapier_api_key');
 
-            if ( ! empty($zapier_api_key) and $zapier_api_key == $_GET['api_key'] )
+            if ( ! empty($zapier_api_key) and wp_all_export_secret_matches( $zapier_api_key, $_GET['api_key'] ) )
             {
                 // Inside the matched arm on purpose: refusing ahead of the key
                 // compare would make every URL an anonymous licence-state probe.
@@ -53,65 +112,7 @@ function pmxe_init()
         if ($slug) {
 
 	        // The 'wp_insert_post-type' hook fires after all metadata is saved.
-	        add_action('wp_insert_' . $slug, function ($post_id) {
-
-		        if (wp_is_post_revision($post_id)) {
-			        return;
-		        }
-
-		        // If it's not published, don't proceed
-		        if (get_post_status($post_id) != 'publish') {
-			        return;
-		        }
-
-		        $post = get_post($post_id);
-
-		        // Calculate difference between post date and modified date
-		        $post_date = strtotime($post->post_date_gmt);
-		        $modified_date = strtotime($post->post_modified_gmt);
-		        $date_diff = abs($post_date - $modified_date);
-
-		        // If the difference is 5 seconds or less, we can consider it as a newly published post.
-		        if ($date_diff > 5) {
-			        return;
-		        }
-
-		        if ($post->post_type === 'shop_order' || ($post->post_type === 'property' && class_exists('Easy_Real_Estate'))) {
-			        return;
-		        }
-
-		        if ($post->post_type === 'product' || $post->post_type === 'product_variation') {
-			        $addonsService = new \Wpae\App\Service\Addons\AddonService();
-
-			        if(!$addonsService->isWooCommerceProductAddonActive() && !$addonsService->isWooCommerceAddonActive()) {
-				        return;
-			        }
-		        }
-
-		        $list = new PMXE_Export_List();
-
-		        $exportList = $list->setColumns($list->getTable() . '.*')->getBy();
-
-		        foreach ($exportList as $export) {
-			        if (
-				        isset($export['options']['enable_real_time_exports']) &&
-				        $export['options']['enable_real_time_exports'] &&
-				        isset($export['options']['enable_real_time_exports_running']) &&
-				        $export['options']['enable_real_time_exports_running']
-			        ) {
-				        if (in_array($post->post_type, $export['options']['cpt'])) {
-
-					        if ($post_id) {
-
-						        $exportRecord = new PMXE_Export_Record();
-						        $exportRecord->getById($export['id']);
-						        $exportRecord->execute(false, true, $post_id);
-					        }
-				        }
-			        }
-		        }
-
-	        });
+	        add_action('wp_insert_' . $slug, 'pmxe_run_real_time_exports');
         }
     }
 
@@ -149,8 +150,7 @@ function pmxe_init()
 
         $property_id = $post->ID;
 
-        $list = new PMXE_Export_List();
-        $exportList = $list->setColumns($list->getTable() . '.*')->getBy();
+        $exportList = \Wpae\App\Service\RealTimeExports::running();
 
         foreach ($exportList as $export) {
             if (

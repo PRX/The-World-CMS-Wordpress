@@ -4,32 +4,30 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PublishPress Revisions Free 3.8.0-rc4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-29T04:26:37+00:00\n"
-"PO-Revision-Date: 2026-11-17 18:44+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: he_IL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 ? 0 : (n == 2 ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3)));\n"
-"% 10 == 0) ? 2: 3)));\n"
-"% 10 == 0) ? 2 : 3)));\n"
-"X-Domain: revisionary\n"
+"POT-Creation-Date: 2026-10-29T04:26:37+00:00\n"
+"PO-Revision-Date: 2026-12-16 22:48+0000\n"
 "X-Generator: WP-CLI 2.13.0-alpha\n"
+"X-Domain: revisionary\n"
+"Language: he_IL\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 ? 0 : (n == 2 ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3)));\n"
 
+#: revisionary.php:5
 #. Plugin Name of the plugin
-#: revisionary.php:3
 msgid "PublishPress Revisions Free"
 msgstr "PublishPress Revisions Free"
 
+#: revisionary.php:7
 #. Plugin URI of the plugin
-#: revisionary.php:4
 msgid "https://publishpress.com/revisionary/"
 msgstr "https://publishpress.com/revisionary/"
 
+#: revisionary.php:9
 #. Description of the plugin
-#: revisionary.php:5
 msgid ""
 "Maintain published content with teamwork and precision using the Revisions "
 "model to submit, approve and schedule changes."
@@ -37,190 +35,206 @@ msgstr ""
 "שמור תוכן שפורסם עם עבודת צוות ודיוק באמצעות מודל ה-Revisions כדי להגיש, "
 "לאשר ולתכנן שינויים."
 
+#: revisionary.php:11
+#: includes/Mcp/bootstrap.php:16
 #. Author of the plugin
-#: revisionary.php:6
 msgid "PublishPress"
 msgstr "PublishPress"
 
+#: revisionary.php:13
 #. Author URI of the plugin
-#: revisionary.php:7
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
 
-#: admin/action-scheduler_rvy.php:74
+#: admin/action-scheduler_rvy.php:75
 #, php-format
 msgid "Migrate %d Scheduled Revision"
 msgid_plural "Migrate %d Scheduled Revisions"
-msgstr[0] "מיגר %d Revision מתוכננת"
-msgstr[1] "מיגר %d Revisions מתוכננות"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "העבר %d גרסה מתוזמנת"
+msgstr[1] "העבר %d גרסאות מתוזמנות"
+msgstr[2] "העבר %d גרסאות מתוזמנות"
+msgstr[3] "העבר %d גרסאות מתוזמנות"
 
-#: admin/action-scheduler_rvy.php:90 admin/action-scheduler_rvy.php:94
+#: admin/action-scheduler_rvy.php:91
+#: admin/action-scheduler_rvy.php:95
 msgid "Migration failed."
 msgstr "המיגרציה נכשלה."
 
-#: admin/action-scheduler_rvy.php:105 admin/action-scheduler_rvy.php:302
+#: admin/action-scheduler_rvy.php:106
+#: admin/action-scheduler_rvy.php:306
 msgid "Permission denied."
 msgstr "הגישה נדחתה."
 
-#: admin/action-scheduler_rvy.php:107
+#: admin/action-scheduler_rvy.php:108
 msgid "Action Scheduler is unavailable."
 msgstr "Scheduler של פעולה אינו זמין."
 
-#: admin/action-scheduler_rvy.php:133
+#: admin/action-scheduler_rvy.php:134
 msgid "No Scheduled Revisions could be migrated."
 msgstr "לא ניתן היה למגר Revisions מתוכננות."
 
-#: admin/action-scheduler_rvy.php:139
+#: admin/action-scheduler_rvy.php:140
 #, php-format
 msgid "%d Scheduled Revisions remaining."
 msgstr "%d Revisions מתוכננות נשארו."
 
-#: admin/action-scheduler_rvy.php:140
+#: admin/action-scheduler_rvy.php:141
 msgid "Scheduled Revision migration complete."
 msgstr "מיגרציית ה-Revisions המתוכננות הושלמה."
 
-#: admin/action-scheduler_rvy.php:193 admin/action-scheduler_rvy.php:194
-#: admin/admin_rvy.php:282 admin/revision-queue_rvy.php:172
-#: rvy_init-functions.php:381 visual-compare_rvy.php:176
+#: admin/action-scheduler_rvy.php:194
+#: admin/action-scheduler_rvy.php:195
+#: admin/admin_rvy.php:284
+#: admin/revision-queue_rvy.php:172
+#: rvy_init-functions.php:416
+#: visual-compare_rvy.php:176
 msgid "Scheduled Revisions"
 msgstr "גרסאות מתוכננות"
 
-#: admin/action-scheduler_rvy.php:209
+#: admin/action-scheduler_rvy.php:210
 msgid "Scheduling Log"
 msgstr "יומן תזמון"
 
-#: admin/action-scheduler_rvy.php:211 admin/admin-posts_rvy.php:292
-#: admin/class-list-table-archive.php:659 admin/post-edit-block-ui_rvy.php:165
-#: admin/post-edit_rvy.php:136 rvy_init-functions.php:488
+#: admin/action-scheduler_rvy.php:212
+#: admin/admin-posts_rvy.php:297
+#: admin/class-list-table-archive.php:477
+#: admin/post-edit-block-ui_rvy.php:175
+#: admin/post-edit_rvy.php:136
+#: rvy_init-functions.php:523
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3204
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3205
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3457
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3466
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3225
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3226
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3478, fuzzy
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3487
 msgid "Revision"
-msgstr "Revision"
+msgstr "גרסה"
 
-#: admin/action-scheduler_rvy.php:212 admin/class-list-table_rvy.php:2226
-#: admin/history_rvy.php:1427 admin/post-editor-workflow-ui_rvy.php:74
-#: admin/post-editor-workflow-ui_rvy.php:115
-#: admin/post-editor-workflow-ui_rvy.php:233
+#: admin/action-scheduler_rvy.php:213
+#: admin/class-list-table_rvy.php:2226
+#: admin/history_rvy.php:1450
+#: admin/options.php:2443
+#: admin/post-editor-workflow-ui_rvy.php:76
+#: admin/post-editor-workflow-ui_rvy.php:118
+#: admin/post-editor-workflow-ui_rvy.php:239
 #: admin/RevisionEditSubmitMetabox.php:125
 msgid "Preview"
 msgstr "תצוגה מקדימה"
 
-#: admin/action-scheduler_rvy.php:213 admin/action-scheduler_rvy.php:408
-#: admin/action-scheduler_rvy.php:465, fuzzy
+#: admin/action-scheduler_rvy.php:214
+#: admin/action-scheduler_rvy.php:436
+#: admin/action-scheduler_rvy.php:495
 msgid "Hook"
-msgstr "Hook"
+msgstr "וו"
 
-#: admin/action-scheduler_rvy.php:214 admin/class-list-table_rvy.php:828
-#: admin/options.php:1242
+#: admin/action-scheduler_rvy.php:215
+#: admin/class-list-table_rvy.php:825
+#: admin/options.php:1398
 msgid "Publication"
 msgstr "פרסום"
 
-#: admin/action-scheduler_rvy.php:215 admin/action-scheduler_rvy.php:409
-#: admin/action-scheduler_rvy.php:466
+#: admin/action-scheduler_rvy.php:216
+#: admin/action-scheduler_rvy.php:437
+#: admin/action-scheduler_rvy.php:496
 msgid "Arguments"
 msgstr "ארגומנטים"
 
-#: admin/action-scheduler_rvy.php:216 admin/action-scheduler_rvy.php:410
-#: admin/action-scheduler_rvy.php:467
+#: admin/action-scheduler_rvy.php:217
+#: admin/action-scheduler_rvy.php:438
+#: admin/action-scheduler_rvy.php:497
 msgid "Scheduled Date"
 msgstr "תאריך מתוכנן"
 
-#: admin/action-scheduler_rvy.php:217 admin/action-scheduler_rvy.php:419
-#: admin/action-scheduler_rvy.php:468
+#: admin/action-scheduler_rvy.php:218
+#: admin/action-scheduler_rvy.php:447
+#: admin/action-scheduler_rvy.php:498
 msgid "Log"
 msgstr "יומן"
 
-#: admin/action-scheduler_rvy.php:225
+#: admin/action-scheduler_rvy.php:226
 msgid "Search revision or hook ID"
 msgstr "חפש Revision או מזהה Hook"
 
-#: admin/action-scheduler_rvy.php:278 admin/class-list-table_rvy.php:861
+#: admin/action-scheduler_rvy.php:282
+#: admin/class-list-table_rvy.php:861
 msgid "View preview"
 msgstr "הצג תצוגה מקדימה"
 
-#: admin/action-scheduler_rvy.php:306
+#: admin/action-scheduler_rvy.php:313
 #, php-format
 msgid ""
 "Note: %1$d Revision is scheduled for future publication with legacy "
-"triggering. %2$s for better reliability."
+"triggering."
 msgid_plural ""
 "Note: %1$d Revisions are scheduled for future publication with legacy "
-"triggering. %2$s for better reliability."
-msgstr[0] ""
-"הערה: %1$d גרסה מתוכננת לפרסום עתידי עם הפעלת ירושה. %2$s כדי לשפר את "
-"האמינות."
-msgstr[1] ""
-"הערה: %1$d גרסאות מתוכננות לפרסום עתידי עם הפעלת ירושה. %2$s כדי לשפר את "
-"האמינות."
-msgstr[2] ""
-msgstr[3] ""
+"triggering."
+msgstr[0] "הערה: %1$d מהדורה מתוכננת לפרסום עתידי באמצעות מנגנון ההפעלה הישן."
+msgstr[1] "הערה: %1$d מהדורות מתוכננות לפרסום עתידי באמצעות מנגנון ההפעלה הישן."
+msgstr[2] "הערה: %1$d גרסאות מתוזמנות לפרסום עתידי באמצעות מנגנון ההפעלה הישן."
+msgstr[3] "הערה: %1$d גרסאות מתוזמנות לפרסום עתידי באמצעות מנגנון ההפעלה הישן."
 
-#: admin/action-scheduler_rvy.php:312
-msgid "Migrate it to Action Scheduler"
-msgid_plural "Migrate those to Action Scheduler"
-msgstr[0] "מיגר זאת ל-Scheduler של פעולה"
-msgstr[1] "מיגר את אלה ל-Scheduler של פעולה"
-msgstr[2] ""
-msgstr[3] ""
+#: admin/action-scheduler_rvy.php:322
+msgid "Migrate it to Action Scheduler for better reliability"
+msgid_plural "Migrate those to Action Scheduler for better reliability"
+msgstr[0] "מיגר אותו ל- Action Scheduler כדי לשפר את האמינות."
+msgstr[1] "מיגר אותם ל- Action Scheduler כדי לשפר את האמינות."
+msgstr[2] "מיגר אותם ל- Action Scheduler כדי לשפר את האמינות."
+msgstr[3] "מיגר אותם ל- Action Scheduler כדי לשפר את האמינות."
 
-#: admin/action-scheduler_rvy.php:338
+#: admin/action-scheduler_rvy.php:345
 msgid ""
-"Scheduler details show up to 100 accessible scheduled revisions and their 10"
-" most recent actions. Historical logs are omitted from this view."
-msgstr ""
-"פרטי המתזים מציגים עד 100 גרסאות מתוזמנות נגישות והפעולות האחרונות שלהן 10. "
-"יומני היסטוריה הושמטו מהתצוגה הזו."
+"Scheduler details show up to 100 accessible scheduled revisions and their "
+"10 most recent actions."
+msgstr "פרטי המערכת מציגים עד 100 גרסאות מתוזמנות נגישות ו-10 הפעולות האחרונות שלהן."
 
-#: admin/action-scheduler_rvy.php:398 admin/action-scheduler_rvy.php:447
+#: admin/action-scheduler_rvy.php:426
+#: admin/action-scheduler_rvy.php:475
 msgid "Missed Schedule"
 msgstr "לו\"ז חסר"
 
-#: admin/action-scheduler_rvy.php:398 admin/action-scheduler_rvy.php:450
-#: admin/action-scheduler_rvy.php:455 admin/class-list-table_rvy.php:1691
-#: admin/revisions.php:72 rvy_init-functions.php:382
+#: admin/action-scheduler_rvy.php:426
+#: admin/action-scheduler_rvy.php:478
+#: admin/action-scheduler_rvy.php:483
+#: admin/class-list-table_rvy.php:1691
+#: admin/revisions.php:72
+#: rvy_init-functions.php:417
 msgid "Scheduled"
 msgstr "מתוכנן"
 
-#: admin/action-scheduler_rvy.php:401, fuzzy
+#: admin/action-scheduler_rvy.php:429
 msgid "Scheduler"
-msgstr "Scheduler"
+msgstr "מתזמן"
 
-#: admin/action-scheduler_rvy.php:401, fuzzy
+#: admin/action-scheduler_rvy.php:429
 msgid "WP-Cron"
 msgstr "WP-Cron"
 
-#: admin/action-scheduler_rvy.php:404
+#: admin/action-scheduler_rvy.php:432
 msgid "Non-repeating"
 msgstr "לא חוזר"
 
-#: admin/action-scheduler_rvy.php:406
+#: admin/action-scheduler_rvy.php:434
 #, php-format
 msgid "%s seconds"
 msgstr "%s שניות"
 
-#: admin/action-scheduler_rvy.php:411
+#: admin/action-scheduler_rvy.php:439
 msgid "Recurrence"
 msgstr "חזרתיות"
 
-#: admin/action-scheduler_rvy.php:414
+#: admin/action-scheduler_rvy.php:442
 msgid "Requested Publication"
 msgstr "פרסום מתבקש"
 
-#: admin/action-scheduler_rvy.php:416
+#: admin/action-scheduler_rvy.php:444
 msgid "Event"
 msgstr "אירוע"
 
-#: admin/action-scheduler_rvy.php:417
+#: admin/action-scheduler_rvy.php:445
 msgid "No matching WP-Cron event was found."
 msgstr "לא נמצא אירוע WP-Cron תואם."
 
-#: admin/action-scheduler_rvy.php:420
+#: admin/action-scheduler_rvy.php:448
 msgid ""
 "WP-Cron does not retain an execution log. These details show the currently "
 "registered events only."
@@ -228,36 +242,43 @@ msgstr ""
 "WP-Cron אינו שומר יומן ביצוע. פרטים אלה מציגים רק את האירועים הרשומים "
 "הנוכחיים."
 
-#: admin/action-scheduler_rvy.php:422 admin/action-scheduler_rvy.php:470
+#: admin/action-scheduler_rvy.php:450
+#: admin/action-scheduler_rvy.php:500
 msgid "Click to view scheduling log."
 msgstr "לחץ כדי להציג את יומן התזמון."
 
-#: admin/action-scheduler_rvy.php:423 admin/action-scheduler_rvy.php:471
+#: admin/action-scheduler_rvy.php:451
+#: admin/action-scheduler_rvy.php:501
 msgid "(view scheduling log)"
 msgstr "(הצג יומן תזמון)"
 
-#: admin/action-scheduler_rvy.php:425 admin/action-scheduler_rvy.php:472
-#: admin/class-list-table-archive.php:835 functions.php:567
+#: admin/action-scheduler_rvy.php:453
+#: admin/action-scheduler_rvy.php:502
+#: admin/class-list-table-archive.php:653
+#: functions.php:661
 msgid "Scheduled Revision Publication"
 msgstr "פרסום Revision מתוכנן"
 
-#: admin/admin-init_rvy.php:146 admin/admin-init_rvy.php:387
+#: admin/admin-init_rvy.php:147
+#: admin/admin-init_rvy.php:388
 msgid "Sorry, you are not allowed to delete this revision."
 msgstr "סליחה, אין לך הרשאה למחוק Revision זו."
 
-#: admin/admin-init_rvy.php:150 admin/admin-init_rvy.php:401
+#: admin/admin-init_rvy.php:151
+#: admin/admin-init_rvy.php:402
 msgid "Error in deleting."
 msgstr "שגיאה במחיקה."
 
-#: admin/admin-init_rvy.php:241 admin/admin-init_rvy.php:353
+#: admin/admin-init_rvy.php:242
+#: admin/admin-init_rvy.php:354
 msgid "Sorry, you are not allowed to approve this revision."
 msgstr "סליחה, אתה לא מורשה לאשר את השינוי הזה."
 
-#: admin/admin-init_rvy.php:278
+#: admin/admin-init_rvy.php:279
 msgid "Sorry, you are not allowed to submit this revision."
 msgstr "סליחה, אתה לא מורשה להגיש את השינוי הזה."
 
-#: admin/admin-init_rvy.php:318
+#: admin/admin-init_rvy.php:319
 msgid "Sorry, you are not allowed to decline this revision."
 msgstr "סליחה, אתה לא מורשה לדחות את השינוי הזה."
 
@@ -278,37 +299,51 @@ msgstr "השינוי פורסם."
 msgid ""
 "The unfiltered_html capability is required to create a revision of this "
 "post. See %sdocumentation%s."
-msgstr ""
-"נדרשת יכולת unfiltered_html כדי ליצור שינוי של פוסט זה. ראה %sתיעוד%s."
+msgstr "נדרשת יכולת unfiltered_html כדי ליצור שינוי של פוסט זה. ראה %sתיעוד%s."
 
-#: admin/admin-posts_rvy.php:208 rvy_init-functions.php:824
+#: admin/admin-posts_rvy.php:208
+#: rvy_init-functions.php:882
 msgid "The post already has a revision in process."
 msgstr "לפוסט כבר יש שינוי בתהליך."
 
-#: admin/admin-posts_rvy.php:309
+#: admin/admin-posts_rvy.php:213
+#: rvy_init-functions.php:868
+msgid "Revisions are disabled for posts in this term."
+msgstr "גרסאות מושבתות עבור פוסטים בתנאי זה."
+
+#: admin/admin-posts_rvy.php:314
 msgid "Has Revision"
 msgstr "יש שינוי"
 
-#: admin/admin-posts_rvy.php:329 admin/admin_rvy.php:468
-#: admin/admin_rvy.php:538 admin/options.php:185 admin/options.php:679
+#: admin/admin-posts_rvy.php:334
+#: admin/admin_rvy.php:470
+#: admin/admin_rvy.php:540
+#: admin/options.php:426
+#: admin/options.php:832
 msgid "New Revisions"
 msgstr "שינויים חדשים"
 
-#: admin/admin-posts_rvy.php:352 admin/class-list-table_rvy.php:2349
-#: admin/duplicate-capabilities_rvy.php:47 rvy_init-functions.php:282
+#: admin/admin-posts_rvy.php:357
+#: admin/class-list-table_rvy.php:2349
+#: admin/duplicate-capabilities_rvy.php:47
+#: rvy_init-functions.php:317
 msgid "Duplicate"
 msgstr "שכפל"
 
-#: admin/admin-posts_rvy.php:359 admin/class-list-table_rvy.php:1065
+#: admin/admin-posts_rvy.php:367
+#: admin/class-list-table_rvy.php:1065
 #: admin/class-list-table_rvy.php:2338
-#: admin/edit-revision-classic-ui_rvy.php:216 admin/history_rvy.php:1469
-#: admin/post-editor-workflow-ui_rvy.php:120
-#: admin/post-editor-workflow-ui_rvy.php:234
-#: admin/RevisionEditSubmitMetabox.php:198 front_rvy.php:673
+#: admin/edit-revision-classic-ui_rvy.php:215
+#: admin/history_rvy.php:1492
+#: admin/post-editor-workflow-ui_rvy.php:126
+#: admin/post-editor-workflow-ui_rvy.php:240
+#: admin/RevisionEditSubmitMetabox.php:198
+#: front_rvy.php:673
 msgid "Edit"
 msgstr "ערוך"
 
-#: admin/admin_lib-mu_rvy.php:12 admin/options.php:371
+#: admin/admin_lib-mu_rvy.php:12
+#: admin/options.php:506
 msgid "PublishPress Revisions Network Settings"
 msgstr "הגדרות רשת של PublishPress Revisions"
 
@@ -316,7 +351,8 @@ msgstr "הגדרות רשת של PublishPress Revisions"
 msgid "Network Settings"
 msgstr "הגדרות רשת"
 
-#: admin/admin_lib-mu_rvy.php:23 admin/options.php:373
+#: admin/admin_lib-mu_rvy.php:23
+#: admin/options.php:508
 msgid "PublishPress Revisions Network Defaults"
 msgstr "ברירות מחדל לרשת של PublishPress Revisions"
 
@@ -324,104 +360,119 @@ msgstr "ברירות מחדל לרשת של PublishPress Revisions"
 msgid "Network Defaults"
 msgstr "ברירות מחדל לרשת"
 
-#: admin/admin_rvy.php:374 admin/admin_rvy.php:403 admin/history_rvy.php:298
-#: admin/history_rvy.php:310 front-notice.php:61
+#: admin/admin_rvy.php:376
+#: admin/admin_rvy.php:405
+#: admin/history_rvy.php:298
+#: admin/history_rvy.php:310
+#: front-notice.php:61
 msgid "Revisions"
 msgstr "שינויים"
 
-#: admin/admin_rvy.php:477 admin/admin_rvy.php:478 admin/admin_rvy.php:539
-#: admin/options.php:184 admin/options.php:580
-#: admin/revision-archive_rvy.php:99 admin/revisions.php:236
+#: admin/admin_rvy.php:479
+#: admin/admin_rvy.php:480
+#: admin/admin_rvy.php:541
+#: admin/options.php:425
+#: admin/options.php:733
+#: admin/revision-archive_rvy.php:99
+#: admin/revisions.php:236
 #: visual-compare_rvy.php:144
 msgid "Past Revisions"
 msgstr "שינויים קודמים"
 
-#: admin/admin_rvy.php:495 admin/options.php:377
+#: admin/admin_rvy.php:497
+#: admin/options.php:512
 msgid "PublishPress Revisions Settings"
 msgstr "הגדרות PublishPress Revisions"
 
-#: admin/admin_rvy.php:495 admin/admin_rvy.php:542 admin/options.php:179
+#: admin/admin_rvy.php:497
+#: admin/admin_rvy.php:544
+#: admin/options.php:420
 msgid "Settings"
 msgstr "הגדרות"
 
-#: admin/admin_rvy.php:504 admin/admin_rvy.php:505 admin/admin_rvy.php:545
-#: admin/options.php:2134 admin/options.php:2162 admin/options.php:2423
-#: admin/options.php:2820 includes/CoreAdmin.php:214
+#: admin/admin_rvy.php:506
+#: admin/admin_rvy.php:507
+#: admin/admin_rvy.php:547
+#: admin/options.php:1984
+#: admin/options.php:2011
+#: admin/options.php:2705
+#: admin/options.php:3108
+#: includes/CoreAdmin.php:214
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2680
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2701
 msgid "Upgrade to Pro"
 msgstr "שדרג לגרסה מקצועית"
 
-#: admin/admin_rvy.php:586
+#: admin/admin_rvy.php:588
 msgid "Can edit draft Posts from other users."
 msgstr "יכול לערוך פוסטים טיוטה של משתמשים אחרים."
 
-#: admin/admin_rvy.php:587
+#: admin/admin_rvy.php:589
 msgid "Can edit Revisions from other users."
 msgstr "יכול לערוך שינויים של משתמשים אחרים."
 
-#: admin/admin_rvy.php:588
+#: admin/admin_rvy.php:590
 msgid "Can see New Revisions from other users."
 msgstr "יכול לראות שינויים חדשים של משתמשים אחרים."
 
-#: admin/admin_rvy.php:589
+#: admin/admin_rvy.php:591
 msgid "Can access New Revisions."
 msgstr "יכול לגשת לשינויים חדשים."
 
-#: admin/admin_rvy.php:590
+#: admin/admin_rvy.php:592
 msgid "Can manage Unsubmitted Revisions."
 msgstr "יכול לנהל שינויים שלא הוגשו."
 
-#: admin/admin_rvy.php:591
+#: admin/admin_rvy.php:593
 msgid "Preview other user's Revisions (without needing editing access)."
 msgstr "תצוגה מקדימה של שינויים של משתמשים אחרים (בלי צורך בגישה לעריכה)."
 
-#: admin/admin_rvy.php:592
+#: admin/admin_rvy.php:594
 msgid "Restore an archived Revision as the current revision."
 msgstr "שחזר שינוי ארכיון כשינוי הנוכחי."
 
-#: admin/admin_rvy.php:593
+#: admin/admin_rvy.php:595
 msgid "View Past Revisions."
 msgstr "ראה שינויים קודמים."
 
-#: admin/admin_rvy.php:621
+#: admin/admin_rvy.php:623
 msgid "Review PublishPress Revisions on WordPress.org"
 msgstr "סקור את PublishPress Revisions ב-WordPress.org"
 
-#: admin/admin_rvy.php:623
+#: admin/admin_rvy.php:625
 #, php-format
 msgid "If you like %1$s, please leave us a %2$s rating. Thank you!"
 msgstr "אם אתה אוהב %1$s, נא להשאיר לנו דירוג %2$s. תודה!"
 
-#: admin/admin_rvy.php:634
+#: admin/admin_rvy.php:636
 msgid "About PublishPress Revisions"
 msgstr "על PublishPress Revisions"
 
-#: admin/admin_rvy.php:634
+#: admin/admin_rvy.php:636
 msgid "About"
 msgstr "על"
 
-#: admin/admin_rvy.php:636
+#: admin/admin_rvy.php:638
 msgid "PublishPress Revisions Documentation"
 msgstr "תיעוד של PublishPress Revisions"
 
-#: admin/admin_rvy.php:636
+#: admin/admin_rvy.php:638
 msgid "Documentation"
 msgstr "תיעוד"
 
-#: admin/admin_rvy.php:638
+#: admin/admin_rvy.php:640
 msgid "Contact the PublishPress team"
 msgstr "צור קשר עם צוות PublishPress"
 
-#: admin/admin_rvy.php:638
+#: admin/admin_rvy.php:640
 msgid "Contact"
 msgstr "צור קשר"
 
-#: admin/admin_rvy.php:644
+#: admin/admin_rvy.php:646
 msgid "Visit PublishPress"
 msgstr "בקר ב-PublishPress"
 
-#: admin/admin_rvy.php:692
+#: admin/admin_rvy.php:694
 msgid "More information"
 msgstr "מידע נוסף"
 
@@ -449,268 +500,321 @@ msgstr "בטל בחירה"
 
 #: admin/class-list-table-archive.php:27
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:70
-msgid ""
-"This was an update to a revision which is still in the workflow process."
+msgid "This was an update to a revision which is still in the workflow process."
 msgstr "זה היה עדכון לגרסה שעדיין בתהליך העבודה."
 
 #: admin/class-list-table-archive.php:29
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:71
-msgid ""
-"This was an update to a revision which was published after further editing."
+msgid "This was an update to a revision which was published after further editing."
 msgstr "זה היה עדכון לגרסה שפורסמה לאחר עריכה נוספת."
 
-#: admin/class-list-table-archive.php:271
+#: admin/class-list-table-archive.php:230
 #, php-format
 msgid "Revision Author: %s"
 msgstr "מחבר גרסה: %s"
 
-#: admin/class-list-table-archive.php:290
+#: admin/class-list-table-archive.php:249
 #, php-format
 msgid "Post Author: %s"
 msgstr "מחבר פוסט: %s"
 
-#: admin/class-list-table-archive.php:300
+#: admin/class-list-table-archive.php:259
 #, php-format
 msgid "Revision Date: %s"
 msgstr "תאריך גרסה: %s"
 
-#: admin/class-list-table-archive.php:310
+#: admin/class-list-table-archive.php:269
 #, php-format
 msgid "Approved by: %s"
 msgstr "מאושר על ידי: %s"
 
-#: admin/class-list-table-archive.php:320
+#: admin/class-list-table-archive.php:279
 #, php-format
 msgid "Publication Date: %s"
 msgstr "תאריך פרסום: %s"
 
-#: admin/class-list-table-archive.php:341 admin/revision-queue_rvy.php:183
+#: admin/class-list-table-archive.php:300
+#: admin/revision-queue_rvy.php:183
 #, php-format
 msgid "Search results for \"%s\""
 msgstr "תוצאות חיפוש עבור \"%s\""
 
-#: admin/class-list-table-archive.php:619 admin/class-list-table_rvy.php:1836
-#: admin/class-list-table_rvy.php:2364 admin/post-edit-block-ui_rvy.php:125
-#: admin/post-edit_rvy.php:123 admin/post-edit_rvy.php:129
+#: admin/class-list-table-archive.php:437
+#: admin/class-list-table_rvy.php:1836
+#: admin/class-list-table_rvy.php:2364
+#: admin/post-edit-block-ui_rvy.php:129
+#: admin/post-edit_rvy.php:123
+#: admin/post-edit_rvy.php:129
 #: admin/RevisionEditSubmitMetabox.php:64
 msgid "Delete Revision"
 msgstr "מחק גרסה"
 
-#: admin/class-list-table-archive.php:658
+#: admin/class-list-table-archive.php:476
 msgid "Select all revisions"
 msgstr "בחר את כל הגרסאות"
 
-#: admin/class-list-table-archive.php:660 admin/class-list-table_rvy.php:804
+#: admin/class-list-table-archive.php:478
+#: admin/class-list-table_rvy.php:801
 #: admin/duplicate-capabilities_rvy.php:47
 msgid "Post Type"
 msgstr "Post Type"
 
-#: admin/class-list-table-archive.php:661 rvy_init-functions.php:489
+#: admin/class-list-table-archive.php:479
+#: rvy_init-functions.php:524
 msgid "Revised By"
 msgstr "תוקן על ידי"
 
-#: admin/class-list-table-archive.php:662 rvy_init-functions.php:490
+#: admin/class-list-table-archive.php:480
+#: rvy_init-functions.php:525
 msgid "Revision Date"
 msgstr "תאריך גרסה"
 
-#: admin/class-list-table-archive.php:663
+#: admin/class-list-table-archive.php:481
 msgid "Action"
 msgstr "פעולה"
 
-#: admin/class-list-table-archive.php:664
+#: admin/class-list-table-archive.php:482
 msgid "Approved By"
 msgstr "מאושר על ידי"
 
-#: admin/class-list-table-archive.php:665
+#: admin/class-list-table-archive.php:483
 msgid "Published Date"
 msgstr "תאריך פורסם"
 
-#: admin/class-list-table-archive.php:666
+#: admin/class-list-table-archive.php:484
 msgid "Published Author"
 msgstr "מחבר פורסם"
 
-#: admin/class-list-table-archive.php:695 admin/class-list-table_rvy.php:1022
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:464
+#: admin/class-list-table-archive.php:513
+#: admin/class-list-table_rvy.php:1022
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:477
 msgid "just now"
 msgstr "עכשיו"
 
-#: admin/class-list-table-archive.php:700 admin/class-list-table_rvy.php:1027
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:469
+#: admin/class-list-table-archive.php:518
+#: admin/class-list-table_rvy.php:1027
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:482
 #, php-format
 msgid "%s minutes ago"
 msgstr "%s דקות לפני"
 
-#: admin/class-list-table-archive.php:700 admin/class-list-table_rvy.php:1027
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:469
+#: admin/class-list-table-archive.php:518
+#: admin/class-list-table_rvy.php:1027
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:482
 #, php-format
 msgid "%s minute ago"
 msgstr "%s דקה לפני"
 
-#: admin/class-list-table-archive.php:707 admin/class-list-table_rvy.php:1034
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:476
+#: admin/class-list-table-archive.php:525
+#: admin/class-list-table_rvy.php:1034
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:489
 #, php-format
 msgid "%s hours ago"
 msgstr "%s שעות לפני"
 
-#: admin/class-list-table-archive.php:707 admin/class-list-table_rvy.php:1034
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:476
+#: admin/class-list-table-archive.php:525
+#: admin/class-list-table_rvy.php:1034
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:489
 #, php-format
 msgid "%s hour ago"
 msgstr "%s שעה לפני"
 
-#: admin/class-list-table-archive.php:837 functions.php:569
+#: admin/class-list-table-archive.php:655
+#: functions.php:663
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1449
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1470
 msgid "Revision Publication"
 msgstr "פרסום גרסה"
 
-#: admin/class-list-table-archive.php:848 functions.php:580
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:394
+#: admin/class-list-table-archive.php:666
+#: functions.php:674
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:407
 #, php-format
 msgid "Autosave of %s"
 msgstr "שמירה אוטומטית של %s"
 
-#: admin/class-list-table-archive.php:853 functions.php:585
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:396
+#: admin/class-list-table-archive.php:671
+#: functions.php:679
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:409
 #, php-format
 msgid "Edit of %s"
 msgstr "עריכה של %s"
 
-#: admin/class-list-table-archive.php:862 functions.php:594
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:401
+#: admin/class-list-table-archive.php:680
+#: functions.php:688
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:414
 msgid "Autosave of published Revision"
 msgstr "שמירה אוטומטית של גרסה פורסמה"
 
-#: admin/class-list-table-archive.php:867 functions.php:599
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:403
+#: admin/class-list-table-archive.php:685
+#: functions.php:693
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:416
 msgid "Edit of published Revision"
 msgstr "עריכה של גרסה פורסמה"
 
-#: admin/class-list-table-archive.php:872 functions.php:604
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:408
+#: admin/class-list-table-archive.php:690
+#: functions.php:698
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:421
 msgid "Autosave"
 msgstr "שמירה אוטומטית"
 
-#: admin/class-list-table-archive.php:874 functions.php:606 functions.php:670
+#: admin/class-list-table-archive.php:692
+#: functions.php:700
+#: functions.php:764
 msgid "Direct Edit"
 msgstr "עריכה ישירה"
 
-#: admin/class-list-table-archive.php:918 admin/class-list-table_rvy.php:800
+#: admin/class-list-table-archive.php:736
+#: admin/class-list-table_rvy.php:797
 msgid "Select revision"
 msgstr "בחר גרסה"
 
-#: admin/class-list-table-archive.php:939
+#: admin/class-list-table-archive.php:757
 msgid "Filter by original post type"
 msgstr "סנן לפי סוג הפוסט המקורי"
 
-#: admin/class-list-table-archive.php:943 admin/class-list-table_rvy.php:1897
+#: admin/class-list-table-archive.php:761
+#: admin/class-list-table_rvy.php:1897
 msgid "All Post Types"
 msgstr "כל סוגי הפוסטים"
 
-#: admin/class-list-table-archive.php:973 admin/class-list-table_rvy.php:1948
+#: admin/class-list-table-archive.php:792
+#: admin/class-list-table_rvy.php:1948
 msgid "Filter by revision author"
 msgstr "סנן לפי מחבר גרסה"
 
-#: admin/class-list-table-archive.php:977 admin/class-list-table_rvy.php:1952
+#: admin/class-list-table-archive.php:796
+#: admin/class-list-table_rvy.php:1952
 msgid "All Revision Authors"
 msgstr "כל מחברי הגרסאות"
 
-#: admin/class-list-table-archive.php:1022 admin/class-list-table_rvy.php:1982
+#: admin/class-list-table-archive.php:842
+#: admin/class-list-table_rvy.php:1982
 msgid "Filter by revision date"
 msgstr "סנן לפי תאריך גרסה"
 
-#: admin/class-list-table-archive.php:1026 admin/class-list-table_rvy.php:1986
+#: admin/class-list-table-archive.php:846
+#: admin/class-list-table_rvy.php:1986
 msgid "All Revision Dates"
 msgstr "כל תאריכי הגרסאות"
 
-#: admin/class-list-table-archive.php:1081
+#: admin/class-list-table-archive.php:903
 msgid "Filter by published date"
 msgstr "סנן לפי תאריך פרסום"
 
-#: admin/class-list-table-archive.php:1085
+#: admin/class-list-table-archive.php:907
 msgid "All Publish Dates"
 msgstr "כל תאריכי הפרסום"
 
-#: admin/class-list-table-archive.php:1118
+#: admin/class-list-table-archive.php:941
 msgid "Filter by approver"
 msgstr "סנן לפי מאשר"
 
-#: admin/class-list-table-archive.php:1122
+#: admin/class-list-table-archive.php:945
 msgid "All Approvers"
 msgstr "כל המאמנים"
 
-#: admin/class-list-table-archive.php:1155 admin/class-list-table_rvy.php:2054
+#: admin/class-list-table-archive.php:979
+#: admin/class-list-table_rvy.php:2054
 msgid "Filter by published author"
 msgstr "סנן לפי מחבר שפורסם"
 
-#: admin/class-list-table-archive.php:1159 admin/class-list-table_rvy.php:2058
+#: admin/class-list-table-archive.php:983
+#: admin/class-list-table_rvy.php:2058
 msgid "All Authors"
 msgstr "כל המחברים"
 
-#: admin/class-list-table-archive.php:1175
-#: admin/class-list-table-archive.php:1355 admin/class-list-table_rvy.php:1080
+#: admin/class-list-table-archive.php:1000
+#: admin/class-list-table-archive.php:1178
+#: admin/class-list-table_rvy.php:1080
 #: admin/class-list-table_rvy.php:2074
 msgid "Filter"
 msgstr "סנן"
 
-#: admin/class-list-table-archive.php:1181 admin/class-list-table_rvy.php:2094
+#: admin/class-list-table-archive.php:1006
+#: admin/class-list-table_rvy.php:2094
 msgid "Reset Filters"
 msgstr "אפס מסננים"
 
-#: admin/class-list-table-archive.php:1212 admin/options.php:2434
+#: admin/class-list-table-archive.php:1032
+#: admin/options.php:2716
 msgid "All"
 msgstr "כל"
 
-#: admin/class-list-table-archive.php:1226
+#: admin/class-list-table-archive.php:1034
 msgid "My Revisions"
 msgstr "המהדורות שלי"
 
-#: admin/class-list-table-archive.php:1281
+#: admin/class-list-table-archive.php:1054
+msgid "Previous page"
+msgstr "עמוד קודם"
+
+#: admin/class-list-table-archive.php:1057
+#. translators: %d: current archive page number.
+#, php-format
+msgid "Page %d"
+msgstr "עמוד %d"
+
+#: admin/class-list-table-archive.php:1059
+msgid "Next page"
+msgstr "עמוד הבא"
+
+#: admin/class-list-table-archive.php:1104
 #, php-format
 msgid "Visually compare changes in %s"
 msgstr "השווה שינויים ב-%s"
 
-#: admin/class-list-table-archive.php:1302
+#: admin/class-list-table-archive.php:1125
 #, php-format
 msgid "Classic text diff for %s"
 msgstr "הבדל טקסט קלאסי עבור %s"
 
-#: admin/class-list-table-archive.php:1322 admin/class-list-table_rvy.php:2388
-#: admin/post-editor-workflow-ui_rvy.php:74
-#: admin/post-editor-workflow-ui_rvy.php:233
+#: admin/class-list-table-archive.php:1145
+#: admin/class-list-table_rvy.php:2388
+#: admin/post-editor-workflow-ui_rvy.php:76
+#: admin/post-editor-workflow-ui_rvy.php:239
 msgid "Preview Revision"
 msgstr "תצוגה מקדימה של מהדורה"
 
-#: admin/class-list-table-archive.php:1336
+#: admin/class-list-table-archive.php:1159
 msgid "Edit parent revision"
 msgstr "ערוך מהדורה הורה"
 
-#: admin/class-list-table-archive.php:1336
+#: admin/class-list-table-archive.php:1159
 msgid "Edit parent post"
 msgstr "ערוך פוסט הורה"
 
-#: admin/class-list-table-archive.php:1337
+#: admin/class-list-table-archive.php:1160
 msgid "Edit Parent"
 msgstr "ערוך הורה"
 
-#: admin/class-list-table-archive.php:1354
+#: admin/class-list-table-archive.php:1177
 msgid "Filter: list revisions of this post"
 msgstr "סנן: רשום מהדורות של פוסט זה"
 
-#: admin/class-list-table-archive.php:1369
+#: admin/class-list-table-archive.php:1192
 msgid "Delete Past Revision"
 msgstr "מחק מהדורה קודמת"
 
-#: admin/class-list-table-archive.php:1370 admin/class-list-table_rvy.php:2371
-#: admin/post-edit_rvy.php:85 admin/revision-ui_rvy.php:296
-#: admin/revision-ui_rvy.php:408
+#: admin/class-list-table-archive.php:1193
+#: admin/class-list-table_rvy.php:2371
+#: admin/post-edit_rvy.php:85
+#: admin/revision-ui_rvy.php:300
+#: admin/revision-ui_rvy.php:412
 #: classes/PublishPress/Revisions/Planner.php:118
 #: classes/PublishPress/Revisions/Planner.php:262
-#: classes/PublishPress/Revisions/PlannerContentBoard.php:22 front_rvy.php:716
+#: classes/PublishPress/Revisions/PlannerContentBoard.php:22
+#: front_rvy.php:720
 msgid "Delete"
 msgstr "מחק"
 
-#: admin/class-list-table-archive.php:1457
+#: admin/class-list-table-archive.php:1281
+msgid ""
+"No accessible revisions on this page. Continue to the next page or adjust "
+"the filters."
+msgstr "אין גרסאות נגישות בעמוד זה. המשך לעמוד הבא או התאם את המסננים."
+
+#: admin/class-list-table-archive.php:1283
 msgid "No revisions found."
 msgstr "לא נמצאו מהדורות."
 
@@ -718,22 +822,27 @@ msgstr "לא נמצאו מהדורות."
 msgid "Sorry, you are not allowed to delete this item."
 msgstr "סליחה, אינך מורשה למחוק פריט זה."
 
-#: admin/class-list-table_rvy.php:803 admin/options.php:797
-#: admin/options.php:960 admin/post-editor-workflow-ui_rvy.php:36
+#: admin/class-list-table_rvy.php:800
+#: admin/options.php:91
+#: admin/post-editor-workflow-ui_rvy.php:36
 msgid "Status"
 msgstr "סטטוס"
 
-#: admin/class-list-table_rvy.php:824 front_rvy.php:793
-#: rvy_init-functions.php:373
+#: admin/class-list-table_rvy.php:821
+#: front_rvy.php:746
+#: front_rvy.php:797
+#: rvy_init-functions.php:408
 msgid "Schedule"
 msgstr "לוח זמנים"
 
-#: admin/class-list-table_rvy.php:889 admin/class-list-table_rvy.php:912
+#: admin/class-list-table_rvy.php:889
+#: admin/class-list-table_rvy.php:912
 #, php-format
 msgid "Scheduled publication: %s"
 msgstr "פרסום מתוכנן: %s"
 
-#: admin/class-list-table_rvy.php:905 admin/history_rvy.php:1340
+#: admin/class-list-table_rvy.php:905
+#: admin/history_rvy.php:1362
 #, php-format
 msgid "%s ago"
 msgstr "%s לפני"
@@ -751,23 +860,24 @@ msgstr "מהדורה זו עדיין לא מתוכננת."
 msgid "Missed schedule"
 msgstr "פספוס בלוח הזמנים"
 
-#. translators: %s: human-readable time difference, e.g. "3 days"
 #: admin/class-list-table_rvy.php:946
+#. translators: %s: human-readable time difference, e.g. "3 days"
 #, php-format
 msgid "in %s"
 msgstr "ב-%s"
 
-#: admin/class-list-table_rvy.php:990 admin/history_rvy.php:1120
+#: admin/class-list-table_rvy.php:990
+#: admin/history_rvy.php:1129
 msgid "No author"
 msgstr "אין מחבר"
 
-#. translators: %s: post title
 #: admin/class-list-table_rvy.php:1064
+#. translators: %s: post title
 msgid "Edit published post"
 msgstr "ערוך פוסט שפורסם"
 
-#. translators: %s: post title
 #: admin/class-list-table_rvy.php:1079
+#. translators: %s: post title
 #, php-format
 msgid "View only revisions of %s"
 msgstr "ראה רק מהדורות של %s"
@@ -809,8 +919,8 @@ msgstr "הפעילות שלי"
 msgid "All %s"
 msgstr "כל %s"
 
-#. translators: Hidden accessibility text.
 #: admin/class-list-table_rvy.php:1740
+#. translators: Hidden accessibility text.
 msgid "Select bulk action"
 msgstr "בחר פעולה בכמות גדולה"
 
@@ -818,43 +928,61 @@ msgstr "בחר פעולה בכמות גדולה"
 msgid "Bulk actions"
 msgstr "פעולות מרובות"
 
-#: admin/class-list-table_rvy.php:1764 admin/revision-ui_rvy.php:410
+#: admin/class-list-table_rvy.php:1764
+#: admin/revision-ui_rvy.php:414
 msgid "Apply"
 msgstr "החל"
 
-#: admin/class-list-table_rvy.php:1819 front_rvy.php:745
-#: rvy_init-functions.php:300 rvy_init-functions.php:356
+#: admin/class-list-table_rvy.php:1819
+#: admin/history_rvy.php:1523
+#: front_rvy.php:749
+#: rvy_init-functions.php:335
+#: rvy_init-functions.php:391
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3213
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3234
 msgid "Submit"
 msgstr "שלח"
 
-#: admin/class-list-table_rvy.php:1824 admin/history_rvy.php:1425
-#: front_rvy.php:742 front_rvy.php:752 front_rvy.php:780 front_rvy.php:814
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:428
-#: includes/visual-post-compare/visual-post-compare.php:390
-#: rvy_init-functions.php:286 rvy_init-functions.php:304
-#: rvy_init-functions.php:342 rvy_init-functions.php:343
-#: rvy_init-functions.php:359 rvy_init-functions.php:360
-#: rvy_init-functions.php:376 rvy_init-functions.php:377
+#: admin/class-list-table_rvy.php:1824
+#: admin/history_rvy.php:1448
+#: front_rvy.php:746
+#: front_rvy.php:784
+#: front_rvy.php:818
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:441
+#: includes/visual-post-compare/visual-post-compare.php:380
+#: rvy_init-functions.php:321
+#: rvy_init-functions.php:339
+#: rvy_init-functions.php:377
+#: rvy_init-functions.php:378
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:395
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:412
 msgid "Approve"
 msgstr "אשר"
 
-#: admin/class-list-table_rvy.php:1825 front_rvy.php:784
+#: admin/class-list-table_rvy.php:1825
+#: front_rvy.php:788
 msgid "Decline"
 msgstr "דחה"
 
 #: admin/class-list-table_rvy.php:1829
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:425
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:438
 msgid "Publish"
 msgstr "פרסם"
 
-#: admin/class-list-table_rvy.php:1832 admin/revision-ui_rvy.php:286
+#: admin/class-list-table_rvy.php:1832
+#: admin/revision-ui_rvy.php:290
 msgid "Unschedule"
 msgstr "בטל תזמון"
 
+#: admin/class-list-table_rvy.php:1836
+#: admin/class-list-table_rvy.php:2360
+#: admin/class-list-table_rvy.php:2364
+#: admin/post-edit-block-ui_rvy.php:129
+#: admin/post-edit_rvy.php:129
+#: admin/RevisionEditSubmitMetabox.php:64
 #. translators: %s: post title
-#: admin/class-list-table_rvy.php:1836 admin/class-list-table_rvy.php:2360
-#: admin/class-list-table_rvy.php:2364 admin/post-edit-block-ui_rvy.php:125
-#: admin/post-edit_rvy.php:129 admin/RevisionEditSubmitMetabox.php:64
 msgid "Discard Revision"
 msgstr "מחק גרסה"
 
@@ -870,7 +998,8 @@ msgstr "סנן לפי מצב גרסה"
 msgid "All Revision Statuses"
 msgstr "כל מצבי הגרסאות"
 
-#: admin/class-list-table_rvy.php:1895 admin/duplicate-capabilities_rvy.php:44
+#: admin/class-list-table_rvy.php:1895
+#: admin/duplicate-capabilities_rvy.php:44
 #: admin/duplicate-capabilities_rvy.php:45
 msgid "Filter by post type"
 msgstr "סנן לפי סוג פוסט"
@@ -904,8 +1033,8 @@ msgstr "מיין בסדר יורד."
 msgid "Compare changes for &#8220;%s&#8221;"
 msgstr "השווה שינויים עבור &#8220;%s&#8221;"
 
-#. translators: %s: post title
 #: admin/class-list-table_rvy.php:2255
+#. translators: %s: post title
 #, php-format
 msgid "&#8220;%s&#8221; (Edit)"
 msgstr "&#8220;%s&#8221; (עריכה)"
@@ -914,11 +1043,11 @@ msgstr "&#8220;%s&#8221; (עריכה)"
 msgid "Publication failed:"
 msgstr "הפרסום נכשל:"
 
-#. translators: %s: post title
 #: admin/class-list-table_rvy.php:2337
-#: admin/post-editor-workflow-ui_rvy.php:234
+#: admin/post-editor-workflow-ui_rvy.php:240
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3114
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3135
+#. translators: %s: post title
 msgid "Edit Revision"
 msgstr "ערוך גרסה"
 
@@ -926,11 +1055,15 @@ msgstr "ערוך גרסה"
 msgid "Discard"
 msgstr "מחק"
 
-#: admin/class-list-table_rvy.php:2402
+#: admin/class-list-table_rvy.php:2403
+#: admin/post-editor-workflow-ui_rvy.php:69
+#: admin/post-editor-workflow-ui_rvy.php:121
+#: revision-workflow_rvy.php:184
 msgid "Compare Changes"
 msgstr "השווה שינויים"
 
-#: admin/duplicate-capabilities_rvy.php:20 admin/options.php:850
+#: admin/duplicate-capabilities_rvy.php:20
+#: admin/options.php:991
 msgid "Duplicate Posts"
 msgstr "פוסטים כפולים"
 
@@ -960,72 +1093,69 @@ msgstr "אפשר תצוגה ציבורית"
 msgid "Publish <b>on approval</b>"
 msgstr "פרסם <b>בהמתנה לאישור</b>"
 
-#: admin/edit-revision-classic-ui_rvy.php:155
+#: admin/edit-revision-classic-ui_rvy.php:154
 #, php-format
 msgid "Revision updated. %sView Preview%s"
 msgstr "הגרסה עודכנה. %sתצוגה מקדימה%s"
 
-#: admin/edit-revision-classic-ui_rvy.php:157
+#: admin/edit-revision-classic-ui_rvy.php:156
 msgid "Revision updated."
 msgstr "הגרסה עודכנה."
 
-#. translators: Publish box date string. 1: Date, 2: Time. See
-#. https://www.php.net/manual/datetime.format.php
-#: admin/edit-revision-classic-ui_rvy.php:174
+#: admin/edit-revision-classic-ui_rvy.php:173
+#. translators: Publish box date string. 1: Date, 2: Time. See https://www.php.net/manual/datetime.format.php
 #, php-format
 msgid "%1$s at %2$s"
 msgstr "%1$s בשעה %2$s"
 
-#. translators: Post date information. %s: Date on which the post is currently
-#. scheduled to be published.
-#: admin/edit-revision-classic-ui_rvy.php:183
+#: admin/edit-revision-classic-ui_rvy.php:182
 #: admin/RevisionEditSubmitMetabox.php:187
+#. translators: Post date information. %s: Date on which the post is currently scheduled to be published.
 #, php-format
 msgid "Scheduled for: %s"
 msgstr "מתוכנן ל: %s"
 
-#. translators: Post date information. %s: Date on which the post was
-#. published.
-#: admin/edit-revision-classic-ui_rvy.php:186
+#: admin/edit-revision-classic-ui_rvy.php:185
+#. translators: Post date information. %s: Date on which the post was published.
 #, php-format
 msgid "Published on: %s"
 msgstr "פורסם ב: %s"
 
-#: admin/edit-revision-classic-ui_rvy.php:188
-#: admin/edit-revision-classic-ui_rvy.php:202
+#: admin/edit-revision-classic-ui_rvy.php:187
+#: admin/edit-revision-classic-ui_rvy.php:201
 msgid "Publish <b>immediately</b>"
 msgstr "פרסם <b>מיידית</b>"
 
-#. translators: Post date information. %s: Date on which the post is to be
-#. published.
-#: admin/edit-revision-classic-ui_rvy.php:191
+#: admin/edit-revision-classic-ui_rvy.php:190
+#. translators: Post date information. %s: Date on which the post is to be published.
 #, php-format
 msgid "Schedule for: %s"
 msgstr "מתוכנן ל: %s"
 
-#. translators: Post date information. %s: Date on which the post is to be
-#. published.
-#: admin/edit-revision-classic-ui_rvy.php:194
+#: admin/edit-revision-classic-ui_rvy.php:193
 #: admin/RevisionEditSubmitMetabox.php:190
+#. translators: Post date information. %s: Date on which the post is to be published.
 #, php-format
 msgid "Publish on: %s"
 msgstr "פרסם ב: %s"
 
+#: admin/edit-revision-classic-ui_rvy.php:219
 #. translators: Hidden accessibility text.
-#: admin/edit-revision-classic-ui_rvy.php:220
 msgid "Edit date and time"
 msgstr "ערוך תאריך ושעה"
 
+#: admin/edit-revision-classic-ui_rvy.php:227
 #. translators: Hidden accessibility text.
-#: admin/edit-revision-classic-ui_rvy.php:228
 msgid "Date and time"
 msgstr "תאריך ושעה"
 
-#: admin/history_rvy.php:101 admin/history_rvy.php:104
+#: admin/history_rvy.php:101
+#: admin/history_rvy.php:104
 msgid "Copy"
 msgstr "העתק"
 
-#: admin/history_rvy.php:101 admin/history_rvy.php:104
+#: admin/history_rvy.php:101
+#: admin/history_rvy.php:104
 msgid "Copy the above content to the clipboard."
 msgstr "העתק את התוכן למעלה ללוח."
 
@@ -1033,7 +1163,8 @@ msgstr "העתק את התוכן למעלה ללוח."
 msgid "Copied to clipboard."
 msgstr "הועתק ללוח."
 
-#: admin/history_rvy.php:297 admin/history_rvy.php:317
+#: admin/history_rvy.php:297
+#: admin/history_rvy.php:317
 #, php-format
 msgid "Compare %s of \"%s\""
 msgstr "השווה %s של \"%s\""
@@ -1042,110 +1173,115 @@ msgstr "השווה %s של \"%s\""
 msgid "Return to editor"
 msgstr "חזור לעריכה"
 
-#: admin/history_rvy.php:575 admin/options.php:795 admin/options.php:958
+#: admin/history_rvy.php:584
+#: admin/options.php:90
 #: admin/restrict-editor-features.php:102
 msgid "Title"
 msgstr "כותרת"
 
-#: admin/history_rvy.php:576 admin/options.php:794 admin/options.php:957
+#: admin/history_rvy.php:585
+#: admin/options.php:90
 #: admin/restrict-editor-features.php:108
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3379
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3400
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3405
 msgid "Content"
 msgstr "תוכן"
 
-#: admin/history_rvy.php:577 admin/options.php:800 admin/options.php:963
+#: admin/history_rvy.php:586
+#: admin/options.php:93
 #: admin/restrict-editor-features.php:161
 msgid "Excerpt"
 msgstr "תמצית"
 
-#: admin/history_rvy.php:725 admin/history_rvy.php:728
+#: admin/history_rvy.php:734
+#: admin/history_rvy.php:737
 msgid "(no title)"
 msgstr "(בלי כותרת)"
 
-#: admin/history_rvy.php:841 admin/options.php:1211
+#: admin/history_rvy.php:850
+#: admin/options.php:193
 msgid "Post Date"
 msgstr "תאריך פרסום"
 
-#: admin/history_rvy.php:842
+#: admin/history_rvy.php:851
 msgid "Post Parent"
 msgstr "הורה פוסט"
 
-#: admin/history_rvy.php:843
+#: admin/history_rvy.php:852
 msgid "Menu Order"
 msgstr "סדר תפריט"
 
-#: admin/history_rvy.php:844
+#: admin/history_rvy.php:853
 msgid "Comment Status"
 msgstr "סטטוס תגובות"
 
-#: admin/history_rvy.php:845
+#: admin/history_rvy.php:854
 msgid "Ping Status"
 msgstr "סטטוס פינג"
 
-#: admin/history_rvy.php:988
+#: admin/history_rvy.php:997
 msgid "Page Template"
 msgstr "תבנית עמוד"
 
-#: admin/history_rvy.php:991
+#: admin/history_rvy.php:1000
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2664
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2685
 msgid "Featured Image"
 msgstr "תמונה מוצגת"
 
-#: admin/history_rvy.php:995
+#: admin/history_rvy.php:1004
 msgid "Beaver Builder Data"
 msgstr "נתוני Beaver Builder"
 
-#: admin/history_rvy.php:996
+#: admin/history_rvy.php:1005
 msgid "Beaver Builder Settings"
 msgstr "הגדרות Beaver Builder"
 
-#: admin/history_rvy.php:1075
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3436
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3457
+#: admin/history_rvy.php:1084
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3444
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3465
 msgid "No changes detected."
 msgstr "לא זוהו שינויים."
 
-#: admin/history_rvy.php:1267
+#: admin/history_rvy.php:1277
 msgid "Scheduled for "
 msgstr "מתוזמן ל- "
 
-#: admin/history_rvy.php:1272
+#: admin/history_rvy.php:1282
 msgid "Requested for "
 msgstr "מבוקש ל- "
 
-#: admin/history_rvy.php:1277
+#: admin/history_rvy.php:1287
 msgid "Modified "
 msgstr "שונה "
 
-#: admin/history_rvy.php:1282
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s ago"
 msgstr "%s%s לפני"
 
-#: admin/history_rvy.php:1282
+#: admin/history_rvy.php:1292
 #, php-format
 msgid "%s%s from now"
 msgstr "%s%s מעכשיו"
 
-#: admin/history_rvy.php:1425
+#: admin/history_rvy.php:1448
 msgid "Preview / Approve"
 msgstr "תצוגה מקדימה / אישור"
 
-#: admin/history_rvy.php:1469
+#: admin/history_rvy.php:1492
 msgid "Edit revision"
 msgstr "עריכת גרסה"
 
-#: admin/history_rvy.php:1531
+#: admin/history_rvy.php:1590
 msgid "Preview / Restore"
 msgstr "תצוגה מקדימה / שחזור"
 
-#: admin/history_rvy.php:1538
+#: admin/history_rvy.php:1597
 msgid "Manage"
 msgstr "ניהול"
 
-#: admin/history_rvy.php:1539
+#: admin/history_rvy.php:1598
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1429
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1450
 msgid "List"
@@ -1155,334 +1291,405 @@ msgstr "רשימה"
 msgid "PublishPress Capabilities"
 msgstr "יכולות PublishPress"
 
-#: admin/options.php:149
-msgid "All settings on this tab are assigned network-wide."
-msgstr "כל ההגדרות בכרטיסיה זו מוקצות ברשת."
+#: admin/options.php:91
+#: admin/restrict-editor-features.php:114
+msgid "Date"
+msgstr "תאריך"
 
-#: admin/options.php:179
-msgid "Setting Scope"
-msgstr "הגדרת טווח"
+#: admin/options.php:92
+#: admin/restrict-editor-features.php:143
+msgid "Parent"
+msgstr "הורה"
+
+#: admin/options.php:92
+msgid "Slug"
+msgstr "מזהה כתובת"
+
+#: admin/options.php:93
+#: admin/post-edit-block-ui_rvy.php:226
+#: admin/post-edit_rvy.php:382
+#: admin/restrict-editor-features.php:149
+#: admin/revision-ui_rvy.php:392
+msgid "Author"
+msgstr "מחבר"
+
+#: admin/options.php:94
+msgid "Thumbnail"
+msgstr "תמונת תצוגה"
+
+#: admin/options.php:94
+#: admin/restrict-editor-features.php:122
+msgid "Template"
+msgstr "תבנית"
+
+#: admin/options.php:95
+#: admin/restrict-editor-features.php:129
+msgid "Categories"
+msgstr "קטגוריות"
+
+#: admin/options.php:95
+#: admin/restrict-editor-features.php:136
+msgid "Tags"
+msgstr "תיוגים"
+
+#: admin/options.php:96
+#: admin/restrict-editor-features.php:168
+msgid "Taxonomies"
+msgstr "taxonomies"
+
+#: admin/options.php:181
+msgid "Never"
+msgstr "אף פעם"
+
+#: admin/options.php:182
+msgid "By default"
+msgstr "ברירת מחדל"
 
 #: admin/options.php:183
-msgid "Features"
-msgstr "תכונות"
+msgid "Always"
+msgstr "תמיד"
 
-#: admin/options.php:186
-msgid "Options"
-msgstr "אפשרויות"
+#: admin/options.php:189
+msgid "Published Post Slug"
+msgstr "סלאג פוסט שפורסם"
 
-#: admin/options.php:187
-msgid "Integrations"
-msgstr "שילובים"
+#: admin/options.php:190
+msgid "Revision Slug"
+msgstr "סלאג שינוי"
 
-#: admin/options.php:188
-msgid "Statuses"
-msgstr "סטטוסים"
+#: admin/options.php:191
+msgid "Revision ID only"
+msgstr "רק מזהה שינוי"
 
-#: admin/options.php:189 admin/options.php:1244
-msgid "Notifications"
-msgstr "הודעות"
+#: admin/options.php:193
+msgid "Modification Date"
+msgstr "תאריך שינוי"
 
 #: admin/options.php:195
+msgid "Allow any number of Revisions per post."
+msgstr "אפשר מספר גרסאות לכל פוסט."
+
+#: admin/options.php:196
+msgid "Prevent Revision creation if another was already created."
+msgstr "מנע יצירת גרסה אם כבר נוצרה אחרת."
+
+#: admin/options.php:197
+msgid "Prevent Revision creation if another was already submitted."
+msgstr "מנע יצירת גרסה אם כבר הוגשה אחרת."
+
+#: admin/options.php:204
+#: admin/options.php:437
 msgid "Revision Submission"
 msgstr "הגשת גרסה"
 
-#: admin/options.php:203
+#: admin/options.php:212
 msgid ""
 "Use alternate labeling: \"Working Copy\" > \"Change Request\" > \"Scheduled "
 "Change\""
 msgstr "השתמש בתיוג חלופי: \"עותק עבודה\" > \"בקשת שינוי\" > \"שינוי מתוזמן\""
 
-#: admin/options.php:204
+#: admin/options.php:213
 msgid "New Revisions access requires role capability"
 msgstr "גישה לגרסאות חדשות דורשת יכולת תפקיד"
 
-#: admin/options.php:205
+#: admin/options.php:214
 #, php-format
 msgid "Managing %s requires role capability"
 msgstr "ניהול %s דורש יכולת תפקיד"
 
-#: admin/options.php:206
+#: admin/options.php:215
 msgid "Post Duplication requires role capability"
 msgstr "כפילת פוסטים דורשת יכולת תפקיד"
 
-#: admin/options.php:207
+#: admin/options.php:216
 msgid "Working Copy creation requires role capability"
 msgstr "יצירת עותק עבודה דורשת יכולת תפקיד"
 
-#: admin/options.php:207
+#: admin/options.php:216
 msgid "Revision creation requires role capability"
 msgstr "יצירת גרסה דורשת יכולת תפקיד"
 
-#: admin/options.php:208
+#: admin/options.php:217
 #, php-format
 msgid "Posts / Pages list: Use \"Edit\" caption for %s link"
 msgstr "רשימת פוסטים / עמודים: השתמש בכיתוב \"עריכה\" עבור קישור %s"
 
-#: admin/options.php:209 admin/options.php:216
+#: admin/options.php:218
+#: admin/options.php:225
 #, php-format
 msgid "Enable %s"
 msgstr "אפשר %s"
 
-#: admin/options.php:210
+#: admin/options.php:219
 msgid "Revision Limit"
 msgstr "מגבלת גרסה"
 
-#: admin/options.php:211
+#: admin/options.php:220
 msgid "Create Revision redirects to user's existing Unsubmitted Revision"
 msgstr "יצירת גרסה מפנה לגרסה לא מוגשת הקיימת של המשתמש"
 
-#: admin/options.php:212
+#: admin/options.php:221
 msgid "Refresh \"Has Revision\" flag before suppressing Create Revision"
 msgstr "רענן את הדגל \"יש גרסה\" לפני דיכוי יצירת גרסה"
 
-#: admin/options.php:213
+#: admin/options.php:222
 msgid "If post contains custom html, require unfiltered_html capability"
 msgstr "אם הפוסט מכיל HTML מותאם אישית, דרוש יכולת unfiltered_html"
 
-#: admin/options.php:214
+#: admin/options.php:223
 msgid "Auto-submit revisions created by a user with publishing capability"
 msgstr "שלח אוטומטית גרסאות שנוצרו על ידי משתמש עם יכולת פרסום"
 
-#: admin/options.php:215
+#: admin/options.php:224
 msgid "Auto-submit revisions"
 msgstr "שלח אוטומטית גרסאות"
 
-#: admin/options.php:217
+#: admin/options.php:226
 msgid "Change Request submission require role capability"
 msgstr "שליחת בקשת שינוי דורשת יכולת תפקיד"
 
-#: admin/options.php:217
+#: admin/options.php:226
 msgid "Revision submission requires role capability"
 msgstr "שליחת גרסה דורשת יכולת תפקיד"
 
-#: admin/options.php:218
+#: admin/options.php:227
 msgid "Editing others' Revisions requires role capability"
 msgstr "עריכת גרסאות של אחרים דורשת יכולת תפקיד"
 
-#: admin/options.php:219
+#: admin/options.php:228
 msgid "Listing others' Revisions requires role capability"
 msgstr "רשימת גרסאות של אחרים דורשת יכולת תפקיד"
 
-#: admin/options.php:220
+#: admin/options.php:229
 msgid "Enable javascript in visual compare"
 msgstr "אפשר JavaScript בהשוואה חזותית"
 
-#: admin/options.php:221
+#: admin/options.php:230
 msgid "Use visual compare for Revisions"
 msgstr "השתמש בהשוואה חזותית לגרסאות"
 
-#: admin/options.php:222
+#: admin/options.php:231
 msgid "Include unidentified internal fields on Compare screen"
 msgstr "כלול שדות פנימיים לא מזוהים במסך השוואה"
 
-#: admin/options.php:223
+#: admin/options.php:232
 msgid "Show Submitted Revisions count in Admin menu"
 msgstr "הצג את מספר הגרסאות שהוגשו בתפריט המנהל"
 
-#: admin/options.php:224
+#: admin/options.php:233
 msgid "Show indicator on front end if page has Revisions"
 msgstr "הצג אינדיקטור בחזית אם הדף מכיל גרסאות"
 
-#: admin/options.php:225
+#: admin/options.php:234
 msgid "Users can always administer revisions to their own editable posts"
 msgstr "משתמשים יכולים תמיד לנהל גרסאות של הפוסטים הניתנים לעריכה שלהם"
 
-#: admin/options.php:226
+#: admin/options.php:235
 msgid "Also notify on Revision Update"
 msgstr "גם להודיע על עדכון גרסה"
 
-#: admin/options.php:227
+#: admin/options.php:236
 msgid "Apply API actions to mimic Post Update"
 msgstr "החל פעולות API כדי לחקות עדכון פוסט"
 
-#: admin/options.php:228
+#: admin/options.php:237
 msgid "Hide html tags on Compare screen"
 msgstr "הסתר תגיות HTML במסך השוואה"
 
-#: admin/options.php:229
+#: admin/options.php:238
 msgid "Hide copy buttons on Compare screen"
 msgstr "הסתר כפתורי העתקה במסך השוואה"
 
-#: admin/options.php:230
+#: admin/options.php:239
 msgid "Legacy: Schedule Revisions with WP-Cron"
 msgstr "מורשת: תזמן גרסאות עם WP-Cron"
 
-#: admin/options.php:231
+#: admin/options.php:240
 msgid "Site uses a custom trigger for WP-Cron tasks"
 msgstr "האתר משתמש בטריגר מותאם אישית למשימות WP-Cron"
 
-#: admin/options.php:232
+#: admin/options.php:241
 msgid "Asynchronous Publishing"
 msgstr "פרסום אסינכרוני"
 
-#: admin/options.php:233
+#: admin/options.php:242
 msgid "Editor background color"
 msgstr "צבע רקע עורך"
 
-#: admin/options.php:234 admin/options.php:235
+#: admin/options.php:243
+#: admin/options.php:244
 msgid "Update Publish Date"
 msgstr "עדכן תאריך פרסום"
 
-#: admin/options.php:236 admin/options.php:237
+#: admin/options.php:245
+#: admin/options.php:246
 msgid "Update Modified Date"
 msgstr "עדכן תאריך שינויים"
 
-#: admin/options.php:240 admin/options.php:241
+#: admin/options.php:249
+#: admin/options.php:250
 #, php-format
 msgid "Use %1$sPlanner Notifications%2$s"
 msgstr "השתמש ב%1$sהתראות מתכנן%2$s"
 
-#: admin/options.php:243
+#: admin/options.php:252
 #, php-format
 msgid "Email original Author when a %s is submitted"
 msgstr "שלח אימייל למחבר המקורי כאשר %s מוגש"
 
-#: admin/options.php:244
+#: admin/options.php:253
 #, php-format
 msgid "Email the original Author when a %s is approved"
 msgstr "שלח אימייל למחבר המקורי כאשר %s מאושר"
 
-#: admin/options.php:245
+#: admin/options.php:254
 #, php-format
 msgid "Email the Revisor when a %s is approved"
 msgstr "שלח אימייל למבקר כאשר %s מאושר"
 
-#: admin/options.php:246
+#: admin/options.php:255
 #, php-format
 msgid "Email the original Author when a %s is published"
 msgstr "שלח אימייל למחבר המקורי כאשר %s מתפרסם"
 
-#: admin/options.php:247
+#: admin/options.php:256
 #, php-format
 msgid "Email the Revisor when a %s is published"
 msgstr "שלח אימייל למבקר כאשר %s מתפרסם"
 
-#: admin/options.php:248
+#: admin/options.php:257
 msgid "Enable notification buffer"
 msgstr "אפשר חיץ הודעות"
 
-#: admin/options.php:249
+#: admin/options.php:258
 msgid "Revisors can create a new revision for any custom post type"
 msgstr "מבקרים יכולים ליצור גרסה חדשה לכל סוג פוסט מותאם אישית"
 
-#: admin/options.php:250
+#: admin/options.php:259
 msgid "Prevent Revisors from editing others' unpublished Posts"
 msgstr "מנע ממבקרים לערוך פוסטים לא מפורסמים של אחרים"
 
-#: admin/options.php:251
+#: admin/options.php:260
 msgid "Add database index to posts table for Revision queries"
 msgstr "הוסף אינדקס מסד נתונים לטבלת פוסטים עבור שאילתות גרסה"
 
-#: admin/options.php:252
+#: admin/options.php:261
 msgid "Display Hints"
 msgstr "הצג רמזים"
 
-#: admin/options.php:253
+#: admin/options.php:262
 msgid "Delete settings and Revisions if plugin is deleted"
 msgstr "מחק הגדרות וגרסאות אם התוסף נמחק"
 
-#: admin/options.php:254
+#: admin/options.php:263
 msgid "Show Preview Links"
 msgstr "הצג קישורי תצוגה מקדימה"
 
-#: admin/options.php:255
+#: admin/options.php:264
 msgid "Preview Link Type"
 msgstr "סוג קישור לתצוגה מקדימה"
 
-#: admin/options.php:256
+#: admin/options.php:265
 msgid "Modify preview link for better theme compatibility"
 msgstr "שנה את הקישור לתצוגה מקדימה כדי לשפר את התאמת העיצוב"
 
-#: admin/options.php:257
+#: admin/options.php:266
 msgid "Theme Compat: For front page revision preview, set home flag"
 msgstr "התאמת עיצוב: עבור תצוגת תצוגה מקדימה של דף הבית, הגדר דגל בית"
 
-#: admin/options.php:258
+#: admin/options.php:267
+msgid "Hide submit button if user can approve revisions directly"
+msgstr "הסתר כפתור שליחה אם למשתמש יש אפשרות לאשר גרסאות ישירות"
+
+#: admin/options.php:268
 msgid "Approve Button on Compare screen"
 msgstr "כפתור אישור במסך השוואה"
 
-#: admin/options.php:259
+#: admin/options.php:269
 msgid "Copy revision comments to published post"
 msgstr "העתק את ההערות של הגרסה לפוסט שפורסם"
 
-#: admin/options.php:260
+#: admin/options.php:270
 msgid "Compare Past Revisions ordering:"
 msgstr "השווה את סדר הגרסאות הקודמות:"
 
-#: admin/options.php:261
+#: admin/options.php:271
 #, php-format
 msgid "List %s for \"My Activity\" or \"Revisions to My Posts\" view"
 msgstr "רשום %s עבור תצוגת \"הפעילות שלי\" או \"גרסאות לפוסטים שלי\""
 
-#: admin/options.php:262
+#: admin/options.php:272
 msgid ""
 "Archive a copy of custom fields when a submitted or scheduled revision is "
 "published"
 msgstr "ארכיון עותק של שדות מותאמים כאשר גרסה שהוגשה או מתוזמנת מתפרסמת"
 
-#: admin/options.php:263
+#: admin/options.php:273
 msgid "Archive a copy of custom fields with each Past Revision"
 msgstr "ארכיון עותק של שדות מותאמים עם כל גרסה קודמת"
 
-#: admin/options.php:264
-msgid ""
-"Keep an archive of revision edits, even after the revision is published"
+#: admin/options.php:274
+msgid "Keep an archive of revision edits, even after the revision is published"
 msgstr "שמור ארכיון של עריכות גרסה, גם לאחר שהגרסה מתפרסמת"
 
-#: admin/options.php:265
+#: admin/options.php:275
 msgid "On Revision publication, delete Editorial Comments"
 msgstr "בעת פרסום הגרסה, מחק הערות מערכת"
 
-#: admin/options.php:266
+#: admin/options.php:276
 msgid "Enable deletion queue"
 msgstr "אפשר תור מחיקה"
 
-#: admin/options.php:267
+#: admin/options.php:277
 msgid "Allow Past Revisions to be deleted"
 msgstr "אפשר למחוק גרסאות קודמות"
 
-#: admin/options.php:268
+#: admin/options.php:278
 msgid "Restoring a Revision requires role capability"
 msgstr "שחזור גרסה דורש יכולת תפקיד"
 
-#: admin/options.php:269
+#: admin/options.php:279
 msgid "Compatibility Mode"
 msgstr "מצב תאימות"
 
-#: admin/options.php:270
+#: admin/options.php:280
 msgid "Planner Notifications Access-Limited"
 msgstr "הודעות מתכנן גישה מוגבלת"
 
-#: admin/options.php:271
+#: admin/options.php:281
+#: admin/options.php:1294
+msgid "Maximum days to keep a revision"
+msgstr "מספר מקסימלי של ימים לשמור גרסה"
+
+#: admin/options.php:282
 msgid "Maximum Revisions per post"
 msgstr "מספר מקסימלי של גרסאות לכל פוסט"
 
-#: admin/options.php:272
+#: admin/options.php:283
 msgid "Apply Post Permissions to Revisions"
 msgstr "החלת הרשאות פוסט על גרסאות"
 
-#: admin/options.php:273
+#: admin/options.php:284
 msgid "Enable legacy email notifications"
 msgstr "אפשר הודעות דוא\"l של דואר אלקטרוני ישן"
 
-#: admin/options.php:274
+#: admin/options.php:285
 msgid "Revision Approval requires role capability"
 msgstr "אישור גרסה דורש יכולת תפקיד"
 
-#: admin/options.php:275
+#: admin/options.php:286
 msgid "Use extended captions for Approve button in Post Editor"
 msgstr "השתמש בכותרות מורחבות עבור כפתור אישור בעורך הפוסט"
 
-#: admin/options.php:276
+#: admin/options.php:287
 msgid "Allow the Author field to be modified by Revision"
 msgstr "אפשר לשנות את שדה המחבר על ידי גרסה"
 
-#: admin/options.php:277
+#: admin/options.php:288
 msgid "Create Revision button in editor opens new tab"
 msgstr "כפתור יצירת גרסה בעורך פותח כרטיסייה חדשה"
 
-#: admin/options.php:278
+#: admin/options.php:289
 msgid ""
 "Query Loop Block: Adjust Revisor and Contributor capabilities to allow "
 "previewing in Revision editor"
@@ -1490,62 +1697,94 @@ msgstr ""
 "בלוק שאילתת לולאה: כוונן את יכולות המהדיר והמשתף כדי לאפשר תצוגה מקדימה "
 "בעורך הגרסאות"
 
-#: admin/options.php:279
+#: admin/options.php:290
 msgid "Disable Rank Math SEO panel for Revision edit"
 msgstr "בטל את לוח ה-SEO של Rank Math לעריכת גרסה"
 
-#: admin/options.php:280
+#: admin/options.php:291
 msgid "Allow custom fields (post meta) to be revisioned"
 msgstr "אפשר לשדות מותאמים (מטה פוסט) להיות גרסה"
 
-#: admin/options.php:281
+#: admin/options.php:292
 msgid "Permission for Submit Revision also enables Revision creation"
 msgstr "הרשאה לשליחת גרסה גם מאפשרת יצירת גרסה"
 
-#: admin/options.php:282
-msgid "Enable classic metaboxes in editor"
-msgstr "אפשר תיבות מטה קלאסיות בעורך"
+#: admin/options.php:293
+msgid "Enable Revisions metaboxes in Classic Editor"
+msgstr "אפשר את תיבות המידע של גרסאות במעצב הקלאסי"
 
-#: admin/options.php:287
+#: admin/options.php:298
 #, php-format
 msgid "Email designated Publishers when a %s is submitted"
 msgstr "שלח דוא\"l אל מפרסמים מסוימים כאשר %s מוגש"
 
-#: admin/options.php:288
+#: admin/options.php:299
 #, php-format
 msgid "Email designated Publishers when a %s is published"
 msgstr "שלח דוא\"l אל מפרסמים מסוימים כאשר %s מתפרסם"
 
-#: admin/options.php:289
+#: admin/options.php:300
 #, php-format
 msgid "Email designated Publishers when a %s is approved"
 msgstr "שלח דוא\"l אל מפרסמים מסוימים כאשר %s מאושר"
 
-#: admin/options.php:291
+#: admin/options.php:302
 #, php-format
 msgid "Email Editors and Administrators when a %s is submitted"
 msgstr "שלח דוא\"l לעורכים ומנהלים כאשר %s מוגש"
 
-#: admin/options.php:292
+#: admin/options.php:303
 #, php-format
 msgid "Email Editors and Administrators when a %s is published"
 msgstr "שלח דוא\"l לעורכים ומנהלים כאשר %s מתפרסם"
 
-#: admin/options.php:293
+#: admin/options.php:304
 #, php-format
 msgid "Email Editors and Administrators when a %s is approved"
 msgstr "שלח דוא\"l לעורכים ומנהלים כאשר %s מאושר"
 
-#: admin/options.php:375
+#: admin/options.php:390
+msgid "All settings on this tab are assigned network-wide."
+msgstr "כל ההגדרות בכרטיסיה זו מוקצות ברשת."
+
+#: admin/options.php:420
+msgid "Setting Scope"
+msgstr "הגדרת טווח"
+
+#: admin/options.php:424
+msgid "Features"
+msgstr "תכונות"
+
+#: admin/options.php:427
+msgid "Scheduling"
+msgstr "תזמון"
+
+#: admin/options.php:428
+msgid "Options"
+msgstr "אפשרויות"
+
+#: admin/options.php:429
+msgid "Integrations"
+msgstr "שילובים"
+
+#: admin/options.php:430
+msgid "Statuses"
+msgstr "סטטוסים"
+
+#: admin/options.php:431
+#: admin/options.php:1400
+msgid "Notifications"
+msgstr "הודעות"
+
+#: admin/options.php:510
 msgid "PublishPress Revisions Site Settings"
 msgstr "הגדרות אתר PublishPress Revisions"
 
-#: admin/options.php:405
-msgid ""
-"These are the default settings for options which can be adjusted per-site."
+#: admin/options.php:540
+msgid "These are the default settings for options which can be adjusted per-site."
 msgstr "אלו הן ההגדרות ברירת המחדל עבור אפשרויות שניתן להתאים לכל אתר."
 
-#: admin/options.php:443
+#: admin/options.php:578
 #, php-format
 msgid ""
 "Use this tab to make NETWORK-WIDE changes to PublishPress Revisions "
@@ -1554,169 +1793,121 @@ msgstr ""
 "השתמש בכרטיסייה זו כדי לבצע שינויים ברשת לכל הגדרות PublishPress Revisions. "
 "%s"
 
-#: admin/options.php:446
+#: admin/options.php:581
 #, php-format
 msgid "You can also specify %1$sdefaults for site-specific settings%2$s."
 msgstr "אתה יכול גם לציין %1$sברירות מחדל עבור הגדרות ספציפיות לאתר%2$s."
 
-#: admin/options.php:449
+#: admin/options.php:584
 msgid ""
 "Here you can change the default value for settings which are controlled "
 "separately on each site."
-msgstr ""
-"כאן אתה יכול לשנות את הערך ברירת המחדל עבור הגדרות שנשלטות בנפרד בכל אתר."
+msgstr "כאן אתה יכול לשנות את הערך ברירת המחדל עבור הגדרות שנשלטות בנפרד בכל אתר."
 
-#: admin/options.php:459 admin/options.php:461
+#: admin/options.php:594
+#: admin/options.php:596
 #, php-format
 msgid "Note that %1$s network-wide settings%2$s may also be available."
 msgstr "שימו לב כי %1$s הגדרות ברשת%2$s עשויות גם להיות זמינות."
 
-#: admin/options.php:538
+#: admin/options.php:691
 msgid "License settings"
 msgstr "הגדרות רישוי"
 
-#: admin/options.php:539
+#: admin/options.php:692
 msgid "License"
 msgstr "רשיון"
 
-#: admin/options.php:584
+#: admin/options.php:737
 msgid "Past Revisions are earlier versions of a post."
 msgstr "שינויים קודמים הם גרסאות קודמות של פוסט."
 
-#: admin/options.php:634
+#: admin/options.php:787
 msgid "Past revisions post type fallback"
 msgstr "גיבוי סוג פוסט של שינויים קודמים"
 
-#: admin/options.php:641
+#: admin/options.php:794
 msgid "This post type does not support Past Revisions."
 msgstr "סוג פוסט זה אינו תומך בשינויים קודמים."
 
-#: admin/options.php:662
+#: admin/options.php:815
 msgid "PRO: Revisions Pro is required for this post type (opens in a new tab)"
 msgstr "PRO: נדרש Revisions Pro עבור סוג פוסט זה (נפתח בכרטיסייה חדשה)"
 
-#: admin/options.php:663, fuzzy
+#: admin/options.php:816
 msgid "PRO"
 msgstr "PRO"
 
-#: admin/options.php:683
+#: admin/options.php:836
 msgid "New Revisions are changes which are not yet published."
 msgstr "שינויים חדשים הם שינויים שעדיין לא פורסמו."
 
-#: admin/options.php:732
+#: admin/options.php:887
 msgid "Navigation menu revision setting"
 msgstr "הגדרת שינויים בתפריט הניווט"
 
-#: admin/options.php:736
+#: admin/options.php:891
 msgid "Hidden post type revision setting"
 msgstr "הגדרת שינויים עבור סוג פוסט מוסתר"
 
-#: admin/options.php:742
+#: admin/options.php:897
 msgid "New revisions post type fallback"
 msgstr "גיבוי סוג פוסט של שינויים חדשים"
 
-#: admin/options.php:762
+#: admin/options.php:917
 #, php-format
 msgid "%s capabilities"
 msgstr "%s יכולות"
 
-#: admin/options.php:782
+#: admin/options.php:937
 msgid "Revision Fields"
 msgstr "שדות שינוי"
 
-#: admin/options.php:786
+#: admin/options.php:941
 msgid "Specify fields which can be modified by New Revisions."
 msgstr "ציין שדות שניתן לשנות על ידי שינויים חדשים."
 
-#: admin/options.php:796 admin/options.php:959
-#: admin/restrict-editor-features.php:114
-msgid "Date"
-msgstr "תאריך"
-
-#: admin/options.php:798 admin/options.php:961
-#: admin/restrict-editor-features.php:143
-msgid "Parent"
-msgstr "הורה"
-
-#: admin/options.php:799 admin/options.php:962, fuzzy
-msgid "Slug"
-msgstr "Slug"
-
-#: admin/options.php:801 admin/options.php:964
-#: admin/post-edit-block-ui_rvy.php:216 admin/post-edit_rvy.php:383
-#: admin/restrict-editor-features.php:149 admin/revision-ui_rvy.php:388
-msgid "Author"
-msgstr "מחבר"
-
-#: admin/options.php:802
-msgid "Thumbnail"
-msgstr "תמונת תצוגה"
-
-#: admin/options.php:803 admin/options.php:966
-#: admin/restrict-editor-features.php:122
-msgid "Template"
-msgstr "תבנית"
-
-#: admin/options.php:804 admin/options.php:967
-#: admin/restrict-editor-features.php:129
-msgid "Categories"
-msgstr "קטגוריות"
-
-#: admin/options.php:805 admin/options.php:968
-#: admin/restrict-editor-features.php:136
-msgid "Tags"
-msgstr "תיוגים"
-
-#: admin/options.php:806 admin/options.php:969
-#: admin/restrict-editor-features.php:168
-msgid "Taxonomies"
-msgstr "taxonomies"
-
-#: admin/options.php:818
+#: admin/options.php:959
 msgid "Hidden revision field setting"
 msgstr "הגדרת שדה שינוי מוסתר"
 
-#: admin/options.php:824
+#: admin/options.php:965
 msgid "Revision field fallback"
 msgstr "גיבוי שדה שינוי"
 
-#: admin/options.php:854
+#: admin/options.php:995
 msgid "Copy post directly without using the revision process."
 msgstr "העתק פוסט ישירות מבלי להשתמש בתהליך השינוי."
 
-#: admin/options.php:903
+#: admin/options.php:1044
 msgid "Navigation menu copy setting"
 msgstr "הגדרת העתקה בתפריט הניווט"
 
-#: admin/options.php:906
+#: admin/options.php:1047
 msgid "Hidden copied post type setting"
 msgstr "הגדרת סוג פוסט מועתק מוסתר"
 
-#: admin/options.php:912
+#: admin/options.php:1053
 msgid "Copied post type fallback"
 msgstr "גיבוי סוג פוסט מועתק"
 
-#: admin/options.php:945
+#: admin/options.php:1086
 msgid "Duplicate Fields"
 msgstr "שדות כפולים"
 
-#: admin/options.php:949
+#: admin/options.php:1090
 msgid "Specify fields to include when Posts are duplicated."
 msgstr "ציין שדות לכלול כאשר פוסטים מועתקים."
 
-#: admin/options.php:965
-msgid "Thumnbnail"
-msgstr "תמונת תצוגה"
-
-#: admin/options.php:981
+#: admin/options.php:1108
 msgid "Hidden copied field setting"
 msgstr "הגדרת שדה מועתק מוסתר"
 
-#: admin/options.php:987
+#: admin/options.php:1114
 msgid "Copied field fallback"
 msgstr "גיבוי שדה מועתק"
 
-#: admin/options.php:1011
+#: admin/options.php:1138
 msgid ""
 "Note: Third party code may cause some post types to be incompatible with "
 "PublishPress Revisions."
@@ -1724,7 +1915,7 @@ msgstr ""
 "הערה: קוד צד שלישי עשוי לגרום לכך שסוגי פוסטים מסוימים יהיו לא תואמים עם "
 "PublishPress Revisions."
 
-#: admin/options.php:1021
+#: admin/options.php:1148
 #, php-format
 msgid ""
 "For Revisions integration on the Content Calendar, Overview and Content "
@@ -1733,172 +1924,202 @@ msgstr ""
 "עבור אינטגרציה של שינויים בלוח התוכן, סקירה ולוח התוכן, אנא עדכן "
 "%sPublishPress Planner Pro%s."
 
-#: admin/options.php:1042
+#: admin/options.php:1169
 msgid "Ready to enhance your revision workflow?"
 msgstr "מוכן לשדרג את זרימת העבודה שלך עם שינויים?"
 
-#: admin/options.php:1045
+#: admin/options.php:1172
 msgid ""
-"Get PublishPress Statuses Pro and optimize your revision process with custom"
-" revision statuses."
+"Get PublishPress Statuses Pro and optimize your revision process with "
+"custom revision statuses."
 msgstr ""
 "השג את PublishPress Statuses Pro ואופטימיזציה את תהליך השינויים שלך עם "
 "סטטוסים מותאמים אישית."
 
-#: admin/options.php:1051
+#: admin/options.php:1178
 msgid "Define your own statuses before or after Revision Submitted"
 msgstr "הגדר את הסטטוסים שלך לפני או אחרי הגשת שינוי"
 
-#: admin/options.php:1054
+#: admin/options.php:1181
 msgid "New predefined statuses: Deferred, Needs Work, Rejected"
 msgstr "סטטוסים מוגדרים מראש חדשים: נדחה, זקוק לעבודה, נדחה"
 
-#: admin/options.php:1057
+#: admin/options.php:1184
 msgid "Statuses can be specific to a post type"
 msgstr "סטטוסים יכולים להיות ספציפיים לסוג פוסט"
 
-#: admin/options.php:1060
+#: admin/options.php:1187
 msgid "Control access to statuses per-role"
 msgstr "שלוט בגישה לסטטוסים לפי תפקיד"
 
-#: admin/options.php:1063
+#: admin/options.php:1190
 msgid "Status workflow can be nested with sub-statuses"
 msgstr "זרימת העבודה של הסטטוס יכולה להיות משובצת עם תתי-סטטוסים"
 
-#: admin/options.php:1070 admin/options.php:1073
+#: admin/options.php:1197
+#: admin/options.php:1200
 msgid "Get PublishPress Statuses Pro"
 msgstr "קבל את PublishPress Statuses Pro"
 
-#: admin/options.php:1076 admin/options.php:1096
+#: admin/options.php:1203
+#: admin/options.php:1223
 msgid "Learn more about revision statuses"
 msgstr "למד עוד על סטטוסי גרסה"
 
-#: admin/options.php:1079 admin/options.php:1097 admin/options.php:2140
-#: admin/options.php:2158 admin/options.php:2786 admin/options.php:2799
-#: admin/options.php:2816 admin/options.php:2830 admin/options.php:2840
-#: admin/options.php:2850
+#: admin/options.php:1206
+#: admin/options.php:1224
+#: admin/options.php:1990
+#: admin/options.php:2007
+#: admin/options.php:3074
+#: admin/options.php:3087
+#: admin/options.php:3104
+#: admin/options.php:3118
+#: admin/options.php:3128
+#: admin/options.php:3138
 msgid "Learn More"
 msgstr "למד עוד"
 
-#: admin/options.php:1088
+#: admin/options.php:1215
 msgid "Revision statuses settings preview"
 msgstr "תצוגה מקדימה של הגדרות סטטוסי גרסה"
 
-#: admin/options.php:1092
+#: admin/options.php:1219
 msgid "Pro Plugin"
 msgstr "תוסף פרו"
 
-#: admin/options.php:1093
+#: admin/options.php:1220
 msgid "Install Statuses Pro to unlock custom revision statuses."
 msgstr "התקן את Statuses Pro כדי לפתוח סטטוסי גרסה מותאמים אישית."
 
-#: admin/options.php:1094
+#: admin/options.php:1221
 msgid "Configure for any post type and role to match your editing workflow."
 msgstr "הגדר עבור כל סוג פוסט ותפקיד כדי להתאים לזרימת העבודה שלך לעריכה."
 
-#: admin/options.php:1100 admin/options.php:1101
+#: admin/options.php:1227
+#: admin/options.php:1228
 msgid "Get Statuses Pro"
 msgstr "קבל את Statuses Pro"
 
-#: admin/options.php:1128
+#: admin/options.php:1255
 msgid "Maximum revisions per post:"
 msgstr "מקסימום גרסאות לכל פוסט:"
 
-#: admin/options.php:1130
+#: admin/options.php:1257
+#: admin/options.php:1296
 msgid "(unlimited)"
 msgstr "(ללא הגבלה)"
 
-#: admin/options.php:1138
+#: admin/options.php:1265
 #, php-format
 msgid "Note that archiving can also be disabled by %1$sPost Type%2$s."
 msgstr "שימו לב שניתן גם להשבית ארכוב על ידי %1$sסוג פוסט%2$s."
 
-#: admin/options.php:1179 admin/options.php:1375 admin/options.php:2308
+#: admin/options.php:1299
+msgid "Process Now"
+msgstr "עבד עכשיו"
+
+#: admin/options.php:1301
+msgid ""
+"Leave blank or enter 0 to keep revisions indefinitely. Process Now uses the "
+"saved setting."
+msgstr ""
+"השאר ריק או הכנס 0 כדי לשמור גרסאות ללא הגבלה. עבד עכשיו משתמש בהגדרה "
+"השמורה."
+
+#: admin/options.php:1305
+msgid "Past revision cleanup has been queued."
+msgstr "ניקוי גרסאות קודמות הוזמן."
+
+#: admin/options.php:1309
+msgid "Past revision cleanup could not be queued."
+msgstr "לא ניתן היה להזמין ניקוי גרסאות קודמות."
+
+#: admin/options.php:1336
+#: admin/options.php:1531
+#: admin/options.php:2597
 #, php-format
 msgid "%s capability"
 msgstr "%s יכולת"
 
-#: admin/options.php:1184 admin/options.php:1380 admin/options.php:2313
+#: admin/options.php:1341
+#: admin/options.php:1536
+#: admin/options.php:2602
 msgid "Assign capability to roles"
 msgstr "הקצה יכולת לתפקידים"
 
-#: admin/options.php:1191
+#: admin/options.php:1348
 #, php-format
 msgid "Prevent non-Administrators from restoring a revision without the %s."
 msgstr "מנע ממי שאינו מנהל לשחזר גרסה ללא ה-%s."
 
-#: admin/options.php:1197
+#: admin/options.php:1354
 msgid ""
 "Prevent non-Administrators from restoring a revision without the "
 "restore_revisions capability"
 msgstr "מנע ממי שאינו מנהל לשחזר גרסה ללא יכולת restore_revisions"
 
-#: admin/options.php:1211
-msgid "Modification Date"
-msgstr "תאריך שינוי"
-
-#: admin/options.php:1239
+#: admin/options.php:1396
 msgid "Revision Creation"
 msgstr "יצירת גרסה"
 
-#: admin/options.php:1240
+#: admin/options.php:1397
 msgid "Submission"
 msgstr "הגשה"
 
-#: admin/options.php:1241
-msgid "Scheduling"
-msgstr "תזמון"
-
-#: admin/options.php:1243
+#: admin/options.php:1399
 msgid "Management"
 msgstr "ניהול"
 
-#: admin/options.php:1306
+#: admin/options.php:1404
+msgid "Disable"
+msgstr "השבת"
+
+#: admin/options.php:1462
 msgid "Duplicate Post capabilities"
 msgstr "יכולות כפילת פוסט"
 
-#: admin/options.php:1310
+#: admin/options.php:1466
 #, php-format
 msgid "If the user can't edit the published post, require %s"
 msgstr "אם המשתמש אינו יכול לערוך את הפוסט המפורסם, דרוש %s"
 
-#: admin/options.php:1313
+#: admin/options.php:1469
 #, php-format
-msgid ""
-"If enabled, Post Duplication access can be controlled per-role using %s"
-msgstr ""
-"אם זה מופעל, גישת כפילת פוסטים יכולה להיות מבוקרת לפי תפקיד באמצעות %s"
+msgid "If enabled, Post Duplication access can be controlled per-role using %s"
+msgstr "אם זה מופעל, גישת כפילת פוסטים יכולה להיות מבוקרת לפי תפקיד באמצעות %s"
 
-#: admin/options.php:1323
+#: admin/options.php:1479
 msgid "Create Revision capabilities"
 msgstr "צור יכולות גרסה"
 
-#: admin/options.php:1328 admin/options.php:1354 admin/options.php:1520
-#: admin/options.php:1673
+#: admin/options.php:1484
+#: admin/options.php:1510
+#: admin/options.php:1668
+#: admin/options.php:1790
 msgid "Assign capabilities to roles"
 msgstr "הקצה יכולות לתפקידים"
 
-#: admin/options.php:1335 admin/options.php:1527
+#: admin/options.php:1491
+#: admin/options.php:1675
 #, php-format
 msgid "If the user can't edit the published post, require %s."
 msgstr "אם המשתמש לא יכול לערוך את הפוסט שפורסם, דרוש %s."
 
-#: admin/options.php:1341
+#: admin/options.php:1497
 #, php-format
-msgid ""
-"If enabled, Revision Creation access can be controlled per-role using %s"
+msgid "If enabled, Revision Creation access can be controlled per-role using %s"
 msgstr "אם זה מופעל, גישת יצירת גרסה יכולה להיות מבוקרת לפי תפקיד באמצעות %s"
 
-#: admin/options.php:1350
+#: admin/options.php:1506
 #, php-format
 msgid "To expand the Pages list, assign %s."
 msgstr "כדי להרחיב את רשימת הדפים, הקצה %s."
 
-#: admin/options.php:1353
+#: admin/options.php:1509
 msgid "Listing capabilities"
 msgstr "יכולות רישום"
 
-#: admin/options.php:1360
+#: admin/options.php:1516
 msgid ""
 "To expand the Pages list, assign Listing capabilities (list_others_pages, "
 "list_published_posts, etc.)"
@@ -1906,19 +2127,18 @@ msgstr ""
 "כדי להרחיב את רשימת הדפים, הקצה יכולות רישום (list_others_pages, "
 "list_published_posts וכו')"
 
-#: admin/options.php:1367
+#: admin/options.php:1523
 msgid "This plugin introduces a new user role, \"Revisor.\""
 msgstr "תוסף זה מציג תפקיד משתמש חדש, \"עורך.\""
 
-#: admin/options.php:1387
+#: admin/options.php:1543
 #, php-format
 msgid ""
 "Revision by a user who does not have the %s will cause all custom html tags "
 "to be stripped out."
-msgstr ""
-"גרסה על ידי משתמש שאין לו את ה-%s תגרום לכך שכל תגי ה-html המותאמים יימחקו."
+msgstr "גרסה על ידי משתמש שאין לו את ה-%s תגרום לכך שכל תגי ה-html המותאמים יימחקו."
 
-#: admin/options.php:1393
+#: admin/options.php:1549
 msgid ""
 "Revision by a user who does not have the unfiltered_html capability will "
 "cause all custom html tags to be stripped out."
@@ -1926,15 +2146,15 @@ msgstr ""
 "גרסה על ידי משתמש שאין לו את יכולת unfiltered_html תגרום לכך שכל תגי ה-html "
 "המותאמים יימחקו."
 
-#: admin/options.php:1409
+#: admin/options.php:1565
 msgid "Standard storage schema for broadest 3rd party compat"
 msgstr "סכמת אחסון סטנדרטית לתאימות הרחבה עם צד שלישי"
 
-#: admin/options.php:1410
+#: admin/options.php:1566
 msgid "Enhanced Revision access control with PublishPress plugins"
 msgstr "בקרת גישה משופרת לגרסאות עם תוספי PublishPress"
 
-#: admin/options.php:1426
+#: admin/options.php:1582
 msgid ""
 "In enhanced mode, a Revision's status is stored by standard WordPress "
 "schema. Some plugins are incompatible."
@@ -1942,19 +2162,23 @@ msgstr ""
 "במצב משופר, מצב הגרסה נשמר על ידי סכמת WordPress הסטנדרטית. כמה תוספים אינם "
 "תואמים."
 
-#: admin/options.php:1442
-msgid "Allow any number of Revisions per post."
-msgstr "אפשר מספר גרסאות לכל פוסט."
+#: admin/options.php:1610
+msgid ""
+"The editor button creates a revision externally. Enable this setting to "
+"open it in a separate editor at creation."
+msgstr ""
+"כפתור העורך יוצר גרסה חיצונית. אפשר הגדרה זו כדי לפתוח אותה בעורך נפרד בעת "
+"יצירתה."
 
-#: admin/options.php:1443
-msgid "Prevent Revision creation if another was already created."
-msgstr "מנע יצירת גרסה אם כבר נוצרה אחרת."
+#: admin/options.php:1611
+msgid ""
+"If a user asks to create a revision but already has an unsubmitted revision "
+"for the same page, open the existing revision for editing."
+msgstr ""
+"אם משתמש מבקש ליצור גרסה אך כבר יש לו גרסה לא מוגשת עבור אותה דף, פתח את "
+"הגרסה הקיימת לעריכה."
 
-#: admin/options.php:1444
-msgid "Prevent Revision creation if another was already submitted."
-msgstr "מנע יצירת גרסה אם כבר הוגשה אחרת."
-
-#: admin/options.php:1461
+#: admin/options.php:1614
 msgid ""
 "Work around cache plugin conflicts by requerying for revisions before "
 "suppressing the New Revision link."
@@ -1962,28 +2186,35 @@ msgstr ""
 "עבור סביב קונפליקטים בתוסף מטמון על ידי שאילת גרסאות מחדש לפני דיכוי הקישור "
 "לגרסה חדשה."
 
-#: admin/options.php:1476
+#: admin/options.php:1618
 msgid ""
-"Query Loop previews use your existing post permissions. The legacy "
-"capability allowance has been retired."
-msgstr ""
-"תצוגות לולאת השאילתה משתמשות בהרשאות הפוסט הקיימות שלך. ההיתר של יכולת "
-"המורשת הוסר."
+"If the Permissions plugin enables the user to Submit Revisions, also allow "
+"revision creation."
+msgstr "אם תוסף ההרשאות מאפשר למשתמש להגיש גרסאות, אפשר גם ליצור גרסה."
 
-#: admin/options.php:1480
+#: admin/options.php:1621
+msgid ""
+"Normally, the revision author is tracked without modifying the original "
+"post author. Enable this setting to also allow the post author to be "
+"revised."
+msgstr ""
+"בדרך כלל, מחבר הגרסה נעקב מבלי לשנות את מחבר הפוסט המקורי. אפשר הגדרה זו גם "
+"כדי לאפשר למחבר הפוסט להיות משודרג."
+
+#: admin/options.php:1628
 #, php-format
 msgid ""
 "If the user does not have a regular Edit link, recaption the %s link as "
 "\"Edit.\""
 msgstr "אם למשתמש אין קישור עריכה רגיל, שנה את הכיתוב של הקישור %s ל\"עריכה.\""
 
-#: admin/options.php:1483
+#: admin/options.php:1631
 msgid ""
 "Default labels are \"Not Submitted for Approval\", \"Submitted for "
 "Approval\", \"Scheduled Revision\""
 msgstr "תוויות ברירת מחדל הן \"לא הוגש לאישור\", \"הוגש לאישור\", \"שינוי מתוכנן\""
 
-#: admin/options.php:1501
+#: admin/options.php:1649
 #, php-format
 msgid ""
 "Enable published content to be copied, edited, submitted for approval and "
@@ -1992,36 +2223,36 @@ msgstr ""
 "אפשר תוכן שפורסם להיות מועתק, נערך, מוגש לאישור ומנוהל במסך %sשינויים "
 "חדשים%s."
 
-#: admin/options.php:1515
+#: admin/options.php:1663
 msgid "Submit Revision capabilities"
 msgstr "יכולות הגשת שינוי"
 
-#: admin/options.php:1533
+#: admin/options.php:1681
 #, php-format
-msgid ""
-"If enabled, Revision Submission access can be controlled per-role using %s"
+msgid "If enabled, Revision Submission access can be controlled per-role using %s"
 msgstr "אם זה מופעל, גישת הגשת גרסה יכולה להיות מבוקרת לפי תפקיד באמצעות %s"
 
-#: admin/options.php:1544
+#: admin/options.php:1693
 msgid "Revision editor background color"
 msgstr "צבע רקע לעורך שינוי"
 
-#: admin/options.php:1555
-msgid ""
-"Select a custom background color to show that a Revision is being edited."
+#: admin/options.php:1704
+msgid "Select a custom background color to show that a Revision is being edited."
 msgstr "בחר צבע רקע מותאם אישית כדי להראות ששינוי נערך."
 
-#: admin/options.php:1594 admin/options.php:1628
+#: admin/options.php:1744
+#: admin/options.php:2409
 #, php-format
 msgid "When a %s is published, update post publish date to current time."
 msgstr "כאשר %s מתפרסם, עדכן את תאריך הפרסום של הפוסט לזמן הנוכחי."
 
-#: admin/options.php:1597 admin/options.php:1631
+#: admin/options.php:1747
+#: admin/options.php:2412
 #, php-format
 msgid "When a %s is published, update post modified date to current time."
 msgstr "כאשר %s מתפרסם, עדכן את תאריך השינוי של הפוסט לזמן הנוכחי."
 
-#: admin/options.php:1600
+#: admin/options.php:1750
 msgid ""
 "When a new revision is created by any user who is allowed to submit "
 "revisions, automatically submit it."
@@ -2029,11 +2260,11 @@ msgstr ""
 "כאשר שינוי חדש נוצר על ידי כל משתמש שמותר לו להגיש שינויים, הגש אותו "
 "אוטומטית."
 
-#: admin/options.php:1603
+#: admin/options.php:1753
 msgid "Auto-submit revisions if the user can directly edit the main post."
 msgstr "הגש שינויים אוטומטית אם למשתמש יש אפשרות לערוך ישירות את הפוסט הראשי."
 
-#: admin/options.php:1606
+#: admin/options.php:1758
 msgid ""
 "This allows immediate approval within the Compare screen. If disabled, a "
 "Preview link is provided instead."
@@ -2041,7 +2272,331 @@ msgstr ""
 "זה מאפשר אישור מיידי בתוך מסך ההשוואה. אם זה מנוטרל, קישור תצוגה מקדימה "
 "מסופק במקום זאת."
 
-#: admin/options.php:1622
+#: admin/options.php:1779
+msgid ""
+"Currently, users who can edit the published post can also approve Revisions "
+"to it."
+msgstr ""
+"נכון לעכשיו, משתמשים שיכולים לערוך את הפוסט שפורסם יכולים גם לאשר שינויים "
+"בו."
+
+#: admin/options.php:1785
+msgid "Approve Revision capabilities"
+msgstr "יכולות אישור שינוי"
+
+#: admin/options.php:1794
+#, php-format
+msgid "Control access with %s."
+msgstr "שלוט בגישה עם %s."
+
+#: admin/options.php:1802
+#, php-format
+msgid "If enabled, Revision Approval access can be controlled per-role using %s"
+msgstr "אם זה מופעל, גישת אישור גרסה יכולה להיות מבוקרת לפי תפקיד באמצעות %s"
+
+#: admin/options.php:1808
+msgid ""
+"Caption the button as either \"Approve and Publish\" or \"Approve and "
+"Schedule.\""
+msgstr "שנה את הכיתוב של הכפתור ל\"אשר ופרסם\" או \"אשר ודחה.\""
+
+#: admin/options.php:1815
+msgid ""
+"When Editorial Comments are applied during the revision process, carry "
+"those over to the main post when the revision is published."
+msgstr ""
+"כאשר הערות מערכת מוחלות במהלך תהליך הגרסה, העבר אותן לפוסט הראשי כאשר הגרסה "
+"מתפרסמת."
+
+#: admin/options.php:1817
+msgid "This may improve compatibility with some plugins."
+msgstr "זה עשוי לשפר את ההתאמה עם כמה תוספים."
+
+#: admin/options.php:1839
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid "If enabled, New Revisions screen access can be configured per-role using %s."
+msgstr "אם זה מופעל, ניתן להגדיר גישה למסך שינויים חדשים לפי תפקיד באמצעות %s."
+
+#: admin/options.php:1846
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid ""
+"If enabled, access to Unsubmitted Revisions can be configured per-role "
+"using %s."
+msgstr "אם זה מופעל, ניתן להגדיר גישה לשינויים שלא הוגשו לפי תפקיד באמצעות %s."
+
+#: admin/options.php:1853
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid ""
+"If a user cannot edit the published post, control their access to others’ "
+"Revisions using %s."
+msgstr ""
+"אם למשתמש אין אפשרות לערוך את הפוסט שפורסם, שלוט בגישה שלו לשינויים של "
+"אחרים באמצעות %s."
+
+#: admin/options.php:1860
+#. translators: %s: PublishPress Capabilities plugin name or link.
+#, php-format
+msgid ""
+"If a user cannot edit the published post, control their ability to list "
+"others’ Revisions using %s."
+msgstr ""
+"אם למשתמש אין אפשרות לערוך את הפוסט שפורסם, שלוט ביכולתו לרשום שינויים של "
+"אחרים באמצעות %s."
+
+#: admin/options.php:1865
+msgid ""
+"Bypass the above restrictions for others' revisions to logged in user's own "
+"posts."
+msgstr "עקוף את המגבלות הנ\"ל עבור שינויים של אחרים לפוסטים של המשתמש המחובר."
+
+#: admin/options.php:1868
+msgid ""
+"If this setting is disabled, Unsubmitted Revisions can be listed by "
+"selecting the \"Unsubmitted Revisions\" view filter."
+msgstr ""
+"אם הגדרה זו מושבתת, ניתן לרשום גרסאות לא מוגשות על ידי בחירת מסנן התצוגה "
+"\"גרסאות לא מוגשות\"."
+
+#: admin/options.php:1872
+msgid "Display a revision count icon next to the \"Revisions\" admin menu caption."
+msgstr "הצג אייקון ספירת גרסאות ליד כותרת התפריט של \"גרסאות\" בממשק הניהול."
+
+#: admin/options.php:1874
+msgid ""
+"If revisions were created for an editable page, include a floating "
+"Revisions button in front end views."
+msgstr ""
+"אם שינויים נוצרו עבור עמוד שניתן לעריכה, כלול כפתור שינויים צף בתצוגות של "
+"חזית."
+
+#: admin/options.php:1882
+msgid "Regenerate \"post has revision\" flags"
+msgstr "שחזר דגלים \"פוסט יש שינוי\""
+
+#: admin/options.php:1885
+msgid ""
+"Apply this maintenance operation if Has Revision labels on Posts / Pages "
+"screens mismatch the New Revisions listing."
+msgstr ""
+"החל את פעולת התחזוקה הזו אם תוויות Has Revision במסכי פוסטים / עמודים אינן "
+"מתאימות לרשימת השינויים החדשים."
+
+#: admin/options.php:1909
+#, php-format
+msgid "For enhanced notifications, install %sPublishPress Planner%s."
+msgstr "להודעות משודרגות, התקן %sPublishPress Planner%s."
+
+#: admin/options.php:1921
+#, php-format
+msgid "For enhanced notifications, update %sPublishPress Planner%s."
+msgstr "להודעות משודרגות, עדכן %sPublishPress Planner%s."
+
+#: admin/options.php:1942
+#, php-format
+msgid ""
+"Send revision action notifications using the customizable %1$sPublishPress "
+"Planner Notifications system%2$s."
+msgstr ""
+"שלח התראות על פעולות שינוי באמצעות מערכת ההתראות המותאמת אישית "
+"%1$sPublishPress Planner Notifications system%2$s."
+
+#: admin/options.php:1943
+#, php-format
+msgid ""
+"Upgrade to Revisions Pro to send revision action notifications using the "
+"customizable %1$sPublishPress Planner Notifications system%2$s."
+msgstr ""
+"שדרג ל-Revisions Pro כדי לשלוח התראות על פעולות שינוי באמצעות מערכת ההתראות "
+"המותאמת אישית %1$sPublishPress Planner Notifications system%2$s."
+
+#: admin/options.php:1959
+msgid ""
+"Upgrade to Revisions Pro for integration with our PublishPress Planner "
+"Notifications framework."
+msgstr "שדרג ל-Revisions Pro כדי להתממשק עם מסגרת ההודעות של PublishPress Planner."
+
+#: admin/options.php:1965
+msgid "Customize notification message and subject"
+msgstr "התאם אישית את תוכן ההודעה ואת הנושא"
+
+#: admin/options.php:1968
+msgid "Notify for a specific post type, category or term"
+msgstr "הודע על סוג פוסט, קטגוריה או מונח ספציפיים"
+
+#: admin/options.php:1971
+msgid "Target specific roles, users, or user groups"
+msgstr "כוון תפקידים, משתמשים או קבוצות משתמשים ספציפיות"
+
+#: admin/options.php:1974
+msgid "With PublishPress Planner Pro, send notifications to a Slack channel"
+msgstr "עם PublishPress Planner Pro, שלח הודעות לערוץ Slack"
+
+#: admin/options.php:1981
+#: admin/options.php:2010
+#: includes/CoreAdmin.php:192
+msgid "Upgrade to Revisions Pro"
+msgstr "שדרג ל-Revisions Pro"
+
+#: admin/options.php:1987
+msgid "Learn more about advanced revision notifications"
+msgstr "למד עוד על הודעות שינויים מתקדמות"
+
+#: admin/options.php:1999
+msgid "Revision notifications settings preview"
+msgstr "תצוגה מקדימה של הגדרות הודעות שינויים"
+
+#: admin/options.php:2003
+msgid "Upgrade to Revisions Pro to unlock Planner Notifications integration."
+msgstr "שדרג ל-Revisions Pro כדי לפתוח את הממשק של הודעות Planner."
+
+#: admin/options.php:2004
+msgid "Customize notification content and recipients for each notification type."
+msgstr "התאם אישית את תוכן ההודעות ואת המקבלים עבור כל סוג הודעה."
+
+#: admin/options.php:2006
+msgid "Learn more about custom email notifications"
+msgstr "למד עוד על הודעות דוא\"ל מותאמות אישית"
+
+#: admin/options.php:2022
+msgid ""
+"Users matching Planner > Notifications configuration get revision "
+"notifications only if they can edit the published post."
+msgstr ""
+"משתמשים התואמים את הגדרת Planner > Notifications מקבלים התראות על שינויים "
+"רק אם הם יכולים לערוך את הפוסט שפורסם."
+
+#: admin/options.php:2032
+msgid "Legacy Email Notifications:"
+msgstr "התראות דוא\"ל ישנות:"
+
+#: admin/options.php:2076
+#: admin/options.php:2124
+msgid "select recipients"
+msgstr "בחר נמען"
+
+#: admin/options.php:2138
+msgid ""
+"To avoid notification failures, buffer emails for delayed sending once "
+"minute, hour or day limits are exceeded"
+msgstr ""
+"כדי להימנע מכשלים בהודעות, אחסן מיילים לשליחה מאוחרת ברגע שגבולות של דקה, "
+"שעה או יום ייחרגו"
+
+#: admin/options.php:2161
+msgid "Notification Buffer"
+msgstr "זיכרון הודעות"
+
+#: admin/options.php:2189
+msgid "Notification Log"
+msgstr "יומן הודעות"
+
+#: admin/options.php:2223
+msgid "Purge Notification Buffer"
+msgstr "נקה את זיכרון ההודעות"
+
+#: admin/options.php:2234
+msgid "Truncate Notification Log"
+msgstr "קצר את יומן ההודעות"
+
+#: admin/options.php:2240
+#, php-format
+msgid "Sent in last minute: %d / %d"
+msgstr "נשלח בדקה האחרונה: %d / %d"
+
+#: admin/options.php:2241
+#, php-format
+msgid "Sent in last hour: %d / %d"
+msgstr "נשלח בשעה האחרונה: %d / %d"
+
+#: admin/options.php:2242
+#, php-format
+msgid "Sent in last day: %d / %d"
+msgstr "נשלח ביום האחרון: %d / %d"
+
+#: admin/options.php:2249
+#, php-format
+msgid "Seconds until next buffer processing time: %d"
+msgstr "שניות עד זמן העיבוד הבא של הזיכרון: %d"
+
+#: admin/options.php:2260
+msgid "Show Notification Log / Buffer"
+msgstr "הצג את יומן ההודעות / זיכרון"
+
+#: admin/options.php:2262
+msgid "Show with message content"
+msgstr "הצג עם תוכן ההודעה"
+
+#: admin/options.php:2303
+msgid "Loading terms…"
+msgstr "טוען תנאים…"
+
+#: admin/options.php:2304
+msgid "No available terms."
+msgstr "אין תנאים זמינים."
+
+#: admin/options.php:2305
+msgid "Could not load terms."
+msgstr "לא ניתן לטעון תנאים."
+
+#: admin/options.php:2305
+#: admin/options.php:2373
+#: includes/visual-post-compare/visual-post-compare-classic.dev.js:478
+#: includes/visual-post-compare/visual-post-compare-classic.dev.js:604
+#: includes/visual-post-compare/visual-post-compare-classic.dev.js:718
+#: includes/visual-post-compare/visual-post-compare-classic.js:101
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:192
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:400
+#: includes/visual-post-compare/visual-post-compare-standalone.js:192
+#: includes/visual-post-compare/visual-post-compare-standalone.js:400
+msgid "Remove"
+msgstr "הסר"
+
+#: admin/options.php:2305
+#: admin/options.php:2380
+#: admin/options.php:2381
+msgid "Reset"
+msgstr "איפוס"
+
+#: admin/options.php:2307
+msgid "Disable Revisions by Term"
+msgstr "השבת גרסאות לפי תנאי"
+
+#: admin/options.php:2309
+msgid "Taxonomy"
+msgstr "taxonomy"
+
+#: admin/options.php:2310
+msgid "Select a taxonomy"
+msgstr "בחר taxonomy"
+
+#: admin/options.php:2317
+msgid "Select terms..."
+msgstr "בחר תנאים..."
+
+#: admin/options.php:2317
+msgid "Terms"
+msgstr "תנאים"
+
+#: admin/options.php:2320
+msgid "Retry"
+msgstr "נסה שוב"
+
+#: admin/options.php:2321
+msgid "Add selected terms"
+msgstr "הוסף תנאים שנבחרו"
+
+#: admin/options.php:2322
+msgid "Save Changes to apply the disabled terms."
+msgstr "שמור שינויים כדי להחיל את התנאים המושבתים."
+
+#: admin/options.php:2323
+msgid "No terms selected"
+msgstr "לא נבחרו תנאים"
+
+#: admin/options.php:2403
 msgid ""
 "If a currently published post or page is edited and a future date set, the "
 "change will not be applied until the selected date."
@@ -2049,11 +2604,11 @@ msgstr ""
 "אם פוסט או עמוד שפורסם כרגע נערך ותאריך עתידי מוגדר, השינוי לא יחול עד "
 "לתאריך הנבחר."
 
-#: admin/options.php:1634
+#: admin/options.php:2415
 msgid "Leave this setting disabled to use Action Scheduler (recommended)."
 msgstr "השאר הגדרה זו לא פעילה כדי להשתמש בלוח הזמנים של הפעולות (מומלץ)."
 
-#: admin/options.php:1639
+#: admin/options.php:2420
 msgid ""
 "Support publication of existing scheduled revisions asynchronously, via a "
 "secondary http request from the server.  This is usually best since it "
@@ -2063,7 +2618,7 @@ msgstr ""
 "משנית מהשרת. זה בדרך כלל הטוב ביותר שכן הוא מבטל דחיות, אך כמה שרתים עשויים "
 "לא לתמוך בכך."
 
-#: admin/options.php:1644
+#: admin/options.php:2425
 msgid ""
 "The WP-Cron trigger is disabled, but scheduled tasks are still excecuted "
 "using a custom trigger."
@@ -2071,267 +2626,44 @@ msgstr ""
 "ההפעלה של WP-Cron מושבתת, אך משימות מתוזמנות עדיין מבוצעות באמצעות הפעלה "
 "מותאמת."
 
-#: admin/options.php:1662
+#: admin/options.php:2444
+msgid "Comparison"
+msgstr "השוואה"
+
+#: admin/options.php:2445
+msgid "Other"
+msgstr "אחר"
+
+#: admin/options.php:2462
+msgid "Some themes may block revision preview."
+msgstr "כמה תבניות עשויות לחסום את תצוגת השינויים."
+
+#: admin/options.php:2492
 msgid ""
-"Currently, users who can edit the published post can also approve Revisions "
-"to it."
+"Some themes or plugins may require Revision Slug or Revision ID link type "
+"for proper template loading and field display."
 msgstr ""
-"נכון לעכשיו, משתמשים שיכולים לערוך את הפוסט שפורסם יכולים גם לאשר שינויים "
-"בו."
+"כמה תבניות או תוספים עשויים לדרוש סוג קישור של סלאג שינוי או מזהה שינוי "
+"עבור טעינת תבנית נכונה והצגת שדות."
 
-#: admin/options.php:1668
-msgid "Approve Revision capabilities"
-msgstr "יכולות אישור שינוי"
-
-#: admin/options.php:1677
+#: admin/options.php:2501
 #, php-format
-msgid "Control access with %s."
-msgstr "שלוט בגישה עם %s."
+msgid "The revision preview argument is configured by constant definition: %s"
+msgstr "הארגומנט של תצוגת השינויים מוגדר על ידי הגדרת קבוע: %s"
 
-#: admin/options.php:1685
-#, php-format
+#: admin/options.php:2508
 msgid ""
-"If enabled, Revision Approval access can be controlled per-role using %s"
-msgstr "אם זה מופעל, גישת אישור גרסה יכולה להיות מבוקרת לפי תפקיד באמצעות %s"
-
-#: admin/options.php:1691
-msgid ""
-"Caption the button as either \"Approve and Publish\" or \"Approve and "
-"Schedule.\""
-msgstr "שנה את הכיתוב של הכפתור ל\"אשר ופרסם\" או \"אשר ודחה.\""
-
-#: admin/options.php:1700
-msgid "This may improve compatibility with some plugins."
-msgstr "זה עשוי לשפר את ההתאמה עם כמה תוספים."
-
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#: admin/options.php:1722
-#, php-format
-msgid ""
-"If enabled, New Revisions screen access can be configured per-role using %s."
+"Adjust preview links to use \"rv_preview\" argument instead of \"preview\". "
+"Experiment to see which works best with your theme."
 msgstr ""
-"אם זה מופעל, ניתן להגדיר גישה למסך שינויים חדשים לפי תפקיד באמצעות %s."
+"התאם את קישורי התצוגה להשתמש בארגומנט \"rv_preview\" במקום \"preview\". נסה "
+"לראות מה עובד הכי טוב עם התבנית שלך."
 
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#: admin/options.php:1729
-#, php-format
-msgid ""
-"If enabled, access to Unsubmitted Revisions can be configured per-role using"
-" %s."
-msgstr ""
-"אם זה מופעל, ניתן להגדיר גישה לשינויים שלא הוגשו לפי תפקיד באמצעות %s."
+#: admin/options.php:2512
+msgid "Some themes may require this setting for correct revision preview display."
+msgstr "כמה תבניות עשויות לדרוש את ההגדרה הזו להציג נכון את תצוגת השינויים."
 
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#: admin/options.php:1736
-#, php-format
-msgid ""
-"If a user cannot edit the published post, control their access to others’ "
-"Revisions using %s."
-msgstr ""
-"אם למשתמש אין אפשרות לערוך את הפוסט שפורסם, שלוט בגישה שלו לשינויים של אחרים"
-" באמצעות %s."
-
-#. translators: %s: PublishPress Capabilities plugin name or link.
-#: admin/options.php:1743
-#, php-format
-msgid ""
-"If a user cannot edit the published post, control their ability to list "
-"others’ Revisions using %s."
-msgstr ""
-"אם למשתמש אין אפשרות לערוך את הפוסט שפורסם, שלוט ביכולתו לרשום שינויים של "
-"אחרים באמצעות %s."
-
-#: admin/options.php:1748
-msgid ""
-"Bypass the above restrictions for others' revisions to logged in user's own "
-"posts."
-msgstr "עקוף את המגבלות הנ\"ל עבור שינויים של אחרים לפוסטים של המשתמש המחובר."
-
-#: admin/options.php:1759
-msgid ""
-"If revisions were created for an editable page, include a floating Revisions"
-" button in front end views."
-msgstr ""
-"אם שינויים נוצרו עבור עמוד שניתן לעריכה, כלול כפתור שינויים צף בתצוגות של "
-"חזית."
-
-#: admin/options.php:1767
-msgid "Regenerate \"post has revision\" flags"
-msgstr "שחזר דגלים \"פוסט יש שינוי\""
-
-#: admin/options.php:1770
-msgid ""
-"Apply this maintenance operation if Has Revision labels on Posts / Pages "
-"screens mismatch the New Revisions listing."
-msgstr ""
-"החל את פעולת התחזוקה הזו אם תוויות Has Revision במסכי פוסטים / עמודים אינן "
-"מתאימות לרשימת השינויים החדשים."
-
-#: admin/options.php:1794
-#, php-format
-msgid "For enhanced notifications, install %sPublishPress Planner%s."
-msgstr "להודעות משודרגות, התקן %sPublishPress Planner%s."
-
-#: admin/options.php:1807
-#, php-format
-msgid "For enhanced notifications, update %sPublishPress Planner%s."
-msgstr "להודעות משודרגות, עדכן %sPublishPress Planner%s."
-
-#: admin/options.php:1829
-#, php-format
-msgid ""
-"Send revision action notifications using the customizable %1$sPublishPress "
-"Planner Notifications system%2$s."
-msgstr ""
-"שלח התראות על פעולות שינוי באמצעות מערכת ההתראות המותאמת אישית "
-"%1$sPublishPress Planner Notifications system%2$s."
-
-#: admin/options.php:1830
-#, php-format
-msgid ""
-"Upgrade to Revisions Pro to send revision action notifications using the "
-"customizable %1$sPublishPress Planner Notifications system%2$s."
-msgstr ""
-"שדרג ל-Revisions Pro כדי לשלוח התראות על פעולות שינוי באמצעות מערכת ההתראות "
-"המותאמת אישית %1$sPublishPress Planner Notifications system%2$s."
-
-#: admin/options.php:1844
-msgid ""
-"Users matching Planner > Notifications configuration get revision "
-"notifications only if they can edit the published post."
-msgstr ""
-"משתמשים התואמים את הגדרת Planner > Notifications מקבלים התראות על שינויים רק"
-" אם הם יכולים לערוך את הפוסט שפורסם."
-
-#: admin/options.php:1854
-msgid "Legacy Email Notifications:"
-msgstr "התראות דוא\"ל ישנות:"
-
-#: admin/options.php:1887 admin/options.php:1910
-msgid "Never"
-msgstr "אף פעם"
-
-#: admin/options.php:1887 admin/options.php:1910
-msgid "By default"
-msgstr "ברירת מחדל"
-
-#: admin/options.php:1887 admin/options.php:1910
-msgid "Always"
-msgstr "תמיד"
-
-#: admin/options.php:1898 admin/options.php:1946
-msgid "select recipients"
-msgstr "בחר נמען"
-
-#: admin/options.php:1960
-msgid ""
-"To avoid notification failures, buffer emails for delayed sending once "
-"minute, hour or day limits are exceeded"
-msgstr ""
-"כדי להימנע מכשלים בהודעות, אחסן מיילים לשליחה מאוחרת ברגע שגבולות של דקה, "
-"שעה או יום ייחרגו"
-
-#: admin/options.php:1983
-msgid "Notification Buffer"
-msgstr "זיכרון הודעות"
-
-#: admin/options.php:2011
-msgid "Notification Log"
-msgstr "יומן הודעות"
-
-#: admin/options.php:2045
-msgid "Purge Notification Buffer"
-msgstr "נקה את זיכרון ההודעות"
-
-#: admin/options.php:2056
-msgid "Truncate Notification Log"
-msgstr "קצר את יומן ההודעות"
-
-#: admin/options.php:2062
-#, php-format
-msgid "Sent in last minute: %d / %d"
-msgstr "נשלח בדקה האחרונה: %d / %d"
-
-#: admin/options.php:2063
-#, php-format
-msgid "Sent in last hour: %d / %d"
-msgstr "נשלח בשעה האחרונה: %d / %d"
-
-#: admin/options.php:2064
-#, php-format
-msgid "Sent in last day: %d / %d"
-msgstr "נשלח ביום האחרון: %d / %d"
-
-#: admin/options.php:2071
-#, php-format
-msgid "Seconds until next buffer processing time: %d"
-msgstr "שניות עד זמן העיבוד הבא של הזיכרון: %d"
-
-#: admin/options.php:2082
-msgid "Show Notification Log / Buffer"
-msgstr "הצג את יומן ההודעות / זיכרון"
-
-#: admin/options.php:2084
-msgid "Show with message content"
-msgstr "הצג עם תוכן ההודעה"
-
-#: admin/options.php:2106
-msgid "Ready to enhance your revision notifications?"
-msgstr "מוכן לשדרג את הודעות השינויים שלך?"
-
-#: admin/options.php:2109
-msgid ""
-"Upgrade to Revisions Pro for integration with our PublishPress Planner "
-"Notifications framework."
-msgstr ""
-"שדרג ל-Revisions Pro כדי להתממשק עם מסגרת ההודעות של PublishPress Planner."
-
-#: admin/options.php:2115
-msgid "Customize notification message and subject"
-msgstr "התאם אישית את תוכן ההודעה ואת הנושא"
-
-#: admin/options.php:2118
-msgid "Notify for a specific post type, category or term"
-msgstr "הודע על סוג פוסט, קטגוריה או מונח ספציפיים"
-
-#: admin/options.php:2121
-msgid "Target specific roles, users, or user groups"
-msgstr "כוון תפקידים, משתמשים או קבוצות משתמשים ספציפיות"
-
-#: admin/options.php:2124
-msgid "With PublishPress Planner Pro, send notifications to a Slack channel"
-msgstr "עם PublishPress Planner Pro, שלח הודעות לערוץ Slack"
-
-#: admin/options.php:2131 admin/options.php:2161 includes/CoreAdmin.php:192
-msgid "Upgrade to Revisions Pro"
-msgstr "שדרג ל-Revisions Pro"
-
-#: admin/options.php:2137
-msgid "Learn more about advanced revision notifications"
-msgstr "למד עוד על הודעות שינויים מתקדמות"
-
-#: admin/options.php:2149
-msgid "Revision notifications settings preview"
-msgstr "תצוגה מקדימה של הגדרות הודעות שינויים"
-
-#: admin/options.php:2153 admin/options.php:2794 admin/options.php:2810
-msgid "Pro Feature"
-msgstr "תכונה מקצועית"
-
-#: admin/options.php:2154
-msgid "Upgrade to Revisions Pro to unlock Planner Notifications integration."
-msgstr "שדרג ל-Revisions Pro כדי לפתוח את הממשק של הודעות Planner."
-
-#: admin/options.php:2155
-msgid ""
-"Customize notification content and recipients for each notification type."
-msgstr "התאם אישית את תוכן ההודעות ואת המקבלים עבור כל סוג הודעה."
-
-#: admin/options.php:2157
-msgid "Learn more about custom email notifications"
-msgstr "למד עוד על הודעות דוא\"ל מותאמות אישית"
-
-#: admin/options.php:2180
+#: admin/options.php:2534
 msgid ""
 "Disable this setting if visual comparison shows your changes incorrectly. "
 "Some page-builders and themes don't support the new style of WordPress "
@@ -2340,23 +2672,23 @@ msgstr ""
 "כבה את ההגדרה הזו אם ההשוואה הוויזואלית מציגה את השינויים שלך בצורה לא "
 "נכונה. כמה בוני דפים ומשימות לא תומכים בסגנון החדש של שינויים ב-WordPress."
 
-#: admin/options.php:2185
+#: admin/options.php:2539
 msgid "This feature is incompatible with page builder plugins."
 msgstr "תכונה זו אינה תואמת עם תוספי בוני דפים."
 
+#: admin/options.php:2547
 #. translators: %s: page builder plugin name.
-#: admin/options.php:2193
 #, php-format
 msgid "Upgrade to Pro for visual comparison with %s."
 msgstr "שדרג ל-Pro להשוואה ויזואלית עם %s."
 
-#: admin/options.php:2204
+#: admin/options.php:2558
 msgid ""
 "This supports the page's normal javascript behavior inside the compare "
 "window."
 msgstr "זה תומך בהתנהגות ה-JavaScript הרגילה של הדף בתוך חלון ההשוואה."
 
-#: admin/options.php:2207
+#: admin/options.php:2561
 msgid ""
 "If enabled, Editors and Administrators can see unidentified internal fields "
 "keys in comparisons. An attempt is still made to suppress sensitive and "
@@ -2365,49 +2697,17 @@ msgstr ""
 "אם מופעל, עורכים ומנהלים יכולים לראות מפתחות שדות פנימיים לא מזוהים "
 "בהשוואות. נעשה ניסיון להסתיר שדות רגישים וזמניים."
 
-#: admin/options.php:2223
-msgid "Some themes may block revision preview."
-msgstr "כמה תבניות עשויות לחסום את תצוגת השינויים."
-
-#: admin/options.php:2240
-msgid "Published Post Slug"
-msgstr "סלאג פוסט שפורסם"
-
-#: admin/options.php:2241
-msgid "Revision Slug"
-msgstr "סלאג שינוי"
-
-#: admin/options.php:2242
-msgid "Revision ID only"
-msgstr "רק מזהה שינוי"
-
-#: admin/options.php:2257
+#: admin/options.php:2577
 msgid ""
-"Some themes or plugins may require Revision Slug or Revision ID link type "
-"for proper template loading and field display."
-msgstr ""
-"כמה תבניות או תוספים עשויים לדרוש סוג קישור של סלאג שינוי או מזהה שינוי עבור"
-" טעינת תבנית נכונה והצגת שדות."
+"On the legacy Compare Revisions screen, strip HTML tags out of the "
+"displayed post content."
+msgstr "על המסך ההשוואה לגרסאות ישנות, הסר תגיות HTML מתוך תוכן הפוסט המוצג."
 
-#: admin/options.php:2266
-#, php-format
-msgid "The revision preview argument is configured by constant definition: %s"
-msgstr "הארגומנט של תצוגת השינויים מוגדר על ידי הגדרת קבוע: %s"
+#: admin/options.php:2579
+msgid "On the legacy Compare Revisions screen, hide the copy buttons."
+msgstr "על המסך ההשוואה לגרסאות ישנות, הסתר את כפתורי ההעתקה."
 
-#: admin/options.php:2273
-msgid ""
-"Adjust preview links to use \"rv_preview\" argument instead of \"preview\". "
-"Experiment to see which works best with your theme."
-msgstr ""
-"התאם את קישורי התצוגה להשתמש בארגומנט \"rv_preview\" במקום \"preview\". נסה "
-"לראות מה עובד הכי טוב עם התבנית שלך."
-
-#: admin/options.php:2277
-msgid ""
-"Some themes may require this setting for correct revision preview display."
-msgstr "כמה תבניות עשויות לדרוש את ההגדרה הזו להציג נכון את תצוגת השינויים."
-
-#: admin/options.php:2296
+#: admin/options.php:2586
 msgid ""
 "This should usually be enabled, except to work around conflicts with other "
 "another plugin's postmeta data."
@@ -2415,22 +2715,20 @@ msgstr ""
 "זה בדרך כלל צריך להיות מופעל, אלא כדי לעקוף סכסוכים עם נתוני postmeta של "
 "תוסף אחר."
 
-#: admin/options.php:2320
+#: admin/options.php:2609
 #, php-format
-msgid ""
-"If the user can't publish, require the %s to edit others' unpublished Posts."
-msgstr ""
-"אם המשתמש לא יכול לפרסם, דרוש את %s כדי לערוך פוסטים לא מופצים של אחרים."
+msgid "If the user can't publish, require the %s to edit others' unpublished Posts."
+msgstr "אם המשתמש לא יכול לפרסם, דרוש את %s כדי לערוך פוסטים לא מופצים של אחרים."
 
-#: admin/options.php:2326
+#: admin/options.php:2615
 msgid ""
-"If the user can't publish, require the edit_others_drafts capability to edit"
-" others' unpublished Posts."
+"If the user can't publish, require the edit_others_drafts capability to "
+"edit others' unpublished Posts."
 msgstr ""
 "אם המשתמש לא יכול לפרסם, דרוש את יכולת edit_others_drafts כדי לערוך פוסטים "
 "לא מופצים של אחרים."
 
-#: admin/options.php:2332
+#: admin/options.php:2621
 msgid ""
 "If editing limitations or blockages apply to a post, apply the same "
 "Permissions to each of its revisions."
@@ -2438,19 +2736,20 @@ msgstr ""
 "אם יש מגבלות עריכה או חסימות על פוסט, יש להחיל את אותן הרשאות על כל אחת "
 "מהגרסאות שלו."
 
-#: admin/options.php:2344
+#: admin/options.php:2626
 msgid "Rank Math SEO may prevent Revision update on some sites."
 msgstr "Rank Math SEO עשוי למנוע עדכון גרסה בכמה אתרים."
 
-#: admin/options.php:2351 includes/CoreAdmin.php:207
+#: admin/options.php:2633
+#: includes/CoreAdmin.php:207
 msgid "WPML Translation Management"
 msgstr "WPML ניהול תרגומים"
 
-#: admin/options.php:2356
+#: admin/options.php:2638
 msgid "Sync \"Needs Update\" flags"
 msgstr "סנכרן דגלים \"דורש עדכון\""
 
-#: admin/options.php:2360
+#: admin/options.php:2642
 msgid ""
 "Set \"Needs Update\" for any post with translations which was updated "
 "(possibly by revision approval) more recently than its translations."
@@ -2458,11 +2757,26 @@ msgstr ""
 "קבע \"דורש עדכון\" עבור כל פוסט עם תרגומים אשר עודכן (אולי על ידי אישור "
 "גרסה) לאחרונה יותר מתרגומיו."
 
-#: admin/options.php:2378
+#: admin/options.php:2655
+msgid ""
+"Display Submitted Revisions and Scheduled Revisions metaboxes in Classic "
+"Editor."
+msgstr "הצג תיבות מידע של גרסאות שהוגשו וגרסאות מתוזמנות במעצב הקלאסי."
+
+#: admin/options.php:2658
 msgid "Show descriptive captions for PublishPress Revisions settings."
 msgstr "הצג כותרות תיאוריות עבור הגדרות PublishPress Revisions."
 
-#: admin/options.php:2396
+#: admin/options.php:2673
+msgid ""
+"This plugin repurposes the post_mime_type and comment_count columns of the "
+"posts table. Enable this setting to apply an index to improve query "
+"performance."
+msgstr ""
+"תוסף זה משנה את עמודות post_mime_type ו-comment_count של טבלת הפוסטים. אפשר "
+"הגדרה זו כדי להחיל אינדקס לשיפור ביצועי השאילתות."
+
+#: admin/options.php:2676
 msgid ""
 "Plugin settings, New Revisions contents and related data will be deleted, "
 "but only after the last copy of Revisions / Revisions Pro is deleted."
@@ -2470,170 +2784,184 @@ msgstr ""
 "הגדרות תוסף, תכני גרסאות חדשות ודאטה קשור יימחקו, אך רק לאחר שהעותק האחרון "
 "של גרסאות / Revisions Pro יימחק."
 
-#: admin/options.php:2418
+#: admin/options.php:2700
 msgid "Unlock Pro Integrations"
 msgstr "שחרר אינטגרציות Pro"
 
-#: admin/options.php:2419
+#: admin/options.php:2701
 msgid ""
 "Upgrade to the Pro version for optimal compatibility and prompt, "
 "professional support."
 msgstr "שדרג לגרסה Pro עבור תאימות אופטימלית ותמיכה מקצועית מיידית."
 
-#: admin/options.php:2432
+#: admin/options.php:2714
 msgid "Filter integrations by category"
 msgstr "סנן אינטגרציות לפי קטגוריה"
 
-#: admin/options.php:2437 admin/options.php:2718
+#: admin/options.php:2719
+#: admin/options.php:3006
 msgid "Builder"
 msgstr "בונה"
 
-#: admin/options.php:2440 admin/options.php:2719
+#: admin/options.php:2722
+#: admin/options.php:3007
 msgid "Blocks"
 msgstr "חסימות"
 
-#: admin/options.php:2443 admin/options.php:2720
+#: admin/options.php:2725
+#: admin/options.php:3008
 msgid "Cache"
 msgstr "מטמון"
 
-#: admin/options.php:2446
+#: admin/options.php:2728
 msgid "E-Commerce"
 msgstr "מסחר אלקטרוני"
 
-#: admin/options.php:2449 admin/options.php:2722
+#: admin/options.php:2731
+#: admin/options.php:3010
 msgid "Fields"
 msgstr "שדות"
 
-#: admin/options.php:2452 admin/options.php:2727
+#: admin/options.php:2734
+#: admin/options.php:3015
 msgid "Themes"
 msgstr "נושאים"
 
-#: admin/options.php:2456
+#: admin/options.php:2738
 msgid "Multilingual"
 msgstr "רב לשוני"
 
-#: admin/options.php:2460 admin/options.php:2725, fuzzy
+#: admin/options.php:2742
+#: admin/options.php:3013
 msgid "SEO"
 msgstr "SEO"
 
-#: admin/options.php:2463 admin/options.php:2728
+#: admin/options.php:2745
+#: admin/options.php:3016
 msgid "Workflow"
 msgstr "זרימת עבודה"
 
-#: admin/options.php:2565
+#: admin/options.php:2847
 msgid ""
 "Specify which PublishPress Revisions Settings to control network-wide. "
 "Unselected settings are controlled separately on each site."
 msgstr ""
-"ציין אילו הגדרות של PublishPress Revisions לשלוט ברשת-wide. הגדרות שלא נבחרו"
-" נשלטות בנפרד בכל אתר."
+"ציין אילו הגדרות של PublishPress Revisions לשלוט ברשת-wide. הגדרות שלא "
+"נבחרו נשלטות בנפרד בכל אתר."
 
-#: admin/options.php:2611
+#: admin/options.php:2893
 #, php-format
 msgid "network-wide control of \"%s\""
 msgstr "שליטה ברשת-wide של \"%s\""
 
-#: admin/options.php:2638
+#: admin/options.php:2920
 msgid "Save Changes"
 msgstr "שמור שינויים"
 
-#: admin/options.php:2639
+#: admin/options.php:2921
 msgid "Revert to Defaults"
 msgstr "חזור לברירות מחדל"
 
-#: admin/options.php:2641
+#: admin/options.php:2923
 msgid ""
-"All settings in this form (including those on unselected tabs) will be reset"
-" to DEFAULTS.  Are you sure?"
+"All settings in this form (including those on unselected tabs) will be "
+"reset to DEFAULTS.  Are you sure?"
 msgstr ""
 "כל ההגדרות בטופס זה (כולל אלו בלשוניות שלא נבחרו) יחזרו לברירות מחדל. האם "
 "אתה בטוח?"
 
-#: admin/options.php:2721
+#: admin/options.php:3009
 msgid "Commerce"
 msgstr "מסחר"
 
-#: admin/options.php:2723
+#: admin/options.php:3011
 msgid "Form"
 msgstr "טופס"
 
-#: admin/options.php:2724
+#: admin/options.php:3012
 msgid "Multilang"
 msgstr "רב לשוני"
 
-#: admin/options.php:2726
+#: admin/options.php:3014
 msgid "Slider"
 msgstr "מחליק"
 
-#: admin/options.php:2743, fuzzy
+#: admin/options.php:3031
 msgid "Pro"
 msgstr "Pro"
 
-#: admin/options.php:2747
+#: admin/options.php:3035
 msgid "Active"
 msgstr "פעיל"
 
-#: admin/options.php:2759
+#: admin/options.php:3047
 msgid "Supported by PublishPress Revisions"
 msgstr "נתמך על ידי PublishPress Revisions"
 
-#: admin/options.php:2761
+#: admin/options.php:3049
 msgid "Supported by Revisions Pro"
 msgstr "נתמך על ידי Revisions Pro"
 
-#: admin/options.php:2774
+#: admin/options.php:3062
 msgid "Integration Config Issue"
 msgstr "בעיה בהגדרת אינטגרציה"
 
-#: admin/options.php:2774
+#: admin/options.php:3062
 msgid "Integration Active"
 msgstr "אינטגרציה פעילה"
 
-#: admin/options.php:2782 admin/options.php:2837
+#: admin/options.php:3070
+#: admin/options.php:3125
 msgid "Supported plugin integration"
 msgstr "אינטגרציה של תוסף נתמך"
 
-#: admin/options.php:2795
+#: admin/options.php:3082
+#: admin/options.php:3098
+msgid "Pro Feature"
+msgstr "תכונה מקצועית"
+
+#: admin/options.php:3083
 msgid ""
 "Unlock PublishPress Statuses Pro integration to enhance your revisions "
 "solution."
-msgstr ""
-"שחרר אינטגרציית PublishPress Statuses Pro כדי לשפר את פתרון הגרסאות שלך."
+msgstr "שחרר אינטגרציית PublishPress Statuses Pro כדי לשפר את פתרון הגרסאות שלך."
 
-#: admin/options.php:2803
+#: admin/options.php:3091
 msgid "Upgrade to Statuses Pro"
 msgstr "שדרג ל-Statuses Pro"
 
-#: admin/options.php:2811
+#: admin/options.php:3099
 #, php-format
 msgid "Unlock %s integration to enhance your revisions solution."
 msgstr "שחרר אינטגרציית %s כדי לשפר את פתרון הגרסאות שלך."
 
-#: admin/options.php:2827
+#: admin/options.php:3115
 msgid "Active Plugin"
 msgstr "תוסף פעיל"
 
-#: admin/options.php:2827
+#: admin/options.php:3115
 msgid "Active Plugin Integration"
 msgstr "אינטגרציית תוסף פעילה"
 
-#: admin/options.php:2847
+#: admin/options.php:3135
 msgid "Supported Plugin"
 msgstr "תוסף נתמך"
 
-#: admin/options.php:2898
+#: admin/options.php:3186
 msgid "Color setting"
 msgstr "הגדרת צבע"
 
-#: admin/post-edit-block-ui_rvy.php:164
+#: admin/post-edit-block-ui_rvy.php:174
 msgid "Now"
 msgstr "עכשיו"
 
-#: admin/post-edit-block-ui_rvy.php:242 admin/post-edit_rvy.php:408
+#: admin/post-edit-block-ui_rvy.php:252
+#: admin/post-edit_rvy.php:407
 msgid "Author saved."
 msgstr "המחבר נשמר."
 
-#: admin/post-edit-block-ui_rvy.php:247 admin/post-edit_rvy.php:413
+#: admin/post-edit-block-ui_rvy.php:257
+#: admin/post-edit_rvy.php:412
 msgid "The author could not be saved."
 msgstr "לא ניתן היה לשמור את המחבר."
 
@@ -2643,108 +2971,116 @@ msgstr "(בהמתנה לאישור)"
 
 #: admin/post-editor-workflow-ui_rvy.php:41
 msgid ""
-"The revision could not be updated. Resolve any save or validation errors and"
-" try again."
+"The revision could not be updated. Resolve any save or validation errors "
+"and try again."
 msgstr "לא ניתן היה לעדכן את הגרסה. פותר כל שגיאת שמירה או אימות ונסה שוב."
 
-#: admin/post-editor-workflow-ui_rvy.php:76
+#: admin/post-editor-workflow-ui_rvy.php:78
 msgid "View / Publish"
 msgstr "צפה / פרסם"
 
-#: admin/post-editor-workflow-ui_rvy.php:76
+#: admin/post-editor-workflow-ui_rvy.php:78
 msgid "View / Approve"
 msgstr "צפה / אשר"
 
-#: admin/post-editor-workflow-ui_rvy.php:79
+#: admin/post-editor-workflow-ui_rvy.php:81
 msgid "View / Moderate saved revision"
 msgstr "צפה / נהל גרסה שנשמרה"
 
-#: admin/post-editor-workflow-ui_rvy.php:81
+#: admin/post-editor-workflow-ui_rvy.php:83
 msgid "Preview / Submit"
 msgstr "תצוגה מקדימה / שלח"
 
-#: admin/post-editor-workflow-ui_rvy.php:81
+#: admin/post-editor-workflow-ui_rvy.php:83
 msgid "View / Submit"
 msgstr "צפה / שלח"
 
-#: admin/post-editor-workflow-ui_rvy.php:82
+#: admin/post-editor-workflow-ui_rvy.php:84
 msgid "View / Submit saved revision"
 msgstr "צפה / שלח גרסה שנשמרה"
 
-#: admin/post-editor-workflow-ui_rvy.php:91
+#: admin/post-editor-workflow-ui_rvy.php:93
 msgid "View unsaved changes"
 msgstr "צפה בשינויים שלא נשמרו"
 
-#: admin/post-editor-workflow-ui_rvy.php:95
+#: admin/post-editor-workflow-ui_rvy.php:97
 #, php-format
 msgid "%s%s Revision Edit"
 msgid_plural "%s%s Revision Edits"
 msgstr[0] "%s%s עריכת גרסה"
 msgstr[1] "%s%s עריכות גרסה"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s%s עריכות גרסה"
+msgstr[3] "%s%s עריכות גרסה"
 
-#: admin/post-editor-workflow-ui_rvy.php:106
+#: admin/post-editor-workflow-ui_rvy.php:109
 msgid "Revision Submission Error"
 msgstr "שגיאת הגשת גרסה"
 
-#: admin/post-editor-workflow-ui_rvy.php:115
+#: admin/post-editor-workflow-ui_rvy.php:118
 msgid "Preview this Revision"
 msgstr "תצוגה מקדימה של גרסה זו"
 
-#: admin/post-editor-workflow-ui_rvy.php:129
+#: admin/post-editor-workflow-ui_rvy.php:135
 msgid "Approve and Publish"
 msgstr "אשר ופרסם"
 
-#: admin/post-editor-workflow-ui_rvy.php:134 rvy_init-functions.php:301
-#: rvy_init-functions.php:320 rvy_init-functions.php:357
-#: rvy_init-functions.php:374
+#: admin/post-editor-workflow-ui_rvy.php:140
+#: rvy_init-functions.php:336
+#: rvy_init-functions.php:355
+#: rvy_init-functions.php:392
+#: rvy_init-functions.php:409
 msgid "Update in progress..."
 msgstr "עדכון מתבצע..."
 
-#: admin/post-editor-workflow-ui_rvy.php:138
+#: admin/post-editor-workflow-ui_rvy.php:144
 msgid "Approve and Schedule"
 msgstr "אשר ותזמן"
 
-#: admin/post-editor-workflow-ui_rvy.php:170
+#: admin/post-editor-workflow-ui_rvy.php:176
 msgid "Decline Revision"
 msgstr "דחיית גרסה"
 
-#: admin/post-editor-workflow-ui_rvy.php:174 rvy_init-functions.php:290
-#: rvy_init-functions.php:308 rvy_init-functions.php:326
-#: rvy_init-functions.php:346 rvy_init-functions.php:363
-#: rvy_init-functions.php:380 rvy_init-functions.php:493
+#: admin/post-editor-workflow-ui_rvy.php:180
+#: rvy_init-functions.php:325
+#: rvy_init-functions.php:343
+#: rvy_init-functions.php:361
+#: rvy_init-functions.php:381
+#: rvy_init-functions.php:398
+#: rvy_init-functions.php:415
+#: rvy_init-functions.php:528
 msgid "Update Revision"
 msgstr "עדכן גרסה"
 
-#: admin/post-editor-workflow-ui_rvy.php:240
+#: admin/post-editor-workflow-ui_rvy.php:246
 #, php-format
 msgid "Update post before creating %s."
 msgstr "עדכן פוסט לפני יצירת %s."
 
-#: admin/post-editor-workflow-ui_rvy.php:247
+#: admin/post-editor-workflow-ui_rvy.php:253
 msgid "Error Creating Revision"
 msgstr "שגיאה ביצירת גרסה"
 
-#: admin/post-editor-workflow-ui_rvy.php:249
-#: admin/post-editor-workflow-ui_rvy.php:269
+#: admin/post-editor-workflow-ui_rvy.php:255
+#: admin/post-editor-workflow-ui_rvy.php:275
 msgid "Update"
 msgstr "עדכן"
 
-#: admin/post-editor-workflow-ui_rvy.php:263
+#: admin/post-editor-workflow-ui_rvy.php:269
 #, php-format
 msgid "For custom field changes, edit a scheduled %s."
 msgstr "לשינויים בשדה מותאם אישית, ערוך %s מתוזמן."
 
-#: admin/post-editor-workflow-ui_rvy.php:301
+#: admin/post-editor-workflow-ui_rvy.php:307
 msgid "The revision could not be verified as saved."
 msgstr "לא ניתן היה לאמת את הגרסה שנשמרה."
 
-#: admin/post-edit_rvy.php:32 admin/post-edit_rvy.php:176
+#: admin/post-edit_rvy.php:32
+#: admin/post-edit_rvy.php:176
 msgid "Current Time"
 msgstr "שעה נוכחית"
 
-#: admin/post-edit_rvy.php:85 admin/post-edit_rvy.php:125
+#: admin/post-edit_rvy.php:85
+#: admin/post-edit_rvy.php:125
 msgid "Delete revision"
 msgstr "מחק גרסה"
 
@@ -2752,8 +3088,7 @@ msgstr "מחק גרסה"
 msgid ""
 "Delete this revision and leave the editor? Any unsaved changes to this "
 "revision will be discarded."
-msgstr ""
-"למחוק גרסה זו ולהשאיר את העורך? כל השינויים שלא נשמרו לגרסה זו ייפסלו."
+msgstr "למחוק גרסה זו ולהשאיר את העורך? כל השינויים שלא נשמרו לגרסה זו ייפסלו."
 
 #: admin/post-edit_rvy.php:126
 msgid "Continue editing revision"
@@ -2767,15 +3102,15 @@ msgstr "צפה בגרסה בתהליך"
 msgid "Compare this revision to published copy, or to other revisions"
 msgstr "השווה גרסה זו להעתק שפורסם, או לגרסאות אחרות"
 
-#: admin/post-edit_rvy.php:259
+#: admin/post-edit_rvy.php:258
 msgid "View Saved Revision"
 msgstr "צפה בגרסה שנשמרה"
 
-#: admin/post-edit_rvy.php:262
+#: admin/post-edit_rvy.php:261
 msgid "View / moderate saved revision"
 msgstr "צפה / נהל גרסה שנשמרה"
 
-#: admin/post-edit_rvy.php:265
+#: admin/post-edit_rvy.php:264
 msgid "View saved revision"
 msgstr "צפה בגרסה שנשמרה"
 
@@ -2791,82 +3126,92 @@ msgstr "קישור קבוע"
 msgid "Featured image"
 msgstr "תמונה מוצגת"
 
-#: admin/revision-action_rvy.php:455 admin/revision-action_rvy.php:775
-#: admin/revision-action_rvy.php:905 functions.php:231
+#: admin/revision-action_rvy.php:457
+#: admin/revision-action_rvy.php:779
+#: admin/revision-action_rvy.php:921
+#: functions.php:281
 msgid "Revision metadata contains unsupported objects."
 msgstr "מטא-נתוני הגרסה מכילים אובייקטים לא נתמכים."
 
-#: admin/revision-action_rvy.php:576 admin/revision-action_rvy.php:662
+#: admin/revision-action_rvy.php:578
+#: admin/revision-action_rvy.php:664
 #, php-format
 msgid "[%s] Revision Approval Notice"
 msgstr "[%s] הודעת אישור גרסה"
 
-#: admin/revision-action_rvy.php:577
+#: admin/revision-action_rvy.php:579
 #, php-format
 msgid "A revision to the %1$s \"%2$s\" has been approved."
 msgstr "גרסה ל-%1$s \"%2$s\" אושרה."
 
-#: admin/revision-action_rvy.php:581
+#: admin/revision-action_rvy.php:583
 #, php-format
 msgid "The submitter was %1$s."
 msgstr "המגיש היה %1$s."
 
-#: admin/revision-action_rvy.php:585 admin/revision-action_rvy.php:671
+#: admin/revision-action_rvy.php:587
+#: admin/revision-action_rvy.php:673
 #, php-format
 msgid "It will be published on %s"
 msgstr "זה יתפרסם ב-%s"
 
-#: admin/revision-action_rvy.php:589 admin/revision-action_rvy.php:675
+#: admin/revision-action_rvy.php:591
+#: admin/revision-action_rvy.php:677
 msgid "Preview it here: "
 msgstr "תצוגה מקדימה כאן: "
 
-#: admin/revision-action_rvy.php:592 admin/revision-action_rvy.php:678
+#: admin/revision-action_rvy.php:594
+#: admin/revision-action_rvy.php:680
 msgid "Editor: "
 msgstr "עורך: "
 
-#: admin/revision-action_rvy.php:594 admin/revision-action_rvy.php:680
-#: admin/revision-action_rvy.php:1761 admin/revision-action_rvy.php:1792
-#: admin/revision-action_rvy.php:1858
+#: admin/revision-action_rvy.php:596
+#: admin/revision-action_rvy.php:682
+#: admin/revision-action_rvy.php:1783
+#: admin/revision-action_rvy.php:1814
+#: admin/revision-action_rvy.php:1880
 msgid "View it online: "
 msgstr "צפה בזה אונליין: "
 
-#: admin/revision-action_rvy.php:663
+#: admin/revision-action_rvy.php:665
 #, php-format
 msgid "The revision you submitted for the %1$s \"%2$s\" has been approved."
 msgstr "הגרסה שהגשת ל-%1$s \"%2$s\" אושרה."
 
-#: admin/revision-action_rvy.php:1096
+#: admin/revision-action_rvy.php:1112
 msgid "The revision could not be published."
 msgstr "לא ניתן היה לפרסם את הגרסה."
 
-#: admin/revision-action_rvy.php:1753 admin/revision-action_rvy.php:1781
+#: admin/revision-action_rvy.php:1775
+#: admin/revision-action_rvy.php:1803
 #, php-format
 msgid "[%s] %s Publication Notice"
 msgstr "[%s] %s הודעת פרסום"
 
-#: admin/revision-action_rvy.php:1754
+#: admin/revision-action_rvy.php:1776
 #, php-format
 msgid ""
 "The scheduled revision you submitted for the %1$s \"%2$s\" has been "
 "published."
 msgstr "הגרסה המתוכננת שהגשת ל-%1$s \"%2$s\" פורסמה."
 
-#: admin/revision-action_rvy.php:1782
+#: admin/revision-action_rvy.php:1804
 #, php-format
 msgid "A scheduled revision to your %1$s \"%2$s\" has been published."
 msgstr "גרסה מתוכננת ל-%1$s \"%2$s\" פורסמה."
 
-#: admin/revision-action_rvy.php:1789 admin/revision-action_rvy.php:1855
+#: admin/revision-action_rvy.php:1811
+#: admin/revision-action_rvy.php:1877
 #, php-format
 msgid "It was submitted by %1$s."
 msgstr "היא הוגשה על ידי %1$s."
 
-#: admin/revision-action_rvy.php:1846
+#: admin/revision-action_rvy.php:1868
 #, php-format
 msgid "[%s] %s Publication"
 msgstr "[%s] %s פרסום"
 
-#: admin/revision-action_rvy.php:1848
+#: admin/revision-action_rvy.php:1870
 #, php-format
 msgid "A scheduled revision to the %1$s \"%2$s\" has been published."
 msgstr "גרסה מתוכננת ל-%1$s \"%2$s\" פורסמה."
@@ -2875,20 +3220,23 @@ msgstr "גרסה מתוכננת ל-%1$s \"%2$s\" פורסמה."
 msgid "Revision for:"
 msgstr "גרסה עבור:"
 
-#: admin/revision-archive_rvy.php:46 admin/revision-queue_rvy.php:96
+#: admin/revision-archive_rvy.php:46
+#: admin/revision-queue_rvy.php:96
 #, php-format
 msgid "%s revision permanently deleted."
 msgid_plural "%s revisions permanently deleted."
 msgstr[0] "%s גרסה נמחקה לצמיתות."
 msgstr[1] "%s גרסאות נמחקו לצמיתות."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות נמחקו לצמיתות."
+msgstr[3] "%s גרסאות נמחקו לצמיתות."
 
-#: admin/revision-archive_rvy.php:76 admin/revision-queue_rvy.php:215
+#: admin/revision-archive_rvy.php:76
+#: admin/revision-queue_rvy.php:215
 msgid "Undo"
 msgstr "ביטול"
 
-#: admin/revision-archive_rvy.php:108 admin/revision-queue_rvy.php:323
+#: admin/revision-archive_rvy.php:108
+#: admin/revision-queue_rvy.php:323
 msgid "Search Revisions"
 msgstr "חפש גרסאות"
 
@@ -2936,10 +3284,11 @@ msgid ""
 "PublishPress Revisions Pro can also save your custom fields in Past "
 "Revisions, so nothing gets left behind."
 msgstr ""
-"PublishPress Revisions Pro יכול גם לשמור את השדות המותאמים אישית שלך בגרסאות"
-" קודמות, כך שלא יישאר דבר מאחור."
+"PublishPress Revisions Pro יכול גם לשמור את השדות המותאמים אישית שלך "
+"בגרסאות קודמות, כך שלא יישאר דבר מאחור."
 
-#: admin/revision-queue_rvy.php:11 admin/revision-queue_rvy.php:23
+#: admin/revision-queue_rvy.php:11
+#: admin/revision-queue_rvy.php:23
 msgid "You are not allowed to manage revisions."
 msgstr "אינך מורשה לנהל גרסאות."
 
@@ -2954,8 +3303,8 @@ msgid "%s revision submitted."
 msgid_plural "%s revisions submitted."
 msgstr[0] "%s גרסה הוגשה."
 msgstr[1] "%s גרסאות הוגשו."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות הוגשו."
+msgstr[3] "%s גרסאות הוגשו."
 
 #: admin/revision-queue_rvy.php:92
 #, php-format
@@ -2963,8 +3312,8 @@ msgid "%s revision declined."
 msgid_plural "%s revisions declined."
 msgstr[0] "%s גרסה נדחתה."
 msgstr[1] "%s גרסאות נדחו."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות נדחו."
+msgstr[3] "%s גרסאות נדחו."
 
 #: admin/revision-queue_rvy.php:93
 #, php-format
@@ -2972,17 +3321,17 @@ msgid "%s revision approved."
 msgid_plural "%s revisions approved."
 msgstr[0] "%s גרסה אושרה."
 msgstr[1] "%s גרסאות אושרו."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות אושרו."
+msgstr[3] "%s גרסאות אושרו."
 
 #: admin/revision-queue_rvy.php:94
 #, php-format
 msgid "%s revision unscheduled."
 msgid_plural "%s revisions unscheduled."
-msgstr[0] "%s גרסה הוסרה מהלו\\\"ז."
-msgstr[1] "%s גרסאות הוסרו מהלו\\\"ז."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "%s גרסה הוסרה מהלו\"ז."
+msgstr[1] "%s גרסאות הוסרו מהלו\"ז."
+msgstr[2] "%s גרסאות הוסרו מהלו\"ז."
+msgstr[3] "%s גרסאות הוסרו מהלו\"ז."
 
 #: admin/revision-queue_rvy.php:95
 #, php-format
@@ -2990,8 +3339,8 @@ msgid "%s revision published."
 msgid_plural "%s revisions published."
 msgstr[0] "%s גרסה פורסמה."
 msgstr[1] "%s גרסאות פורסמו."
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%s גרסאות פורסמו."
+msgstr[3] "%s גרסאות פורסמו."
 
 #: admin/revision-queue_rvy.php:165
 #, php-format
@@ -3011,14 +3360,15 @@ msgstr "אודות גרסאות מתוכננות"
 msgid ""
 "The Scheduled Revisions feature allows you to choose a date and time to "
 "publish content updates."
-msgstr ""
-"תכונת הגרסאות המתוכננות מאפשרת לך לבחור תאריך ושעה לפרסום עדכוני תוכן."
+msgstr "תכונת הגרסאות המתוכננות מאפשרת לך לבחור תאריך ושעה לפרסום עדכוני תוכן."
 
-#: admin/revision-queue_rvy.php:348 admin/revision-queue_rvy.php:362
+#: admin/revision-queue_rvy.php:348
+#: admin/revision-queue_rvy.php:362
 msgid "Click \"Create Revision\"."
 msgstr "לחץ \"צור גרסה\"."
 
-#: admin/revision-queue_rvy.php:349 admin/revision-queue_rvy.php:363
+#: admin/revision-queue_rvy.php:349
+#: admin/revision-queue_rvy.php:363
 msgid "Make your changes to the post."
 msgstr "בצע את השינויים שלך בפוסט."
 
@@ -3035,8 +3385,7 @@ msgid "About New Revisions"
 msgstr "אודות גרסאות חדשות"
 
 #: admin/revision-queue_rvy.php:360
-msgid ""
-"The New Revisions feature gives you a safe space to work on content updates."
+msgid "The New Revisions feature gives you a safe space to work on content updates."
 msgstr "תכונת הגרסאות החדשות מספקת לך מקום בטוח לעבוד על עדכוני תוכן."
 
 #: admin/revision-queue_rvy.php:364
@@ -3045,8 +3394,8 @@ msgstr "שמור את הגרסה שלך."
 
 #: admin/revision-queue_rvy.php:365
 msgid ""
-"When you're happy with it, click \"Submit Revision\". You can then share the"
-" revision with other users, or publish the update."
+"When you're happy with it, click \"Submit Revision\". You can then share "
+"the revision with other users, or publish the update."
 msgstr ""
 "כאשר אתה מרוצה ממנה, לחץ על \"שלח גרסה\". לאחר מכן תוכל לשתף את הגרסה עם "
 "משתמשים אחרים, או לפרסם את העדכון."
@@ -3059,53 +3408,53 @@ msgstr "המוציאים לאור יקבלו הודעות (אך לא ניתן ל
 msgid "No email notifications will be sent."
 msgstr "לא יישלחו הודעות דוא\"ל."
 
-#: admin/revision-ui_rvy.php:100
+#: admin/revision-ui_rvy.php:102
 #, php-format
 msgid "%1$s (Current)"
 msgstr "%1$s (נוכחי)"
 
-#: admin/revision-ui_rvy.php:104
+#: admin/revision-ui_rvy.php:106
 #, php-format
 msgid "%1$s (Autosave)"
 msgstr "%1$s (שמור אוטומטית)"
 
-#: admin/revision-ui_rvy.php:115
+#: admin/revision-ui_rvy.php:117
 #, php-format
 msgid "%1$s <span>(Publish date: %2$s)</span>"
 msgstr "%1$s <span>(תאריך פרסום: %2$s)</span>"
 
-#: admin/revision-ui_rvy.php:117
+#: admin/revision-ui_rvy.php:119
 #, php-format
 msgid "%1$s <span>(Requested publication: %2$s)</span>"
 msgstr "%1$s <span>(פרסוםRequested: %2$s)</span>"
 
-#: admin/revision-ui_rvy.php:122
-#, fuzzy, php-format
+#: admin/revision-ui_rvy.php:124
+#, php-format
 msgid "%1$s"
 msgstr "%1$s"
 
-#: admin/revision-ui_rvy.php:276
+#: admin/revision-ui_rvy.php:280
 #, php-format
 msgid "Preview &#8220;%s&#8221;"
 msgstr "תצוגה מקדימה &#8220;%s&#8221;"
 
-#: admin/revision-ui_rvy.php:292
+#: admin/revision-ui_rvy.php:296
 msgid "The revision will be deleted. Are you sure?"
 msgstr "הגרסה תימחק. האם אתה בטוח?"
 
-#: admin/revision-ui_rvy.php:329
+#: admin/revision-ui_rvy.php:333
 msgid "Select revision for deletion"
 msgstr "בחר גרסה למחיקה"
 
-#: admin/revision-ui_rvy.php:385
+#: admin/revision-ui_rvy.php:389
 msgid "Modified Date"
 msgstr "תאריך שונה"
 
-#: admin/revision-ui_rvy.php:389
+#: admin/revision-ui_rvy.php:393
 msgid "Actions"
 msgstr "פעולות"
 
-#: admin/revision-ui_rvy.php:407
+#: admin/revision-ui_rvy.php:411
 msgid "Bulk Actions"
 msgstr "פעולות מרובות"
 
@@ -3162,7 +3511,7 @@ msgid "The requested revision does not exist."
 msgstr "הגרסה המבוקשת אינה קיימת."
 
 #: admin/revisions.php:252
-#, fuzzy, php-format
+#, php-format
 msgid "%1$s %2$s (%3$s)%4$s"
 msgstr "%1$s %2$s (%3$s)%4$s"
 
@@ -3171,26 +3520,30 @@ msgstr "%1$s %2$s (%3$s)%4$s"
 msgid "no %s revisions available."
 msgstr "אין %s גרסאות זמינות."
 
-#: admin/StatusesRestSubmission.php:48
-msgid "You are not allowed to submit this revision."
-msgstr "אינך מורשה לשלוח גרסה זו."
+#: admin/StatusesRestSubmission.php:115
+msgid "You are not allowed to set this revision status."
+msgstr "אינך מורשה לקבוע את מצב הגרסה הזה."
 
-#: admin/StatusesRestSubmission.php:110
+#: admin/StatusesRestSubmission.php:160
 msgid ""
-"The revision save could not be verified. Please save it before submitting."
-msgstr "לא ניתן לאמת את שמירת הגרסה. אנא שמור אותה לפני שליחה."
+"The revision save could not be verified. Please save it before changing its "
+"workflow status."
+msgstr ""
+"לא ניתן היה לאמת את שמירת הגרסה. נא שמור אותה לפני שינוי מצב זרימת העבודה "
+"שלה."
 
-#: admin/StatusesRestSubmission.php:119 admin/StatusesRestSubmission.php:131
-msgid "The revision was saved, but could not be submitted."
-msgstr "הגרסה נשמרה, אך לא ניתן היה לשלוח אותה."
+#: admin/StatusesRestSubmission.php:169
+#: admin/StatusesRestSubmission.php:194
+msgid "The revision was saved, but its workflow status could not be changed."
+msgstr "הגרסה נשמרה, אך מצב זרימת העבודה שלה לא ניתן היה לשנות."
 
-#: builder-schema_rvy.php:7 revision-creation_rvy.php:286
-#: rvy_init-functions.php:797
+#: builder-schema_rvy.php:7
+#: revision-creation_rvy.php:311
+#: rvy_init-functions.php:847
 msgid ""
 "Page Builder integration requires Revisions Pro to be set to standard "
 "storage schema."
-msgstr ""
-"שילוב עם בונה העמודים דורש ש-Revisions Pro יהיה מוגדר לסכמת אחסון סטנדרטית."
+msgstr "שילוב עם בונה העמודים דורש ש-Revisions Pro יהיה מוגדר לסכמת אחסון סטנדרטית."
 
 #: builder-schema_rvy.php:10
 #, php-format
@@ -3201,26 +3554,24 @@ msgstr "שילוב עם בונה העמודים דורש ש-Revisions Pro יהי
 msgid "standard storage schema"
 msgstr "סכמת אחסון סטנדרטית"
 
-#. Translators: %1$s is a builder title or comma-separated list; %2$s is the
-#. last builder title.
-#: builder-schema_rvy.php:159
+#: builder-schema_rvy.php:170
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1532
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1553
-#, php-format, js-format
+#. Translators: %1$s is a builder title or comma-separated list; %2$s is the last builder title.
+#, php-format,js-format
 msgid "%1$s and %2$s"
 msgstr "%1$s ו-%2$s"
 
-#: builder-schema_rvy.php:161
+#: builder-schema_rvy.php:172
 msgid "activate Revisions Pro"
 msgstr "להפעיל את Revisions Pro"
 
-#: builder-schema_rvy.php:161
+#: builder-schema_rvy.php:172
 msgid "upgrade to Revisions Pro"
 msgstr "לעדכן ל-Revisions Pro"
 
-#. Translators: %1$s is the active page builder title(s); %2$s is the upgrade
-#. or activation link.
-#: builder-schema_rvy.php:165
+#: builder-schema_rvy.php:176
+#. Translators: %1$s is the active page builder title(s); %2$s is the upgrade or activation link.
 #, php-format
 msgid "For %1$s revision editing and visual compare, %2$s."
 msgstr "לעריכת גרסה של %1$s והשוואה חזותית, %2$s."
@@ -3228,9 +3579,9 @@ msgstr "לעריכת גרסה של %1$s והשוואה חזותית, %2$s."
 #: classes/PublishPress/IntegrationCards.php:60
 #: classes/PublishPress/IntegrationCards.php:63
 #: classes/PublishPress/IntegrationCards.php:66
-#: classes/PublishPress/IntegrationCards.php:472
-#: classes/PublishPress/Revisionary.php:251
-#: classes/PublishPress/Revisionary.php:281
+#: classes/PublishPress/IntegrationCards.php:471
+#: classes/PublishPress/Revisionary.php:250
+#: classes/PublishPress/Revisionary.php:280
 msgid "Revise custom fields and display changes"
 msgstr "שנה שדות מותאמים אישית והצג שינויים"
 
@@ -3315,11 +3666,11 @@ msgstr "נקה מטמון בעת פרסום גרסה"
 msgid "Support immediate and scheduled publication"
 msgstr "תמוך בפרסום מיידי ובפרסום מתוזמן"
 
-#: classes/PublishPress/IntegrationCards.php:367, fuzzy
+#: classes/PublishPress/IntegrationCards.php:367
 msgid "Avada Builder"
 msgstr "Avada Builder"
 
-#: classes/PublishPress/IntegrationCards.php:368, fuzzy
+#: classes/PublishPress/IntegrationCards.php:368
 msgid "WPBakery Page Builder"
 msgstr "WPBakery Page Builder"
 
@@ -3351,19 +3702,19 @@ msgstr "השווה שינויים ויזואלית"
 msgid "Revision preview with builder styling"
 msgstr "תצוגה מקדימה של גרסה עם עיצוב של הבונה"
 
-#: classes/PublishPress/IntegrationCards.php:369, fuzzy
+#: classes/PublishPress/IntegrationCards.php:369
 msgid "SiteOrigin Page Builder"
 msgstr "SiteOrigin Page Builder"
 
-#: classes/PublishPress/IntegrationCards.php:370, fuzzy
+#: classes/PublishPress/IntegrationCards.php:370
 msgid "SeedProd"
 msgstr "SeedProd"
 
-#: classes/PublishPress/IntegrationCards.php:371, fuzzy
+#: classes/PublishPress/IntegrationCards.php:371
 msgid "Breakdance"
 msgstr "Breakdance"
 
-#: classes/PublishPress/IntegrationCards.php:372, fuzzy
+#: classes/PublishPress/IntegrationCards.php:372
 msgid "Bricks"
 msgstr "Bricks"
 
@@ -3375,31 +3726,31 @@ msgstr "הגש גרסאות לחסימות"
 msgid "Revision preview with block styling"
 msgstr "תצוגה מקדימה של גרסה עם עיצוב חסימה"
 
-#: classes/PublishPress/IntegrationCards.php:385, fuzzy
+#: classes/PublishPress/IntegrationCards.php:385
 msgid "Kadence Blocks"
 msgstr "Kadence Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:386, fuzzy
+#: classes/PublishPress/IntegrationCards.php:386
 msgid "Spectra Legacy"
 msgstr "Spectra Legacy"
 
-#: classes/PublishPress/IntegrationCards.php:387, fuzzy
+#: classes/PublishPress/IntegrationCards.php:387
 msgid "Otter Blocks"
 msgstr "Otter Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:388, fuzzy
+#: classes/PublishPress/IntegrationCards.php:388
 msgid "Essential Blocks"
 msgstr "Essential Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:389, fuzzy
+#: classes/PublishPress/IntegrationCards.php:389
 msgid "Stackable"
 msgstr "Stackable"
 
-#: classes/PublishPress/IntegrationCards.php:390, fuzzy
+#: classes/PublishPress/IntegrationCards.php:390
 msgid "Ultimate Blocks"
 msgstr "Ultimate Blocks"
 
-#: classes/PublishPress/IntegrationCards.php:391, fuzzy
+#: classes/PublishPress/IntegrationCards.php:391
 msgid "PublishPress Blocks"
 msgstr "PublishPress Blocks"
 
@@ -3408,35 +3759,35 @@ msgstr "PublishPress Blocks"
 msgid "Integration with %s."
 msgstr "אינטגרציה עם %s."
 
-#: classes/PublishPress/IntegrationCards.php:432, fuzzy
+#: classes/PublishPress/IntegrationCards.php:432
 msgid "LiteSpeed Cache"
 msgstr "LiteSpeed Cache"
 
-#: classes/PublishPress/IntegrationCards.php:433, fuzzy
+#: classes/PublishPress/IntegrationCards.php:433
 msgid "WP Fastest Cache"
 msgstr "WP Fastest Cache"
 
-#: classes/PublishPress/IntegrationCards.php:434, fuzzy
+#: classes/PublishPress/IntegrationCards.php:434
 msgid "WP Super Cache"
 msgstr "WP Super Cache"
 
-#: classes/PublishPress/IntegrationCards.php:435, fuzzy
+#: classes/PublishPress/IntegrationCards.php:435
 msgid "WP-Optimize"
 msgstr "WP-Optimize"
 
-#: classes/PublishPress/IntegrationCards.php:436, fuzzy
+#: classes/PublishPress/IntegrationCards.php:436
 msgid "W3 Total Cache"
 msgstr "W3 Total Cache"
 
-#: classes/PublishPress/IntegrationCards.php:437, fuzzy
+#: classes/PublishPress/IntegrationCards.php:437
 msgid "Breeze"
 msgstr "Breeze"
 
-#: classes/PublishPress/IntegrationCards.php:438, fuzzy
+#: classes/PublishPress/IntegrationCards.php:438
 msgid "SpeedyCache"
 msgstr "SpeedyCache"
 
-#: classes/PublishPress/IntegrationCards.php:463, fuzzy
+#: classes/PublishPress/IntegrationCards.php:463
 msgid "PublishPress Cart"
 msgstr "PublishPress Cart"
 
@@ -3450,12 +3801,8 @@ msgstr "הגשה ואישור גרסאות עבור מוצרים."
 msgid "Product revisions"
 msgstr "גרסאות מוצר"
 
-#: classes/PublishPress/IntegrationCards.php:471
-#: classes/PublishPress/Revisionary.php:250
-msgid "Priority on ongoing compatibility"
-msgstr "עדיפות על תאימות מתמשכת"
-
-#: classes/PublishPress/Revisionary.php:109 includes/CoreAdmin.php:203
+#: classes/PublishPress/Revisionary.php:109
+#: includes/CoreAdmin.php:203
 msgid "Advanced Custom Fields"
 msgstr "שדות מותאמים מתקדמים"
 
@@ -3463,7 +3810,7 @@ msgstr "שדות מותאמים מתקדמים"
 msgid "Compatibility with ACF custom fields."
 msgstr "תאימות עם שדות מותאמים של ACF."
 
-#: classes/PublishPress/Revisionary.php:124, fuzzy
+#: classes/PublishPress/Revisionary.php:124
 msgid "ACF Extended"
 msgstr "ACF Extended"
 
@@ -3479,7 +3826,8 @@ msgstr "תמיכה בסוג נתוני single_meta של ACFE"
 msgid "Correct field display on Compare screen"
 msgstr "תצוגה נכונה של שדה במסך השוואה"
 
-#: classes/PublishPress/Revisionary.php:138 includes/CoreAdmin.php:202, fuzzy
+#: classes/PublishPress/Revisionary.php:138
+#: includes/CoreAdmin.php:202
 msgid "Beaver Builder"
 msgstr "Beaver Builder"
 
@@ -3487,7 +3835,7 @@ msgstr "Beaver Builder"
 msgid "Integration with Beaver Builder's front end editor."
 msgstr "אינטגרציה עם עורך הקצה הקדמי של Beaver Builder."
 
-#: classes/PublishPress/Revisionary.php:154, fuzzy
+#: classes/PublishPress/Revisionary.php:154
 msgid "Divi"
 msgstr "Divi"
 
@@ -3495,7 +3843,8 @@ msgstr "Divi"
 msgid "Integration with Divi Builder and Divi Theme."
 msgstr "אינטגרציה עם Divi Builder ו- Divi Theme."
 
-#: classes/PublishPress/Revisionary.php:170 includes/CoreAdmin.php:200, fuzzy
+#: classes/PublishPress/Revisionary.php:170
+#: includes/CoreAdmin.php:200
 msgid "Elementor"
 msgstr "Elementor"
 
@@ -3503,7 +3852,7 @@ msgstr "Elementor"
 msgid "Integration with Elementor's front end editor."
 msgstr "אינטגרציה עם עורך הקצה הקדמי של Elementor."
 
-#: classes/PublishPress/Revisionary.php:186, fuzzy
+#: classes/PublishPress/Revisionary.php:186
 msgid "Nitro Pack"
 msgstr "Nitro Pack"
 
@@ -3511,7 +3860,8 @@ msgstr "Nitro Pack"
 msgid "Compatibility with Nitro Pack cache."
 msgstr "תאימות עם מטמון Nitro Pack."
 
-#: classes/PublishPress/Revisionary.php:200 includes/CoreAdmin.php:204, fuzzy
+#: classes/PublishPress/Revisionary.php:200
+#: includes/CoreAdmin.php:204
 msgid "Pods"
 msgstr "Pods"
 
@@ -3519,7 +3869,7 @@ msgstr "Pods"
 msgid "Compatibility with Pods custom fields."
 msgstr "תאימות עם שדות מותאמים של Pods."
 
-#: classes/PublishPress/Revisionary.php:215, fuzzy
+#: classes/PublishPress/Revisionary.php:215
 msgid "Polylang"
 msgstr "Polylang"
 
@@ -3535,7 +3885,7 @@ msgstr "שינויים נושאים נתוני Polylang"
 msgid "Translation retained on Revision approval"
 msgstr "תרגום נשמר בהApproval revision"
 
-#: classes/PublishPress/Revisionary.php:229, fuzzy
+#: classes/PublishPress/Revisionary.php:229
 msgid "PublishPress Planner"
 msgstr "PublishPress Planner"
 
@@ -3551,7 +3901,8 @@ msgstr "הודעות Planner לפעולות שינוי"
 msgid "Revision schedule shown in Calendar"
 msgstr "לוח זמנים של שינוי מוצג בלוח שנה"
 
-#: classes/PublishPress/Revisionary.php:243 includes/CoreAdmin.php:205
+#: classes/PublishPress/Revisionary.php:243
+#: includes/CoreAdmin.php:205
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
@@ -3559,47 +3910,48 @@ msgstr "WooCommerce"
 msgid "Compatible with Product Variations"
 msgstr "תאימות עם וריאציות מוצר"
 
-#: classes/PublishPress/Revisionary.php:259 includes/CoreAdmin.php:206, fuzzy
+#: classes/PublishPress/Revisionary.php:258
+#: includes/CoreAdmin.php:206
 msgid "WPML"
 msgstr "WPML"
 
-#: classes/PublishPress/Revisionary.php:260
+#: classes/PublishPress/Revisionary.php:259
 msgid "Multilingual revisioning with WPML."
 msgstr "ניהול גרסאות רב לשוני עם WPML."
 
-#: classes/PublishPress/Revisionary.php:264
+#: classes/PublishPress/Revisionary.php:263
 msgid "Language-specific revisions"
 msgstr "שינויים ספציפיים לשפה"
 
-#: classes/PublishPress/Revisionary.php:265
+#: classes/PublishPress/Revisionary.php:264
 msgid "Translation Management integration"
 msgstr "אינטגרציה של ניהול תרגומים"
 
-#: classes/PublishPress/Revisionary.php:273, fuzzy
+#: classes/PublishPress/Revisionary.php:272
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: classes/PublishPress/Revisionary.php:274, fuzzy
+#: classes/PublishPress/Revisionary.php:273
 msgid "."
 msgstr "."
 
-#: classes/PublishPress/Revisionary.php:278
+#: classes/PublishPress/Revisionary.php:277
 msgid "Prevent indexing of revisions"
 msgstr "מנע אינדוקס של שינויים"
 
-#: classes/PublishPress/Revisionary.php:279
+#: classes/PublishPress/Revisionary.php:278
 msgid "Compatibility for Yoast SEO + Elementor"
 msgstr "תאימות עבור Yoast SEO + Elementor"
 
-#: classes/PublishPress/Revisionary.php:280
+#: classes/PublishPress/Revisionary.php:279
 msgid "Compare revisions to Yoast SEO fields"
 msgstr "השווה שינויים לשדות Yoast SEO"
 
 #: classes/PublishPress/Revisions/ActionSchedulerFallbackInitializer.php:149
 msgid ""
 "PublishPress Revisions could not create the required Action Scheduler "
-"database tables. Check the database error log and the database user's CREATE"
-" and ALTER permissions."
+"database tables. Check the database error log and the database user's "
+"CREATE and ALTER permissions."
 msgstr ""
 "PublishPress Revisions לא הצליח ליצור את טבלאות בסיס הנתונים הנדרשות של "
 "Action Scheduler. בדוק את יומן השגיאות של בסיס הנתונים ואת הרשאות CREATE ו- "
@@ -3618,7 +3970,8 @@ msgstr "ל-%s הזה יש שינויים חדשים. לחץ על הכפתור ל
 msgid "Dismiss notice"
 msgstr "דחה הודעה"
 
-#: front_rvy.php:511 front_rvy.php:547
+#: front_rvy.php:511
+#: front_rvy.php:547
 msgid "You are not allowed to view this revision."
 msgstr "אינך מורשה לצפות בגרסה זו."
 
@@ -3632,124 +3985,142 @@ msgstr "%sנהל%s"
 msgid "%sCompare%s%sView Published Post%s"
 msgstr "%sהשווה%s%sצפה בפוסט שפורסם%s"
 
-#: front_rvy.php:647 front_rvy.php:662
+#: front_rvy.php:647
+#: front_rvy.php:662
 #, php-format
 msgid "%sView Published Post%s"
 msgstr "%sצפה בפוסט שפורסם%s"
 
-#: front_rvy.php:758 front_rvy.php:764 front_rvy.php:820 front_rvy.php:826
+#: front_rvy.php:762
+#: front_rvy.php:768
+#: front_rvy.php:824
+#: front_rvy.php:830
 #, php-format
 msgid "This Revision is Submitted for Approval. %s %s %s"
 msgstr "הגרסה הזו הוגשה לאישור. %s %s %s"
 
-#: front_rvy.php:760 front_rvy.php:766 front_rvy.php:822 front_rvy.php:828
+#: front_rvy.php:764
+#: front_rvy.php:770
+#: front_rvy.php:826
+#: front_rvy.php:832
 #, php-format
 msgid "This is a %s. %s %s %s"
 msgstr "זהו %s. %s %s %s"
 
-#: front_rvy.php:769 front_rvy.php:831
-#, fuzzy, php-format
+#: front_rvy.php:773
+#: front_rvy.php:835
+#, php-format
 msgid "%s."
 msgstr "%s."
 
-#: front_rvy.php:798 front_rvy.php:800 front_rvy.php:853 front_rvy.php:855
+#: front_rvy.php:802
+#: front_rvy.php:804
+#: front_rvy.php:857
+#: front_rvy.php:859
 #, php-format
 msgid "This is a %s (for %s). %s %s %s"
 msgstr "זהו %s (עבור %s). %s %s %s"
 
-#: front_rvy.php:802 front_rvy.php:857
+#: front_rvy.php:806
+#: front_rvy.php:861
 #, php-format
 msgid "%1$s (for %2$s)."
 msgstr "%1$s (עבור %2$s)."
 
-#: front_rvy.php:805 front_rvy.php:807
+#: front_rvy.php:809
+#: front_rvy.php:811
 #, php-format
 msgid "Revision status: %s (for %s) %s %s %s"
 msgstr "סטטוס הגרסה: %s (עבור %s) %s %s %s"
 
-#: front_rvy.php:809
+#: front_rvy.php:813
 #, php-format
 msgid "Revision status: %1$s (for %2$s)"
 msgstr "סטטוס הגרסה: %1$s (עבור %2$s)"
 
-#: front_rvy.php:834 front_rvy.php:836
+#: front_rvy.php:838
+#: front_rvy.php:840
 #, php-format
 msgid "Revision status: %s %s %s %s"
 msgstr "סטטוס הגרסה: %s %s %s %s"
 
-#: front_rvy.php:838
+#: front_rvy.php:842
 #, php-format
 msgid "Revision status: %s"
 msgstr "סטטוס הגרסה: %s"
 
-#: front_rvy.php:850 rvy_init-functions.php:463
+#: front_rvy.php:854
+#: rvy_init-functions.php:498
 msgid "Publish Now"
 msgstr "פרסם עכשיו"
 
-#: front_rvy.php:874
+#: front_rvy.php:878
 #, php-format
 msgid "The revision was approved and is now live on the site. %s"
 msgstr "הגרסה אושרה וכעת היא פעילה באתר. %s"
 
-#: front_rvy.php:875
+#: front_rvy.php:879
 #, php-format
 msgid "This is the Current Revision. %s"
 msgstr "זו הגרסה הנוכחית. %s"
 
-#: front_rvy.php:883
+#: front_rvy.php:887
 msgid "Revision approved and live."
 msgstr "הגרסה אושרה ופעילה."
 
-#: front_rvy.php:884
+#: front_rvy.php:888
 msgid "Current Revision."
 msgstr "גרסה נוכחית."
 
-#: front_rvy.php:895
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:349
+#: front_rvy.php:899
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:362
 #: visual-compare_rvy.php:102
 msgid "Restore"
 msgstr "שחזר"
 
-#: front_rvy.php:899 front_rvy.php:901
+#: front_rvy.php:903
+#: front_rvy.php:905
 #, php-format
 msgid "This is a Past Revision (from %s). %s %s"
 msgstr "זו גרסה קודמת (מ-%s). %s %s"
 
-#: front_rvy.php:903
+#: front_rvy.php:907
 #, php-format
 msgid "Past Revision (from %s)."
 msgstr "גרסה קודמת (מ-%s)."
 
-#: front_rvy.php:915
+#: front_rvy.php:919
 msgid "More revision actions"
 msgstr "עוד פעולות גרסה"
 
-#: functions.php:161
+#: functions.php:188
 msgid "The source post could not be found."
 msgstr "לא ניתן למצוא את הפוסט המקורי."
 
-#: functions.php:654
+#: functions.php:748
 msgid "Scheduled Rev."
 msgstr "גרסה מתוכננת."
 
-#: functions.php:659 functions.php:664
+#: functions.php:753
+#: functions.php:758
 msgid "Submitted Rev."
 msgstr "גרסה שהוגשה."
 
-#: functions.php:1044
-msgid ""
-"A workflow revision cannot be published through a post creation request."
+#: functions.php:1187
+msgid "A workflow revision cannot be published through a post creation request."
 msgstr "גרסה של זרימת עבודה אינה יכולה להתפרסם דרך בקשת יצירת פוסט."
 
-#: functions.php:1052 functions.php:1055
+#: functions.php:1195
+#: functions.php:1198
 msgid "Use the Revisions workflow controls to change revision status."
 msgstr "השתמש בפקדי זרימת העבודה של הגרסאות כדי לשנות את מצב הגרסה."
 
-#: functions.php:1060
+#: functions.php:1203
 msgid "You are not allowed to publish this post type."
 msgstr "אינך מורשה לפרסם סוג פוסט זה."
 
-#: functions.php:1284 rvy_init-functions.php:491
+#: functions.php:1510
+#: rvy_init-functions.php:526
 msgid "Post Author"
 msgstr "מחבר הפוסט"
 
@@ -3766,10 +4137,9 @@ msgstr ""
 msgid ""
 "Upgrade to PublishPress Revisions Pro for integration with key features of "
 "these plugins:"
-msgstr ""
-"שדרג ל-PublishPress Revisions Pro כדי לשלב עם תכונות מפתח של תוספים אלה:"
+msgstr "שדרג ל-PublishPress Revisions Pro כדי לשלב עם תכונות מפתח של תוספים אלה:"
 
-#: includes/CoreAdmin.php:201, fuzzy
+#: includes/CoreAdmin.php:201
 msgid "Divi Builder"
 msgstr "Divi Builder"
 
@@ -3809,12 +4179,281 @@ msgstr "צפה במסד הידע של PublishPress Revisions"
 msgid "View Knowledge Base"
 msgstr "צפה במסד הידע"
 
+#: includes/Mcp/bootstrap.php:16
+msgid "Actions provided by PublishPress plugins."
+msgstr "פעולות המסופקות על ידי תוספי PublishPress."
+
+#: includes/Mcp/Registry.php:47
+msgid "Use the exact fields, types and choices returned by discovery."
+msgstr "שימוש בשדות, סוגים ובחירות המדויקות שנחזרים על ידי גילוי."
+
+#: includes/Mcp/Registry.php:52
+msgid "You do not have permission to use this Revisions operation."
+msgstr "אין לך הרשאה להשתמש בפעולה זו של גרסאות."
+
+#: includes/Mcp/Registry.php:75
+#, php-format
+msgid "Invalid JSON type at %s."
+msgstr "סוג JSON לא חוקי ב-%s."
+
+#: includes/Mcp/Registry.php:144
+msgid ""
+"Revisions could not complete this operation. Inspect the current state "
+"before retrying; some changes may have been saved."
+msgstr ""
+"לא ניתן להשלים פעולה זו עם גרסאות. בדוק את המצב הנוכחי לפני הניסיון מחדש; "
+"ייתכן שחלק מהשינויים נשמרו."
+
+#: includes/Mcp/Registry.php:164
+msgid "This object changed. Read it again before saving."
+msgstr "אובייקט זה השתנה. קרא אותו שוב לפני השמירה."
+
+#: includes/Mcp/Registry.php:169
+msgid ""
+"The operation could not be fully confirmed. Read the object before "
+"retrying; some changes may have been saved."
+msgstr ""
+"הפעולה לא יכולה להיות מאושרת במלואה. קרא את האובייקט לפני הניסיון מחדש; "
+"ייתכן שחלק מהשינויים נשמרו."
+
+#: includes/Mcp/Revisions.php:15
+msgid "Discover Revisions features and choices"
+msgstr "גלה תכונות ובחירות של גרסאות"
+
+#: includes/Mcp/Revisions.php:15
+msgid ""
+"Discover separate native revision, archive and duplication post types and "
+"fields, revision statuses and active Pro/integration state. Supply post_id "
+"for source permissions, available templates and taxonomy assignment "
+"choices. Revisions are separate from the published source post. Native "
+"capabilities and source read access are enforced."
+msgstr ""
+"גלה סוגים ושדות של גרסאות, ארכיון ודופליקציה מקומיים נפרדים, סטטוס גרסאות "
+"ומצב פרו/אינטגרציה פעיל. ספק post_id עבור הרשאות מקור, תבניות זמינות "
+"ובחירות הקצאת taxonomy. גרסאות נפרדות מהפוסט המקורי שפורסם. יכולות מקומיות "
+"וגישה לקריאה למקור נאכפות."
+
+#: includes/Mcp/Revisions.php:16
+msgid "Find revisions and past revisions"
+msgstr "מצא גרסאות וגרסאות קודמות"
+
+#: includes/Mcp/Revisions.php:16
+msgid ""
+"Browse a bounded native revision queue or WordPress archive. Filter by "
+"source post, status, author or title. Every returned revision and source "
+"requires native read access. Other users’ restricted revisions are excluded."
+msgstr ""
+"הצג תור גרסאות מקומיות מוגבלות או ארכיון WordPress. סנן לפי פוסט מקור, "
+"סטטוס, מחבר או כותרת. כל גרסה וחומרה המוחזרת דורשות גישה לקריאה מקומית. "
+"גרסאות מוגבלות של משתמשים אחרים יוצאות מהמשחק."
+
+#: includes/Mcp/Revisions.php:17
+msgid "Read a revision source post"
+msgstr "קרא פוסט מקור גרסה"
+
+#: includes/Mcp/Revisions.php:17
+msgid ""
+"Read one supported revision, archive or duplication source and its revision "
+"token before creating a new copy. Requires source read access and native "
+"copy_post or edit_post. Does not expose passwords, authentication metadata "
+"or signed preview links."
+msgstr ""
+"קרא גרסה אחת נתמכת, פוסט ארכיון או דופליקציה ואת טוקן הגרסה שלה לפני יצירת "
+"עותק חדש. דרוש גישה לקריאה למקור ועורכי copy_post או edit_post מקומיים. אין "
+"לחשוף סיסמאות, נתוני זיהוי או קישורי תצוגה חתומים."
+
+#: includes/Mcp/Revisions.php:18
+msgid "Read a revision"
+msgstr "קרא גרסה"
+
+#: includes/Mcp/Revisions.php:18
+msgid ""
+"Read revision content, its native scheduling dates and terms, plus "
+"revisions for both the copy and source. Authentication metadata, passwords "
+"and signed preview links are excluded."
+msgstr ""
+"קרא את תוכן הגרסה, את תאריכי התזמון המקומיים שלה ואת המונחים, בנוסף לגרסאות "
+"עבור העותק והמקור. נתוני זיהוי, סיסמאות וקישורי תצוגה חתומים יוצאים מהמשחק."
+
+#: includes/Mcp/Revisions.php:20
+msgid "Create a new revision"
+msgstr "צור גרסה חדשה"
+
+#: includes/Mcp/Revisions.php:20
+msgid ""
+"Create a native unsubmitted revision of one supported readable source using "
+"copy_post permission and the source expected_hash. Native metadata/taxonomy "
+"cloning, revision limits, builder gates and hooks apply. Omit changes to "
+"copy content unchanged. dry_run never creates a copy."
+msgstr ""
+"צור גרסה מקומית שלא הוגשה של מקור קריא נתמך אחד באמצעות הרשאת copy_post ואת "
+"expected_hash של המקור. קופסה מקומית/הקצאת taxonomy, מגבלות גרסאות, שערי "
+"בנייה ו-hooks חלים. השמט שינויים כדי להשאיר את תוכן ההעתקה ללא שינוי. "
+"dry_run לא יוצר עותק."
+
+#: includes/Mcp/Revisions.php:21
+msgid "Duplicate a source post"
+msgstr "שכפל פוסט מקור"
+
+#: includes/Mcp/Revisions.php:21
+msgid ""
+"Create a native draft duplicate of an enabled readable source post. "
+"Requires duplicate_post permission, the source expected_hash and native "
+"duplication settings. Copies the native configured fields, taxonomy and "
+"metadata through RevisionCreation. dry_run creates nothing."
+msgstr ""
+"צור דופליקציה מקומית של טיוטה של פוסט מקור קריא מופעל. דרוש הרשאת "
+"duplicate_post, expected_hash של המקור והגדרות דופליקציה מקומיות. מעתיק את "
+"השדות, taxonomy והמטא-דאטה המוגדרים מקומית דרך RevisionCreation. dry_run לא "
+"יוצר כלום."
+
+#: includes/Mcp/Revisions.php:22
+msgid "Update revision content"
+msgstr "עדכן את תוכן הגרסה"
+
+#: includes/Mcp/Revisions.php:22
+msgid ""
+"Patch only supplied editable revision fields using expected_hash. Native "
+"allowed fields, locks, term/author permissions and sanitizers apply. The "
+"published source is unchanged. Submitted or scheduled copies require their "
+"native edit permission; all edits to scheduled revisions require approval "
+"permission. dry_run validates without saving."
+msgstr ""
+"תקן רק את שדות הגרסה הניתנים לעריכה שסופקו באמצעות expected_hash. שדות "
+"המותרות המקומיות, נעילות, הרשאות מונח/מחבר וסניטיזרים חלים. המקור המפורסם "
+"לא משתנה. עותקים שהוגשו או מתוזמנים דורשים את ההרשאה לעריכה המקומית שלהם; "
+"כל העריכות לגרסאות המתוזמנות דורשות הרשאת אישור. dry_run מאמת מבלי לשמור."
+
+#: includes/Mcp/Revisions.php:24
+msgid "Submit, approve or manage revisions"
+msgstr "שלח, אשר או נהל גרסאות"
+
+#: includes/Mcp/Revisions.php:24
+msgid ""
+"Apply one native action to up to 50 explicit revision IDs: submit, decline, "
+"approve, publish a scheduled revision now, unschedule, trash, restore "
+"archive or delete an archived revision. Publishing/restoring requires "
+"parent_hash and native source edit and approval permissions. All targets "
+"are validated before writes; partial failures report confirmed IDs. "
+"Approval honors the saved date, scheduling future changes. dry_run never "
+"publishes or sends notifications."
+msgstr ""
+"החל פעולה מקומית אחת עד 50 מזהי גרסאות מפורטים: שלח, דחה, אשר, פרסם גרסה "
+"מתוזמנת עכשיו, הסר תזמון, מחק, שחזר ארכיון או מחק גרסה ארכיבית. פרסום/שחזור "
+"דורשים parent_hash והרשאות עריכה ואישור מקומיות. כל היעדים מאומתים לפני "
+"כתיבה; כישלונות חלקיים מדווחות מזהים מאושרים. אישור מכבד את התאריך השמור, "
+"מתזמן שינויים עתידיים. dry_run לא מפרסם ולא שולח הודעות."
+
+#: includes/Mcp/Revisions.php:25
+msgid "Compare revision content"
+msgstr "השווה את תוכן הגרסה"
+
+#: includes/Mcp/Revisions.php:25
+msgid ""
+"Compare standard fields and taxonomy assignments with the readable source, "
+"or supply compare_to to compare two authorized revisions of the same "
+"source. Missing historical fields are omitted, not treated as cleared. "
+"Returns plain source/revision values, not executable previews or signed "
+"URLs. Pro metadata providers are discovered separately; credentials are "
+"never exported."
+msgstr ""
+"השווה שדות סטנדרטיים והקצאות taxonomy עם המקור הקריא, או ספק compare_to כדי "
+"להשוות בין שתי גרסאות מורשות של אותו מקור. שדות היסטוריים חסרים מושמטים, לא "
+"נחשבים כמנוקים. מחזיר ערכי מקור/גרסה פשוטים, לא תצוגות ניתנות לביצוע או "
+"URLs חתומים. ספקי מטא-דאטה פרו מתגלים בנפרד; נתוני זיהוי לא מיוצאים."
+
+#: includes/Mcp/Revisions.php:54
+msgid "Default template"
+msgstr "תבנית ברירת מחדל"
+
+#: includes/Mcp/Revisions.php:132
+#: includes/Mcp/Revisions.php:326
+msgid "Revision workflows are disabled."
+msgstr "תהליכי עבודה של גרסאות מושבתים."
+
+#: includes/Mcp/Revisions.php:169
+msgid ""
+"Narrow the filters or use native administration for more than 1,000 "
+"matching revisions."
+msgstr "הצמצם את המסננים או השתמש בניהול מקומי עבור יותר מ-1,000 גרסאות תואמות."
+
+#: includes/Mcp/Revisions.php:358
+msgid ""
+"The revision was created but its edits were not confirmed. Read this "
+"revision before retrying."
+msgstr "הגרסה נוצרה אך העריכות שלה לא אושרו. קרא גרסה זו לפני הניסיון מחדש."
+
+#: includes/Mcp/Revisions.php:395
+msgid ""
+"Some revision assignments could not be confirmed. Inspect the revision "
+"before retrying."
+msgstr "חלק מההקצאות לגרסאות לא ניתן היה לאשר. בדוק את הגרסה לפני הניסיון מחדש."
+
+#: includes/Mcp/Revisions.php:412
+msgid "This revision is locked by another editor."
+msgstr "גרסה זו נעולה על ידי עורך אחר."
+
+#: includes/Mcp/Revisions.php:490
+msgid "Read the source and supply its parent_hash before applying content."
+msgstr "קרא את המקור וספק את parent_hash שלו לפני החלת התוכן."
+
+#: includes/Mcp/Revisions.php:493
+msgid ""
+"The source changed. Read the revision and source again before applying "
+"content."
+msgstr "המקור השתנה. קרא את הגרסה ואת המקור שוב לפני החלת התוכן."
+
+#: includes/Mcp/Revisions.php:639
+msgid "Both revisions must belong to the same source."
+msgstr "שתי הגרסאות חייבות להשתייך לאותו מקור."
+
+#: includes/Mcp/Settings.php:14
+msgid "Read Revisions settings"
+msgstr "קרא את הגדרות גרסאות"
+
+#: includes/Mcp/Settings.php:14
+msgid ""
+"Read native setting identifiers, exact JSON types, defaults, choices, "
+"storage and revision. Network-controlled settings require actual network "
+"permission to change. Credentials and database maintenance are excluded."
+msgstr ""
+"קרא את מזהי ההגדרות המקומיים, סוגי JSON מדויקים, ברירות מחדל, בחירות, אחסון "
+"וגרסה. הגדרות המנוהלות על ידי הרשת דורשות הרשאת רשת אמיתית לשינוי. נתוני "
+"זיהוי ותחזוקת מסד נתונים יוצאים מהמשחק."
+
+#: includes/Mcp/Settings.php:15
+msgid "Update Revisions settings"
+msgstr "עדכון הגדרות שינויים"
+
+#: includes/Mcp/Settings.php:15
+msgid ""
+"Patch discovered settings only, using expected_hash. JSON booleans are not "
+"strings. Native sanitizers, network scope and edition/dependency gates "
+"apply. Omitted values remain. dry_run validates without saving or "
+"converting revision storage."
+msgstr ""
+"מתקן רק את ההגדרות שגוללו, באמצעות expected_hash. בוליאנים ב-JJSON אינם "
+"מיתרים. מסננים מקומיים, טווח רשת ושערי מהדורה/תלות חלים. ערכים שהושמטו "
+"נשמרים. dry_run מאמת ללא שמירה או המרה של אחסון שינויים."
+
+#: includes/Mcp/Settings.php:155
+msgid "Settings changed. Read them again."
+msgstr "ההגדרות שונו. קרא אותן שוב."
+
+#: includes/Mcp/Settings.php:226
+msgid "Settings changed during validation."
+msgstr "ההגדרות שונו במהלך האימות."
+
+#: includes/PastRevisionRetention.php:64
+msgid "You are not allowed to process past revisions."
+msgstr "אינך מורשה לעבד גרסאות קודמות."
+
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:206
 msgid "Modified: "
 msgstr "שונה: "
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:208
-#: includes/visual-post-compare/visual-post-compare.php:202
+#: includes/visual-post-compare/visual-post-compare.php:192
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3135
 #: includes/visual-post-compare/visual-post-compare-standalone.js:3156
 msgid "Post Date: "
@@ -3839,15 +4478,15 @@ msgstr "פעולה: %s"
 msgid "Current"
 msgstr "נוכחי"
 
-#. translators: %s: revision approver display name.
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:215
+#. translators: %s: revision approver display name.
 #, php-format
 msgid "(approved by %s)"
 msgstr "(מאושר על ידי %s)"
 
-#. translators: %s: direct editor display name.
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:217
-#, fuzzy, php-format
+#. translators: %s: direct editor display name.
+#, php-format
 msgid "(%s)"
 msgstr "(%s)"
 
@@ -3876,8 +4515,8 @@ msgid "The target post content has been replaced with the approved content."
 msgstr "תוכן הפוסט המיועד הוחלף בתוכן המאושר."
 
 #: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:224
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3473
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3494
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3482
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3503
 msgid "Classic compare screen"
 msgstr "מסך השוואה קלאסי"
 
@@ -3885,32 +4524,32 @@ msgstr "מסך השוואה קלאסי"
 msgid "Visual comparison settings"
 msgstr "הגדרות השוואה ויזואלית"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:315
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:316
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:327
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:328
 msgid "Past Revision"
 msgstr "גרסה קודמת"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:350
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:363
 msgid "Restoring"
 msgstr "שחזור"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:382
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:395
 msgid "Published by Scheduled Revision"
 msgstr "פורסם על ידי גרסה מתוזמנת"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:384
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:397
 msgid "Published by Revision"
 msgstr "פורסם על ידי גרסה"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:410
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:423
 msgid "Published by Direct Edit"
 msgstr "פורסם על ידי עריכה ישירה"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:426
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:439
 msgid "Publishing"
 msgstr "מפרסם"
 
-#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:429
+#: includes/visual-post-compare/includes/class-dedicated-payload-builder.php:442
 msgid "Approving"
 msgstr "מאשר"
 
@@ -3920,7 +4559,7 @@ msgstr "אינך מורשה לצפות בגרסאות."
 
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:86
 #: includes/visual-post-compare/visual-post-compare.php:61
-#: includes/visual-post-compare/visual-post-compare.php:325
+#: includes/visual-post-compare/visual-post-compare.php:315
 msgid "You are not allowed to view the revision."
 msgstr "אינך מורשה לצפות בגרסה."
 
@@ -3928,7 +4567,7 @@ msgstr "אינך מורשה לצפות בגרסה."
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:112
 #: includes/visual-post-compare/includes/class-dedicated-rest-handler.php:179
 #: includes/visual-post-compare/visual-post-compare.php:51
-#: includes/visual-post-compare/visual-post-compare.php:306
+#: includes/visual-post-compare/visual-post-compare.php:296
 msgid "Invalid revision ID."
 msgstr "מזהה גרסה לא חוקי."
 
@@ -3945,25 +4584,26 @@ msgstr "לא ניתן היה לאשר את הגרסה."
 msgid "The revision has been approved and scheduled for publication."
 msgstr "הגרסה אושרה ומתוכננת לפרסום."
 
-#: includes/visual-post-compare/visual-post-compare.php:319
-#: includes/visual-post-compare/visual-post-compare.php:325
-#: includes/visual-post-compare/visual-post-compare.php:330
-#: includes/visual-post-compare/visual-post-compare.php:338
-#: includes/visual-post-compare/visual-post-compare.php:383
-#: includes/visual-post-compare/visual-post-compare.php:482
-#: visual-compare_rvy.php:13 visual-compare_rvy.php:14
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3606
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3627
+#: includes/visual-post-compare/visual-post-compare.php:309
+#: includes/visual-post-compare/visual-post-compare.php:315
+#: includes/visual-post-compare/visual-post-compare.php:320
+#: includes/visual-post-compare/visual-post-compare.php:328
+#: includes/visual-post-compare/visual-post-compare.php:373
+#: includes/visual-post-compare/visual-post-compare.php:472
+#: visual-compare_rvy.php:13
+#: visual-compare_rvy.php:14
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3615
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3636
 msgid "Compare Revisions"
 msgstr "השוואת גרסאות"
 
-#: includes/visual-post-compare/visual-post-compare.php:330
+#: includes/visual-post-compare/visual-post-compare.php:320
 msgid "You are not allowed to view this comparison."
 msgstr "אינך מורשה לצפות בהשוואה זו."
 
-#: includes/visual-post-compare/visual-post-compare.php:483
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3532
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3553
+#: includes/visual-post-compare/visual-post-compare.php:473
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3541
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3562
 msgid "Loading comparison…"
 msgstr "טוען השוואה…"
 
@@ -3972,11 +4612,11 @@ msgstr "טוען השוואה…"
 msgid "%1$s queries in %2$s seconds. %3$s MB used."
 msgstr "%1$s שאילתות ב-%2$s שניות. %3$s MB בשימוש."
 
-#: revision-creation_rvy.php:214
+#: revision-creation_rvy.php:215
 msgid "Could not insert post into the database"
 msgstr "לא ניתן היה להכניס פוסט למסד הנתונים"
 
-#: revision-creation_rvy.php:490
+#: revision-creation_rvy.php:545
 msgid "Could not insert revision into the database"
 msgstr "לא ניתן היה להכניס גרסה למסד הנתונים"
 
@@ -3991,7 +4631,7 @@ msgid "%1$s updated a %2$s of the %3$s \"%4$s\"."
 msgstr "%1$s עדכן %2$s של %3$s \"%4$s\"."
 
 #: revision-workflow_rvy.php:175
-#, fuzzy, php-format
+#, php-format
 msgid "[%s] %s"
 msgstr "[%s] %s"
 
@@ -4002,15 +4642,15 @@ msgid ""
 "possible publication:"
 msgstr "%1$s הגיש שינויים ל-%2$s \"%3$s\". אתה יכול לעיין בשינויים לפרסום אפשרי:"
 
-#: revision-workflow_rvy.php:185
+#: revision-workflow_rvy.php:187
 msgid "Preview and Approval: "
 msgstr "תצוגה מקדימה ואישור: "
 
-#: revision-workflow_rvy.php:188
+#: revision-workflow_rvy.php:190
 msgid "New Revisions: "
 msgstr "גרסאות חדשות: "
 
-#: revision-workflow_rvy.php:190
+#: revision-workflow_rvy.php:192
 #, php-format
 msgid "Edit %s: "
 msgstr "ערוך %s: "
@@ -4027,264 +4667,286 @@ msgstr "השוואה ויזואלית אינה מופעלת."
 msgid "Every 2 Minutes"
 msgstr "כל 2 דקות"
 
-#: rvy_init-functions.php:151 rvy_init-functions.php:180
+#: rvy_init-functions.php:151
+#: rvy_init-functions.php:180
 msgid "You are not allowed to revise this post."
 msgstr "אינך מורשה לתקן פוסט זה."
 
-#: rvy_init-functions.php:199
+#: rvy_init-functions.php:200
 msgid "You are not allowed to change the author of this revision."
 msgstr "אינך מורשה לשנות את המחבר של גרסה זו."
 
-#: rvy_init-functions.php:280 rvy_init-functions.php:292
+#: rvy_init-functions.php:315
+#: rvy_init-functions.php:327
 msgid "Working Copy"
 msgstr "עותק עבודה"
 
-#: rvy_init-functions.php:281
+#: rvy_init-functions.php:316
 msgid "Create Working Copy"
 msgstr "צור עותק עבודה"
 
-#: rvy_init-functions.php:283
+#: rvy_init-functions.php:318
 msgid "Creating Working Copy..."
 msgstr "יצירת העתק עבודה..."
 
-#: rvy_init-functions.php:284
+#: rvy_init-functions.php:319
 msgid "Working Copy ready"
 msgstr "העתק עבודה מוכן"
 
-#: rvy_init-functions.php:285 rvy_init-functions.php:303
+#: rvy_init-functions.php:320
+#: rvy_init-functions.php:338
 msgid "Approve Changes"
 msgstr "אשר שינויים"
 
-#: rvy_init-functions.php:287 rvy_init-functions.php:305
+#: rvy_init-functions.php:322
+#: rvy_init-functions.php:340
 msgid "Approving Changes..."
 msgstr "מאשר שינויים..."
 
-#: rvy_init-functions.php:288 rvy_init-functions.php:306
-#: rvy_init-functions.php:324
+#: rvy_init-functions.php:323
+#: rvy_init-functions.php:341
+#: rvy_init-functions.php:359
 msgid "Publish Changes"
 msgstr "פרסם שינויים"
 
-#: rvy_init-functions.php:289 rvy_init-functions.php:307
-#: rvy_init-functions.php:325 rvy_init-functions.php:345
-#: rvy_init-functions.php:362 rvy_init-functions.php:379
+#: rvy_init-functions.php:324
+#: rvy_init-functions.php:342
+#: rvy_init-functions.php:360
+#: rvy_init-functions.php:380
+#: rvy_init-functions.php:397
+#: rvy_init-functions.php:414
 msgid "Save Revision"
 msgstr "שמור גרסה"
 
-#: rvy_init-functions.php:291
+#: rvy_init-functions.php:326
 msgid "Working Copies"
 msgstr "עותקי עבודה"
 
-#: rvy_init-functions.php:293
+#: rvy_init-functions.php:328
 #, php-format
 msgid "Working Copies <span class=\"count\">(%d)</span>"
 msgid_plural "Working Copies <span class=\"count\">(%d)</span>"
 msgstr[0] "עותקי עבודה <span class=\"count\">(%d)</span>"
 msgstr[1] "עותקי עבודה <span class=\"count\">(%d)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "עותקי עבודה <span class=\"count\">(%d)</span>"
+msgstr[3] "עותקי עבודה <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:298 rvy_init-functions.php:310
+#: rvy_init-functions.php:333
+#: rvy_init-functions.php:345
 msgid "Change Request"
 msgstr "בקשת שינוי"
 
-#: rvy_init-functions.php:299
+#: rvy_init-functions.php:334
 msgid "Submit Change Request"
 msgstr "שלח בקשת שינוי"
 
-#: rvy_init-functions.php:302
+#: rvy_init-functions.php:337
 msgid "Changes Submitted"
 msgstr "שינויים הוגשו"
 
-#: rvy_init-functions.php:309
+#: rvy_init-functions.php:344
 msgid "Change Requests"
 msgstr "בקשות שינוי"
 
-#: rvy_init-functions.php:311
+#: rvy_init-functions.php:346
 #, php-format
 msgid "Change Requests <span class=\"count\">(%d)</span>"
 msgid_plural "Change Requests <span class=\"count\">(%d)</span>"
 msgstr[0] "בקשות שינוי <span class=\"count\">(%d)</span>"
 msgstr[1] "בקשות שינוי <span class=\"count\">(%d)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "בקשות שינוי <span class=\"count\">(%d)</span>"
+msgstr[3] "בקשות שינוי <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:312
+#: rvy_init-functions.php:347
 msgid "Enable Change Requests"
 msgstr "אפשר בקשות שינוי"
 
-#: rvy_init-functions.php:317 rvy_init-functions.php:328
+#: rvy_init-functions.php:352
+#: rvy_init-functions.php:363
 msgid "Scheduled Change"
 msgstr "שינוי מתוכנן"
 
-#: rvy_init-functions.php:318 rvy_init-functions.php:319
-#: rvy_init-functions.php:322 rvy_init-functions.php:323
+#: rvy_init-functions.php:353
+#: rvy_init-functions.php:354
+#: rvy_init-functions.php:357
+#: rvy_init-functions.php:358
 msgid "Schedule Changes"
 msgstr "תזמן שינויים"
 
-#: rvy_init-functions.php:321
+#: rvy_init-functions.php:356
 msgid "Changes are Scheduled."
 msgstr "השינויים מתוזמנים."
 
-#: rvy_init-functions.php:327
+#: rvy_init-functions.php:362
 msgid "Scheduled Changes"
 msgstr "שינויים מתוזמנים"
 
-#: rvy_init-functions.php:329
+#: rvy_init-functions.php:364
 #, php-format
 msgid "Scheduled <span class=\"count\">(%d)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%d)</span>"
 msgstr[0] "מתוכנן <span class=\"count\">(%d)</span>"
 msgstr[1] "מתוכנן <span class=\"count\">(%d)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "מתוכנן <span class=\"count\">(%d)</span>"
+msgstr[3] "מתוכנן <span class=\"count\">(%d)</span>"
 
-#: rvy_init-functions.php:337
+#: rvy_init-functions.php:372
 msgid "Unsubmitted Revision"
 msgstr "גרסה לא הוגשה"
 
-#: rvy_init-functions.php:338 rvy_init-functions.php:339
+#: rvy_init-functions.php:373
+#: rvy_init-functions.php:374
 msgid "Create Revision"
 msgstr "צור גרסה"
 
-#: rvy_init-functions.php:340
+#: rvy_init-functions.php:375
 msgid "Creating Revision..."
 msgstr "יצירת גרסה..."
 
-#: rvy_init-functions.php:341
+#: rvy_init-functions.php:376
 msgid "The Revision is ready to edit."
 msgstr "הגרסה מוכנה לעריכה."
 
-#: rvy_init-functions.php:341
+#: rvy_init-functions.php:376
 msgid "Revision ready to edit."
 msgstr "גרסה מוכנה לעריכה."
 
-#: rvy_init-functions.php:342 rvy_init-functions.php:344
-#: rvy_init-functions.php:359 rvy_init-functions.php:361
-#: rvy_init-functions.php:376 rvy_init-functions.php:378
+#: rvy_init-functions.php:377
+#: rvy_init-functions.php:379
+#: rvy_init-functions.php:394
+#: rvy_init-functions.php:396
+#: rvy_init-functions.php:411
+#: rvy_init-functions.php:413
 msgid "Publish Revision"
 msgstr "פרסם גרסה"
 
-#: rvy_init-functions.php:347
+#: rvy_init-functions.php:382
 msgid "Unsubmitted Revisions"
 msgstr "גרסאות לא הוגשו"
 
-#: rvy_init-functions.php:348
+#: rvy_init-functions.php:383
 msgid "Not Submitted"
 msgstr "לא הוגש"
 
-#: rvy_init-functions.php:349
+#: rvy_init-functions.php:384
 #, php-format
 msgid "Not Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Not Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "לא הוגש <span class=\"count\">(%s)</span>"
 msgstr[1] "לא הוגש <span class=\"count\">(%s)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "לא הוגש <span class=\"count\">(%s)</span>"
+msgstr[3] "לא הוגש <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:354
+#: rvy_init-functions.php:389
 msgid "Submitted Revision"
 msgstr "גרסה שהוגשה"
 
-#: rvy_init-functions.php:355 rvy_init-functions.php:496
+#: rvy_init-functions.php:390
+#: rvy_init-functions.php:531
 msgid "Submit Revision"
 msgstr "שלח גרסה"
 
-#: rvy_init-functions.php:358
+#: rvy_init-functions.php:393
 msgid "The Revision is Submitted"
 msgstr "הגרסה הוגשה"
 
-#: rvy_init-functions.php:358
+#: rvy_init-functions.php:393
 msgid "Revision Submitted"
 msgstr "הגרסה הוגשה"
 
-#: rvy_init-functions.php:364 visual-compare_rvy.php:161
+#: rvy_init-functions.php:399
+#: visual-compare_rvy.php:161
 msgid "Submitted Revisions"
 msgstr "גרסאות שהוגשו"
 
-#: rvy_init-functions.php:365
+#: rvy_init-functions.php:400
 msgid "Submitted"
 msgstr "הוגש"
 
-#: rvy_init-functions.php:366
+#: rvy_init-functions.php:401
 #, php-format
 msgid "Submitted <span class=\"count\">(%s)</span>"
 msgid_plural "Submitted <span class=\"count\">(%s)</span>"
 msgstr[0] "הוגש <span class=\"count\">(%s)</span>"
 msgstr[1] "הוגש <span class=\"count\">(%s)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "הוגש <span class=\"count\">(%s)</span>"
+msgstr[3] "הוגש <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:371
+#: rvy_init-functions.php:406
 msgid "Scheduled Revision"
 msgstr "גרסה מתוכננת"
 
-#: rvy_init-functions.php:372
+#: rvy_init-functions.php:407
 msgid "Schedule Revision"
 msgstr "תזמן גרסה"
 
-#: rvy_init-functions.php:375
+#: rvy_init-functions.php:410
 msgid "The Revision is Scheduled"
 msgstr "הגרסה מתוזמנת"
 
-#: rvy_init-functions.php:375
+#: rvy_init-functions.php:410
 msgid "Revision Scheduled"
 msgstr "הגרסה מתוזמנת"
 
-#: rvy_init-functions.php:383
+#: rvy_init-functions.php:418
 #, php-format
 msgid "Scheduled <span class=\"count\">(%s)</span>"
 msgid_plural "Scheduled <span class=\"count\">(%s)</span>"
 msgstr[0] "מתוכנן <span class=\"count\">(%s)</span>"
 msgstr[1] "מתוכנן <span class=\"count\">(%s)</span>"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "מתוכנן <span class=\"count\">(%s)</span>"
+msgstr[3] "מתוכנן <span class=\"count\">(%s)</span>"
 
-#: rvy_init-functions.php:483
+#: rvy_init-functions.php:518
 #, php-format
 msgid "%sMy Copies & Changes%s(%s)"
 msgid_plural "%sMy Copies & Changes%s(%s)"
 msgstr[0] "%sהעותקים והשינויים שלי%s(%s)"
 msgstr[1] "%sהעותקים והשינויים שלי%s(%s)"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%sהעותקים והשינויים שלי%s(%s)"
+msgstr[3] "%sהעותקים והשינויים שלי%s(%s)"
 
-#: rvy_init-functions.php:484
+#: rvy_init-functions.php:519
 #, php-format
 msgid "%sMy Revisions%s(%s)"
 msgid_plural "%sMy Revisions%s(%s)"
 msgstr[0] "%sהגרסאות שלי%s(%s)"
 msgstr[1] "%sהגרסאות שלי%s(%s)"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%sהגרסאות שלי%s(%s)"
+msgstr[3] "%sהגרסאות שלי%s(%s)"
 
-#: rvy_init-functions.php:486
+#: rvy_init-functions.php:521
 #, php-format
 msgid "%sRevisions to My Posts%s(%s)</span>"
 msgid_plural "%sRevisions to My Posts%s(%s)"
 msgstr[0] "%sשינויים בפוסטים שלי%s(%s)</span>"
 msgstr[1] "%sשינויים בפוסטים שלי%s(%s)"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%sשינויים בפוסטים שלי%s(%s)"
+msgstr[3] "%sשינויים בפוסטים שלי%s(%s)"
 
-#: rvy_init-functions.php:492
+#: rvy_init-functions.php:527
 msgid "Published Post"
 msgstr "פוסט שפורסם"
 
-#: rvy_init-functions.php:497
+#: rvy_init-functions.php:532
 msgid "Submit Changes"
 msgstr "שלח שינויים"
 
-#: rvy_init-functions.php:714
+#: rvy_init-functions.php:764
 msgid "Revisor"
 msgstr "עורך"
 
-#: rvy_init-functions.php:837
+#: rvy_init-functions.php:861
+msgid "Only published synced patterns support new revisions."
+msgstr "רק תבניות סנכרון שפורסמו תומכות בשינויים חדשים."
+
+#: rvy_init-functions.php:895
 msgid ""
 "The unfiltered_html capability is required to create a revision of this "
 "post."
 msgstr "נדרשת יכולת unfiltered_html כדי ליצור גרסה של פוסט זה."
 
-#: rvy_init-functions.php:1326
+#: rvy_init-functions.php:1492
 msgid "Revision Workflow"
 msgstr "תהליך גרסה"
 
@@ -4304,7 +4966,8 @@ msgstr "השווה גרסאות קודמות"
 msgid "Scheduled:"
 msgstr "מתוזמן:"
 
-#: admin/rvy_revision-block-edit.dev.js:34 admin/rvy_revision-block-edit.js:34
+#: admin/rvy_revision-block-edit.dev.js:34
+#: admin/rvy_revision-block-edit.js:34
 msgid "Revision updated"
 msgstr "הגרסה עודכנה"
 
@@ -4552,17 +5215,6 @@ msgstr "הוסף %s"
 msgid "Change %s"
 msgstr "שנה %s"
 
-#: includes/visual-post-compare/visual-post-compare-classic.dev.js:478
-#: includes/visual-post-compare/visual-post-compare-classic.dev.js:604
-#: includes/visual-post-compare/visual-post-compare-classic.dev.js:718
-#: includes/visual-post-compare/visual-post-compare-classic.js:101
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:192
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:400
-#: includes/visual-post-compare/visual-post-compare-standalone.js:192
-#: includes/visual-post-compare/visual-post-compare-standalone.js:400
-msgid "Remove"
-msgstr "הסר"
-
 #: includes/visual-post-compare/visual-post-compare-classic.dev.js:706
 #: includes/visual-post-compare/visual-post-compare-classic.js:101
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:193
@@ -4802,7 +5454,7 @@ msgstr "פרסום גרסה"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1526
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1547
-#, fuzzy, js-format
+#, js-format
 msgid "<b>%1$s</b> %2$s"
 msgstr "<b>%1$s</b> %2$s"
 
@@ -4824,8 +5476,8 @@ msgid "Add %d Image"
 msgid_plural "Add %d Images"
 msgstr[0] "הוסף %d תמונה"
 msgstr[1] "הוסף %d תמונות"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "הוסף %d תמונות"
+msgstr[3] "הוסף %d תמונות"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1564
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1585
@@ -4834,8 +5486,8 @@ msgid "Remove %d Image"
 msgid_plural "Remove %d Images"
 msgstr[0] "הסר %d תמונה"
 msgstr[1] "הסר %d תמונות"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "הסר %d תמונות"
+msgstr[3] "הסר %d תמונות"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1566
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1587
@@ -4844,8 +5496,8 @@ msgid "Modify %d Image"
 msgid_plural "Modify %d Images"
 msgstr[0] "שנה %d תמונה"
 msgstr[1] "שנה %d תמונות"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "שנה %d תמונות"
+msgstr[3] "שנה %d תמונות"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1587
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1608
@@ -4854,8 +5506,8 @@ msgid "%d Text Addition"
 msgid_plural "%d Text Additions"
 msgstr[0] "%d תוספת טקסט"
 msgstr[1] "%d תוספות טקסט"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%d תוספות טקסט"
+msgstr[3] "%d תוספות טקסט"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1589
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1610
@@ -4864,8 +5516,8 @@ msgid "%d Text Deletion"
 msgid_plural "%d Text Deletions"
 msgstr[0] "%d מחיקת טקסט"
 msgstr[1] "%d מחיקות טקסט"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%d מחיקות טקסט"
+msgstr[3] "%d מחיקות טקסט"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1593
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1614
@@ -4874,8 +5526,8 @@ msgid "%d Link Change"
 msgid_plural "%d Link Changes"
 msgstr[0] "%d שינוי קישור"
 msgstr[1] "%d שינויים בקישור"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%d שינויים בקישור"
+msgstr[3] "%d שינויים בקישור"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1598
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1619
@@ -4884,8 +5536,8 @@ msgid "Add %d Line Break"
 msgid_plural "Add %d Line Breaks"
 msgstr[0] "הוסף %d הפסקת שורה"
 msgstr[1] "הוסף %d הפסקות שורה"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "הוסף %d הפסקות שורה"
+msgstr[3] "הוסף %d הפסקות שורה"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1599
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1620
@@ -4894,8 +5546,8 @@ msgid "Remove %d Line Break"
 msgid_plural "Remove %d Line Breaks"
 msgstr[0] "הסר %d הפסקת שורה"
 msgstr[1] "הסר %d הפסקות שורה"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "הסר %d הפסקות שורה"
+msgstr[3] "הסר %d הפסקות שורה"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1606
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1627
@@ -4904,8 +5556,8 @@ msgid "%d formatting change"
 msgid_plural "%d formatting changes"
 msgstr[0] "%d שינוי עיצוב"
 msgstr[1] "%d שינויים בעיצוב"
-msgstr[2] ""
-msgstr[3] ""
+msgstr[2] "%d שינויים בעיצוב"
+msgstr[3] "%d שינויים בעיצוב"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:1623
 #: includes/visual-post-compare/visual-post-compare-standalone.js:1644
@@ -4989,9 +5641,9 @@ msgid "Link"
 msgstr "קישור"
 
 #: includes/visual-post-compare/visual-post-compare-standalone.dev.js:2618
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3463
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
 #: includes/visual-post-compare/visual-post-compare-standalone.js:2639
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3484
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Info"
 msgstr "מידע"
 
@@ -5094,142 +5746,159 @@ msgstr "הצג פרטי גרסה קודמת"
 msgid "Revision %d"
 msgstr "גרסה %d"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3234
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3255
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3241
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3262
 msgid "Click to view changes"
 msgstr "לחץ כדי לראות שינויים"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3260
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3281
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3267
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3288
 msgid "Custom Field Changes"
 msgstr "שינויים בשדות מותאמים"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3268
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3289
-#, fuzzy, js-format
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3275
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3296
+#, js-format
 msgid "%s: %d"
 msgstr "%s: %d"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3375
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3396
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3380
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3401
 msgid "Preview content"
 msgstr "תצוגת תוכן"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3382
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3403
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3387
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3408
 msgid "Field Changes"
 msgstr "שינויים בשדה"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3386
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3388
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3405
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3407
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3409
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3412
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3414
 msgid "Show sidebar"
 msgstr "הצג צדדית"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3384
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3386
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3388
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3405
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3407
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3409
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3389
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3391
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3393
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3410
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3412
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3414
 msgid "Collapse sidebar"
 msgstr "מזער צדדית"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3395
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3416
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3400
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3421
 msgid "Comparison preview"
 msgstr "תצוגת השוואה"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3423
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3444
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "This title was changed"
 msgstr "כותרת זו שונתה"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3423
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3444
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3431
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3452
 msgid "Change Title"
 msgstr "שנה כותרת"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3451
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3472
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3460
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3481
 msgid "Sidebar view"
 msgstr "תצוגת צדדית"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3463
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3484
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3472
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3493
 msgid "Block"
 msgstr "חסם"
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3527
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3548
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3536
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3557
 msgid "Unable to load this comparison."
 msgstr "לא ניתן לטעון השוואה זו."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3555
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3576
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3564
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3585
 msgid "Unable to reload this comparison."
 msgstr "לא ניתן לטעון מחדש השוואה זו."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3595
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3616
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3604
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3625
 msgid "Unable to approve this comparison."
 msgstr "לא ניתן לאשר השוואה זו."
 
-#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3622
-#: includes/visual-post-compare/visual-post-compare-standalone.js:3643
+#: includes/visual-post-compare/visual-post-compare-standalone.dev.js:3631
+#: includes/visual-post-compare/visual-post-compare-standalone.js:3652
 msgid "Compare to current post"
 msgstr "השווה לפוסט הנוכחי"
 
-#: admin/admin_rvy.php:334
+#: includes/visual-post-compare/visual-post-compare.js:168
+#. translators: 1: Revision section name. 2: Number of revisions.
+#, js-format
+msgid "Open %1$s (%2$d)"
+msgstr "פתח %1$s (%2$d)"
+
+#: admin/admin_rvy.php:336
 msgctxt "groups per page (screen options)"
 msgid "Revisions"
 msgstr "שינויים"
 
-#: admin/class-list-table-archive.php:1285 admin/class-list-table_rvy.php:2403
-#: admin/post-edit_rvy.php:226 admin/post-edit_rvy.php:290
-#: admin/post-edit_rvy.php:304
+#: admin/class-list-table-archive.php:1108
+#: admin/class-list-table_rvy.php:2404
+#: admin/post-edit_rvy.php:226
+#: admin/post-edit_rvy.php:289
+#: admin/post-edit_rvy.php:303
 msgctxt "revisions"
 msgid "Compare"
 msgstr "השווה"
 
-#: admin/class-list-table-archive.php:1307
+#: admin/class-list-table-archive.php:1130
 msgctxt "revisions"
 msgid "Diff"
 msgstr "הבדל"
 
-#: admin/class-list-table_rvy.php:2415
+#: admin/class-list-table_rvy.php:2416
 msgctxt "revisions"
 msgid "Approve"
 msgstr "אשר"
 
-#: admin/class-list-table_rvy.php:2422
+#: admin/class-list-table_rvy.php:2423
 msgctxt "revisions"
 msgid "Publish"
 msgstr "פרסם"
 
-#: admin/class-list-table_rvy.php:2431
+#: admin/class-list-table_rvy.php:2432
 msgctxt "revisions"
 msgid "Decline"
 msgstr "סרב"
 
-#: admin/class-list-table-archive.php:1323 admin/class-list-table_rvy.php:1098
-#: admin/class-list-table_rvy.php:2389 admin/history_rvy.php:1532
-#: admin/post-edit_rvy.php:191 admin/revision-ui_rvy.php:276
-#: admin/revision-ui_rvy.php:318
+#: admin/class-list-table-archive.php:1146
+#: admin/class-list-table_rvy.php:1098
+#: admin/class-list-table_rvy.php:2389
+#: admin/history_rvy.php:1591
+#: admin/post-edit_rvy.php:191
+#: admin/revision-ui_rvy.php:280
+#: admin/revision-ui_rvy.php:322
 msgctxt "verb"
 msgid "Preview"
 msgstr "תצוגה מקדימה"
 
-#: admin/history_rvy.php:1339, fuzzy
+#: admin/history_rvy.php:1361
 msgctxt "revision date short format"
 msgid "j M @ H:i"
 msgstr "j M @ H:i"
 
-#: admin/options.php:2575
-#, fuzzy, php-format
+#: admin/options.php:2364
+#, php-format
+msgctxt "Disabled terms taxonomy caption"
+msgid "%s:"
+msgstr "%s:"
+
+#: admin/options.php:2857
+#, php-format
 msgctxt "opentag option_tabname closetag (explanatory note)"
 msgid "%1$s%2$s%3$s (%4$s)"
 msgstr "%1$s%2$s%3$s (%4$s)"
@@ -5264,14 +5933,14 @@ msgctxt "revision date"
 msgid "on %s"
 msgstr "ב-%s"
 
+#: admin/revision-ui_rvy.php:352
 #. translators: post revision: 1: when, 2: author name
-#: admin/revision-ui_rvy.php:348
 #, php-format
 msgctxt "post revision"
 msgid "%1$s by %2$s"
 msgstr "%1$s מאת %2$s"
 
-#: rvy_init-functions.php:726
+#: rvy_init-functions.php:776
 msgctxt "User role"
 msgid "Revisor"
 msgstr "עורך"

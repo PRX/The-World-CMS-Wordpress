@@ -176,5 +176,9 @@ class PMXE_Handler extends PMXE_Session
 
 		$wpdb->query( $wpdb->prepare("DELETE FROM $wpdb->options WHERE option_name = %s", '_wpallexport_session_' . $import_id . '_') );
 		$wpdb->query( $wpdb->prepare("DELETE FROM $wpdb->options WHERE option_name = %s", '_wpallexport_session_expires_' . $import_id . '_') );
+
+		wp_cache_delete( 'notoptions', 'options' );
+		wp_cache_delete( '_wpallexport_session_' . $import_id . '_', 'options' );
+		wp_cache_delete( '_wpallexport_session_expires_' . $import_id . '_', 'options' );
 	}
 }

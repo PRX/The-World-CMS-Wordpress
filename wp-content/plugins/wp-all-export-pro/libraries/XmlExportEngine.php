@@ -539,14 +539,19 @@ if (!class_exists('XmlExportEngine')) {
 
             if ('advanced' == $this->post['export_type']) {
 
-                if ("" == $this->post['wp_query']) {
+                if (! \Wpae\App\Service\PhpGate::isAllowed()) {
+                    $this->errors->add('php-blocked', esc_html(\Wpae\App\Service\PhpGate::wpQueryDisabledMessage()));
+                } else if ("" == $this->post['wp_query']) {
                     $this->errors->add('form-validation', __('WP Query field is required', 'pmxe_plugin'));
                 } else if (!XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() && !XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive() && strpos($this->post['wp_query'], 'product') !== false && \class_exists('WooCommerce')) {
-                    $this->errors->add('form-validation', __('The WooCommerce Export Add-On Pro is required to Export WooCommerce Products', 'pmxe_plugin'));
+                    \Wpae\Telemetry\Telemetry::addonRequired('woocommerce', $this->post);
+                    $this->errors->add('form-validation', \Wpae\Telemetry\Upsells::notice('refusal_woocommerce', __('The WooCommerce Export Add-On Pro is required to Export WooCommerce Products', 'pmxe_plugin')));
                 } else if (!XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() && !XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive() && strpos($this->post['wp_query'], 'shop_order') !== false) {
-                    $this->errors->add('form-validation', __('The WooCommerce Export Add-On Pro is required to Export WooCommerce Orders', 'pmxe_plugin'));
+                    \Wpae\Telemetry\Telemetry::addonRequired('woocommerce', $this->post);
+                    $this->errors->add('form-validation', \Wpae\Telemetry\Upsells::notice('refusal_woocommerce', __('The WooCommerce Export Add-On Pro is required to Export WooCommerce Orders', 'pmxe_plugin')));
                 } else if (!XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() && strpos($this->post['wp_query'], 'shop_coupon') !== false) {
-                    $this->errors->add('form-validation', __('The WooCommerce Export Add-On Pro is required to Export WooCommerce Coupons', 'pmxe_plugin'));
+                    \Wpae\Telemetry\Telemetry::addonRequired('woocommerce', $this->post);
+                    $this->errors->add('form-validation', \Wpae\Telemetry\Upsells::notice('refusal_woocommerce', __('The WooCommerce Export Add-On Pro is required to Export WooCommerce Coupons', 'pmxe_plugin')));
                 } else {
                     $this->filters->parse();
 
@@ -556,7 +561,12 @@ if (!class_exists('XmlExportEngine')) {
                     PMXE_Plugin::$session->save_data();
                 }
             } else {
-                $this->filters->parse();
+                try {
+                    $this->filters->parse();
+                } catch (WpaePhpBlockedException $e) {
+                    $this->errors->add('form-validation', esc_html($e->getMessage()));
+                    return;
+                }
 
                 PMXE_Plugin::$session->set('cpt', self::$post_types);
                 PMXE_Plugin::$session->set('whereclause', $this->filters->get('queryWhere'));
@@ -581,12 +591,32 @@ if (!class_exists('XmlExportEngine')) {
             return self::$addons_service;
         }
 
+        /** The WooCommerce exporters exist only when a companion created them, so a run must check before it writes a record. */
+        public static function missing_woocommerce_exporter($options)
+        {
+            $types = isset($options['cc_type']) ? (array) $options['cc_type'] : array();
+            if (isset($options['custom_xml_template_options']['cc_type'])) {
+                $types = array_merge($types, (array) $options['custom_xml_template_options']['cc_type']);
+            }
+            if (in_array('woo_order', $types, true) && !self::$woo_order_export) {
+                return 'order';
+            }
+            if (in_array('woo', $types, true) && !self::$woo_export) {
+                return 'product';
+            }
+            return null;
+        }
+
         public function init_additional_data()
         {
 
             if (self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceOrderAddonActive()) {
-                self::$woo_order_export->init_additional_data();
-                self::$woo_export->init_additional_data();
+                if (self::$woo_order_export) {
+                    self::$woo_order_export->init_additional_data();
+                }
+                if (self::$woo_export) {
+                    self::$woo_export->init_additional_data();
+                }
             }
 
         }
@@ -648,13 +678,13 @@ if (!class_exists('XmlExportEngine')) {
                 $this->_existing_meta_keys = apply_filters("pmxe_get_{$addon}_addon_meta_keys", $this->_existing_meta_keys, 10, 1);
             }
 
-            if (self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceProductAddonActive()) {
+            if (self::$woo_export && (self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceProductAddonActive())) {
 
                 // Prepare existing WooCommerce data
                 self::$woo_export->init($this->_existing_meta_keys);
             }
 
-            if (self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceOrderAddonActive()) {
+            if (self::$woo_order_export && (self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceOrderAddonActive())) {
 
                 // Ensure we have the full custom fields list when HPOS is active and we're exporting WooCommerce Orders.
                 if( in_array('shop_order', $post_types) && PMXE_Plugin::hposEnabled() ){
@@ -762,7 +792,7 @@ if (!class_exists('XmlExportEngine')) {
                 'cc_combine_multiple_fields_value' => array()
             );
 
-            if (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive()) {
+            if (self::$woo_order_export && (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive())) {
                 self::$woo_order_export->get_fields_options($fields, $field_keys);
             }
 
@@ -873,9 +903,12 @@ if (!class_exists('XmlExportEngine')) {
                     if ($slug == 'cf' && XmlExportEngine::$is_user_export && !self::get_addons_service()->isUserProAddonActive()) {
                         $elementClass = 'wpallexport_disabled';
                         ?>
-                        <div class="wpallexport-free-edition-notice">
+                        <div<?php
+                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Complete attribute from a fixed internal allowlist; escaping the fragment would break HTML quoting.
+                            echo \Wpae\Telemetry\Upsells::attribute('user_meta');
+                        ?> class="wpallexport-free-edition-notice">
                             <a class="upgrade_link" target="_blank"
-                               href="https://www.wpallimport.com/portal/discounts/?utm_source=user-export-free&utm_medium=upgrade-notice&utm_campaign=user-meta">Purchase
+                               href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/portal/discounts/?utm_source=user-export-free&utm_medium=upgrade-notice&utm_campaign=user-meta', 'export_template_user_meta')); ?>">Purchase
                                 the User Export Add-On Pro to Export User Meta</a>
                         </div>
                         <?php
@@ -1016,7 +1049,7 @@ if (!class_exists('XmlExportEngine')) {
             $available_sections = apply_filters("wp_all_export_available_sections", $this->available_sections);
             self::$globalAvailableSections = $available_sections;
 
-	        if ((self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceOrderAddonActive()) && self::$is_woo_order_export) {
+	        if (self::$woo_order_export && ((self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceOrderAddonActive()) && self::$is_woo_order_export)) {
 		        // Render Available WooCommerce Orders Data
 		        self::$woo_order_export->render($i);
                 // Render ACF section.
@@ -1066,9 +1099,12 @@ if (!class_exists('XmlExportEngine')) {
                 <p class="wpae-available-fields-group">ACF<span class="wpae-expander">+</span></p>
                 <div class="wpae-custom-field">
 
-                    <div class="wpallexport-free-edition-notice" style="display: block; width: auto;">
+                    <div<?php
+                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Complete attribute from a fixed internal allowlist; escaping the fragment would break HTML quoting.
+                            echo \Wpae\Telemetry\Upsells::attribute('acf_fields');
+                        ?> class="wpallexport-free-edition-notice" style="display: block; width: auto;">
                         <a class="upgrade_link" target="_blank"
-                           href="https://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-advanced-custom-fields">Purchase
+                           href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-advanced-custom-fields', 'export_template_acf')); ?>">Purchase
                             the ACF Export Add-On to Export Advanced Custom Fields</a>
                     </div>
 
@@ -1083,7 +1119,7 @@ if (!class_exists('XmlExportEngine')) {
 
             $available_sections = apply_filters("wp_all_export_available_sections", apply_filters('wp_all_export_filters', $this->available_sections));
 
-            if (self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceOrderAddonActive()) {
+            if (self::$woo_order_export && (self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceOrderAddonActive())) {
                 // Render Filters for WooCommerce Orders
                 self::$woo_order_export->render_filters();
             }
@@ -1285,7 +1321,7 @@ if (!class_exists('XmlExportEngine')) {
             $available_sections = apply_filters("wp_all_export_available_sections", $this->available_sections);
 
 
-            if ((self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceOrderAddonActive()) && method_exists(self::$woo_order_export, 'render_new_field')) {
+            if (self::$woo_order_export && ((self::get_addons_service()->isWooCommerceAddonActive() || self::get_addons_service()->isWooCommerceOrderAddonActive()) && method_exists(self::$woo_order_export, 'render_new_field'))) {
                 // Render Available WooCommerce Order Data
                 self::$woo_order_export->render_new_field();
             }

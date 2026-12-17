@@ -43,6 +43,10 @@ class PMXE_Admin_Settings extends PMXE_Controller_Admin
             'support'     => __('Support', 'wp_all_export_plugin'),
         );
 
+        if (! \Wpae\App\Service\PhpGate::isAllowed()) {
+            unset($tabs['functions']);
+        }
+
         /**
          * Register a settings tab. Slug => label.
          *
@@ -203,6 +207,7 @@ class PMXE_Admin_Settings extends PMXE_Controller_Admin
             'WP All Export:      ' . PMXE_VERSION . (defined('PMXE_EDITION') ? ' (' . PMXE_EDITION . ')' : ''),
             'Secure mode:        ' . (empty($options['secure']) ? 'off' : 'on'),
             'Functions file:     ' . (file_exists($functions) ? 'present' : 'absent'),
+            'PHP in fields:      ' . (\Wpae\App\Service\PhpGate::isAllowed() ? 'allowed' : 'blocked'),
             'Cron secret key:    ' . (empty($options['cron_job_key']) ? 'not set' : 'set'),
             'Zapier API key:     ' . (empty($options['zapier_api_key']) ? 'not set' : 'set'),
             'Client mode roles:  ' . ($roles ? implode(', ', array_map('strval', $roles)) : 'none'),
@@ -435,7 +440,9 @@ class PMXE_Admin_Settings extends PMXE_Controller_Admin
 
         // The stored status is the server's answer about the stored key, so a
         // different key starts without one rather than reading as active.
-        if ($post['scheduling_license'] !== $stored_key) {
+        $license_entered = $post['scheduling_license'] !== $stored_key;
+
+        if ($license_entered) {
             $post['scheduling_license_status'] = '';
         }
 
@@ -472,6 +479,11 @@ class PMXE_Admin_Settings extends PMXE_Controller_Admin
 
                 if (! empty($_POST['pmxe_scheduling_license_activate'])) {
                     $this->activate_scheduling_licenses();
+                }
+
+                // The key may have changed while the site had no license to send it with.
+                if ($license_entered) {
+                    \Wpae\Scheduling\Scheduling::create()->sendKeyToScheduledExports(PMXE_Plugin::getInstance()->getOption('cron_job_key'));
                 }
             }
         }
@@ -528,7 +540,7 @@ class PMXE_Admin_Settings extends PMXE_Controller_Admin
                             $templates_data = json_decode($import_data, true);
 
                             if (!empty($templates_data)) {
-                                $templateOptions = empty($templates_data[0]['options']) ? false : unserialize($templates_data[0]['options']);
+                                $templateOptions = empty($templates_data[0]['options']) ? false : unserialize($templates_data[0]['options'], array('allowed_classes' => false));
                                 if (empty($templateOptions)) {
                                     $this->errors->add('form-validation', esc_html__('The template is invalid. Options are missing.', 'wp_all_export_plugin'));
                                 } else {
@@ -670,15 +682,7 @@ class PMXE_Admin_Settings extends PMXE_Controller_Admin
             if($new_cron_job_key !== $current_cron_job_key) {
 
                 // Cron job key changed
-                $scheduling_service = \Wpae\Scheduling\Scheduling::create();
-                $exports = new PMXE_Export_List();
-                $exports = $exports->getBy('parent_id', 0)->convertRecords();
-
-                foreach ($exports as $export) {
-                    if($export->options['scheduling_enable'] === "1") {
-                        $scheduling_service->updateApiKey($export->id, $new_cron_job_key);
-                    }
-                }
+                \Wpae\Scheduling\Scheduling::create()->sendKeyToScheduledExports($new_cron_job_key);
             }
 
             $this->saveOptions($post);

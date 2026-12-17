@@ -47,8 +47,8 @@ if (!class_exists('XmlExportCustomRecord')) {
             $article = array();
 
             if (
-                $exportOptions['is_generate_import'] && wp_all_export_is_compatible()
-                && (!isset($exportOptions['enable_real_time_exports']) || !$exportOptions['enable_real_time_exports']) && $exportOptions['import_id']
+                ! empty($exportOptions['is_generate_import']) && wp_all_export_is_compatible()
+                && (!isset($exportOptions['enable_real_time_exports']) || !$exportOptions['enable_real_time_exports']) && ! empty($exportOptions['import_id'])
             ){
                 $postRecord = new PMXI_Post_Record();
                 $postRecord->clear();
@@ -79,8 +79,12 @@ if (!class_exists('XmlExportCustomRecord')) {
                 $is_xml_export = true;
             }
 
+            if (empty($exportOptions['ids']) || ! is_array($exportOptions['ids'])) {
+                return $article;
+            }
+
             foreach ($exportOptions['ids'] as $ID => $value) {
-                $fieldName = apply_filters('wp_all_export_field_name', wp_all_export_parse_field_name($exportOptions['cc_name'][$ID]), $ID);
+                $fieldName = apply_filters('wp_all_export_field_name', wp_all_export_parse_field_name($exportOptions['cc_name'][$ID], wp_all_export_field_name_data_names($exportOptions, $ID)), $ID);
                 $fieldValue = $exportOptions['cc_value'][$ID];
                 $fieldLabel = $exportOptions['cc_label'][$ID];
                 $fieldSql = $exportOptions['cc_sql'][$ID];

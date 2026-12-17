@@ -19,6 +19,13 @@ final class Messages
 
     const PORTAL_URL = 'https://www.wpallimport.com/portal/';
 
+    private function storeLink($url, $location)
+    {
+        return class_exists('\Wpae\Telemetry\Telemetry')
+            ? \Wpae\Telemetry\Telemetry::link($url, $location)
+            : $url;
+    }
+
     /** @return string */
     public function settingsUrl()
     {
@@ -106,8 +113,8 @@ final class Messages
                 'wp_all_export_plugin'
             ),
             esc_url($this->settingsUrl()),
-            esc_url(self::PRICING_URL),
-            esc_url(self::PORTAL_URL)
+            esc_url($this->storeLink(self::PRICING_URL, 'license_gate_pricing')),
+            esc_url($this->storeLink(self::PORTAL_URL, 'license_gate_portal'))
         );
     }
 
@@ -127,7 +134,7 @@ final class Messages
                 'wp_all_export_plugin'
             ),
             esc_url($this->settingsUrl()),
-            esc_url(self::PORTAL_URL)
+            esc_url($this->storeLink(self::PORTAL_URL, 'license_gate_portal'))
         );
     }
 
@@ -140,7 +147,7 @@ final class Messages
                 '<strong>Your WP All Export Pro license has expired.</strong> Exports will not run until it is renewed. Renew in the <a href="%1$s" target="_blank">customer portal</a>, then save your key again on the <a href="%2$s">Settings</a> page (or wait up to a day).',
                 'wp_all_export_plugin'
             ),
-            esc_url(self::PORTAL_URL),
+            esc_url($this->storeLink(self::PORTAL_URL, 'license_gate_portal')),
             esc_url($this->settingsUrl())
         );
     }
@@ -154,7 +161,7 @@ final class Messages
                 '<strong>Your WP All Export Pro license has reached its site limit.</strong> Exports will not run on this site until a site is freed up. Manage your sites in the <a href="%s" target="_blank">customer portal</a>.',
                 'wp_all_export_plugin'
             ),
-            esc_url(self::PORTAL_URL)
+            esc_url($this->storeLink(self::PORTAL_URL, 'license_gate_portal'))
         );
     }
 
@@ -189,7 +196,7 @@ final class Messages
                         'wp_all_export_plugin'
                     ),
                     esc_html($date),
-                    esc_url(self::PORTAL_URL),
+                    esc_url($this->storeLink(self::PORTAL_URL, 'license_gate_portal')),
                     esc_url($this->settingsUrl())
                 );
 
@@ -213,7 +220,7 @@ final class Messages
                     ),
                     esc_html($date),
                     esc_url($this->settingsUrl()),
-                    esc_url(self::PORTAL_URL)
+                    esc_url($this->storeLink(self::PORTAL_URL, 'license_gate_portal'))
                 );
         }
     }
@@ -236,7 +243,7 @@ final class Messages
                 'wp_all_export_plugin'
             ),
             esc_url($this->settingsUrl()),
-            esc_url(self::PORTAL_URL)
+            esc_url($this->storeLink(self::PORTAL_URL, 'license_gate_portal'))
         );
     }
 

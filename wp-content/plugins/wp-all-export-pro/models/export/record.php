@@ -34,11 +34,32 @@ class PMXE_Export_Record extends PMXE_Model_Record {
             return;
         }
 
+        if (! \Wpae\App\Service\PhpGate::isAllowed() && \Wpae\App\Service\PhpGate::optionsCallPhp($this->options)) {
+            $this->stopWithPhpBlocked($post_id);
+            return;
+        }
+
         $wpml_switched = false;
+
+        if ($post_id === false) {
+            if ((int) $this->exported === 0) {
+                \Wpae\Telemetry\Telemetry::start($this, $cron ? 'cron' : 'manual');
+            }
+            \Wpae\Telemetry\Telemetry::watch($this);
+        }
 
         try {
             $result = $this->run($logger, $cron, $post_id, $wpml_switched);
+        } catch (WpaePhpBlockedException $e) {
+            if ($post_id === false) {
+                \Wpae\Telemetry\Telemetry::failed($this, $e);
+            }
+            $this->stopWithPhpBlocked($post_id);
+            return;
         } catch (WpaeMethodNotFoundException | WpaeInvalidStringException | WpaeTooMuchRecursionException $e) {
+            if ($post_id === false) {
+                \Wpae\Telemetry\Telemetry::failed($this, $e);
+            }
             $this->set(array(
                 'processing' => 0,
                 'triggered' => 0,
@@ -56,11 +77,58 @@ class PMXE_Export_Record extends PMXE_Model_Record {
             }
 
             throw new \Wpae\App\Service\ExportTemplateException($message, 0, $e);
+        } catch (\Throwable $e) {
+            if ($post_id === false) {
+                \Wpae\Telemetry\Telemetry::failed($this, $e);
+            }
+
+            if ($e instanceof \Wpae\App\Service\Addons\AddonNotFoundException) {
+                throw $e;
+            }
+
+            $this->set(array(
+                'processing' => 0,
+                'triggered' => 0,
+                'canceled' => 0
+            ))->update();
+
+            /* translators: 1: export ID, 2: the error message, 3: file name, 4: line number */
+            $message = sprintf(__('Export #%1$s stopped: %2$s (%3$s, line %4$d)', 'wp_all_export_plugin'), $this->id, $e->getMessage(), basename($e->getFile()), $e->getLine());
+            error_log('WP All Export: ' . $message);
+
+            if ($post_id !== false) {
+                return;
+            }
+
+            throw new \Wpae\App\Service\ExportTemplateException(esc_html($message), 0, $e);
         } finally {
+            \Wpae\Telemetry\Telemetry::unwatch();
             \Wpae\WordPress\WpmlLanguage::restore($wpml_switched);
         }
 
         return $result;
+    }
+
+    /**
+     * @throws \Wpae\App\Service\ExportTemplateException Unless this is a Real-Time Export run.
+     */
+    private function stopWithPhpBlocked($post_id) {
+        $this->set(array(
+            'processing' => 0,
+            'triggered' => 0,
+            'canceled' => 0
+        ))->update();
+
+        /* translators: 1: export ID, 2: why the export stopped */
+        $message = sprintf(__('Export #%1$s stopped: %2$s', 'wp_all_export_plugin'), $this->id, \Wpae\App\Service\PhpGate::blockedMessage());
+
+        // Real-Time Export runs inside the request that saved the record; it must not fail that request.
+        if ($post_id !== false) {
+            error_log('WP All Export: ' . $message);
+            return;
+        }
+
+        throw new \Wpae\App\Service\ExportTemplateException(esc_html($message));
     }
 
     private function run($logger, $cron, $post_id, &$wpml_switched) {
@@ -122,6 +190,8 @@ class PMXE_Export_Record extends PMXE_Model_Record {
 
         if ('advanced' == $this->options['export_type'])
         {
+            \Wpae\App\Service\PhpGate::requireAllowed();
+
             // [ Update where clause]
             $filters->parse();
 
@@ -138,7 +208,7 @@ class PMXE_Export_Record extends PMXE_Model_Record {
                 }
 
                 add_action('pre_user_query', 'wp_all_export_pre_user_query', 10, 1);
-                $exportQuery = eval('return new WP_User_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . $this->exported . ', \'number\' => ' . $this->options['records_per_iteration'] . '));');
+                $exportQuery = eval('return new WP_User_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . (int) $this->exported . ', \'number\' => ' . (int) $this->options['records_per_iteration'] . '));');
                 remove_action('pre_user_query', 'wp_all_export_pre_user_query');
 
 
@@ -197,7 +267,7 @@ class PMXE_Export_Record extends PMXE_Model_Record {
             elseif (XmlExportEngine::$is_comment_export || XmlExportEngine::$is_woo_review_export )
             {
                 add_action('comments_clauses', 'wp_all_export_comments_clauses', 10, 1);
-                $exportQuery = eval('return new WP_Comment_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . $this->exported . ', \'number\' => ' . $this->options['records_per_iteration'] . '));');
+                $exportQuery = eval('return new WP_Comment_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . (int) $this->exported . ', \'number\' => ' . (int) $this->options['records_per_iteration'] . '));');
                 remove_action('comments_clauses', 'wp_all_export_comments_clauses');
             }
             else
@@ -211,7 +281,7 @@ class PMXE_Export_Record extends PMXE_Model_Record {
                 if ($post_id) {
                     $exportQuery = eval('return new WP_Query(array(' . $this->options['wp_query'] . ', \'p\' => ' . (int) $post_id . ', \'posts_per_page\' => 1));');
                 } else {
-                    $exportQuery = eval('return new WP_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . $this->exported . ', \'posts_per_page\' => ' . $this->options['records_per_iteration'] . '));');
+                    $exportQuery = eval('return new WP_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . (int) $this->exported . ', \'posts_per_page\' => ' . (int) $this->options['records_per_iteration'] . '));');
                 }
                 remove_filter('posts_join', 'wp_all_export_posts_join');
                 remove_filter('posts_where', 'wp_all_export_posts_where');
@@ -432,6 +502,17 @@ class PMXE_Export_Record extends PMXE_Model_Record {
 
         $errors = new WP_Error();
         $engine = new XmlExportEngine($this->options, $errors);
+
+        // Real-Time Export runs inside the order completion or post save that triggered it, which must not fatal.
+        if ($post_id && ($missing = XmlExportEngine::missing_woocommerce_exporter($this->options))) {
+            $this->set(array(
+                'processing' => 0,
+                'triggered' => 0,
+                'canceled' => 0,
+            ))->update();
+            error_log(sprintf('WP All Export: Real-Time Export #%1$d skipped record %2$d because the WooCommerce %3$s Export Add-On is not active.', $this->id, $post_id, ucfirst($missing)));
+            return;
+        }
 
         $file_path = false;
 
@@ -689,6 +770,10 @@ class PMXE_Export_Record extends PMXE_Model_Record {
             'last_activity' => date('Y-m-d H:i:s'),
             'processing' => 0
         ))->save();
+
+        if ($post_id !== false) {
+            \Wpae\Telemetry\Telemetry::realTimeRecords($postCount);
+        }
 
         if ( empty($foundPosts)) {
             $this->set(array(
@@ -1142,7 +1227,26 @@ class PMXE_Export_Record extends PMXE_Model_Record {
 
         if ( @file_exists($file_for_remote_access)) @unlink($file_for_remote_access);
 
-        return parent::delete();
+        $id = $this->id;
+        $result = parent::delete();
+        \Wpae\App\Service\RealTimeExports::forget($id);
+
+        return $result;
+    }
+
+    public function insert() {
+        parent::insert();
+        \Wpae\App\Service\RealTimeExports::sync($this);
+        \Wpae\Telemetry\Telemetry::created($this, defined('WP_CLI') && WP_CLI ? 'cli' : 'wizard');
+
+        return $this;
+    }
+
+    public function update() {
+        parent::update();
+        \Wpae\App\Service\RealTimeExports::sync($this);
+
+        return $this;
     }
 
     private function hposEnabled() {

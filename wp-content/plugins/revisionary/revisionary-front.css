@@ -59,20 +59,21 @@
     cursor: pointer;
     display: inline-flex;
     box-sizing: border-box;
-    height: 32px;
+    min-height: 32px;
     justify-content: center;
     line-height: 1;
     margin: 0;
-    padding: 4px 6px;
+    padding: 4px;
     vertical-align: middle;
     width: 32px;
 }
 
-.rvy-preview-actions-toggle > svg {
+.rvy-preview-actions-toggle svg {
     display: block;
     fill: currentColor;
-    height: 20px;
-    width: 20px;
+    height: 16px;
+    pointer-events: none;
+    width: 16px;
 }
 
 .rvy-preview-actions-toggle:hover,

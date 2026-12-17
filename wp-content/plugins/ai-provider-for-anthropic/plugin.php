@@ -4,9 +4,9 @@
  * Plugin Name:       AI Provider for Anthropic
  * Plugin URI:        https://github.com/WordPress/ai-provider-for-anthropic
  * Description:       AI Provider for Anthropic for the WordPress AI Client.
- * Requires at least: 6.9
+ * Requires at least: 7.0
  * Requires PHP:      7.4
- * Version:           1.0.5
+ * Version:           1.0.6
  * Author:            WordPress AI Team
  * Author URI:        https://make.wordpress.org/ai/
  * License:           GPL-2.0-or-later

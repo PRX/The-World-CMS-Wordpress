@@ -184,7 +184,11 @@ abstract class FilteringBase implements FilteringInterface
         $q = "";
         switch ($rule->condition) {
             case 'equals':
-                if ( in_array($rule->element, array('post_date', 'comment_date', 'user_registered', 'user_role')) )
+                if ( $rule->element == 'user_role' )
+                {
+                    $q = "LIKE '%\"". $value ."\"%'";
+                }
+                elseif ( in_array($rule->element, array('post_date', 'comment_date', 'user_registered')) )
                 {
                     $q = "LIKE '%". $value ."%'";
                 }
@@ -194,7 +198,11 @@ abstract class FilteringBase implements FilteringInterface
                 }
                 break;
             case 'not_equals':
-                if ( in_array($rule->element, array('post_date', 'comment_date', 'user_registered', 'user_role')) )
+                if ( $rule->element == 'user_role' )
+                {
+                    $q = "NOT LIKE '%\"". $value ."\"%'";
+                }
+                elseif ( in_array($rule->element, array('post_date', 'comment_date', 'user_registered')) )
                 {
                     $q = "NOT LIKE '%". $value ."%'";
                 }
@@ -265,6 +273,8 @@ abstract class FilteringBase implements FilteringInterface
 
             if ( ! empty($match[1]) and function_exists($match[1]) )
             {
+                \Wpae\App\Service\PhpGate::requireAllowed();
+
                 // parse function arguments
                 if ( ! empty($match[2]) )
                 {
@@ -310,7 +320,7 @@ abstract class FilteringBase implements FilteringInterface
         $export = new \PMXE_Export_Record();
         $export->getById($this->exportId);
 
-	    if(!empty($export)) {
+	    if(!$export->isEmpty()) {
 
             //If re-run, this export will only include records that have not been previously exported.
             if ($this->isExportNewStuff()) {

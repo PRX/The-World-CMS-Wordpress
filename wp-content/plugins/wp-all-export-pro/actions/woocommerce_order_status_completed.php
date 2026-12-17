@@ -9,9 +9,7 @@ function pmxe_woocommerce_order_status_completed($order_id) {
     }
 
 
-    $list = new PMXE_Export_List();
-
-    $exportList = $list->setColumns($list->getTable() . '.*')->getBy();
+    $exportList = \Wpae\App\Service\RealTimeExports::running();
 
     foreach ($exportList as $export) {
         if (isset($export['options']['enable_real_time_exports']) && $export['options']['enable_real_time_exports'] && $export['options']['enable_real_time_exports_running']) {

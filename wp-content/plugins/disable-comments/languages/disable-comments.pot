@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-3.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Disable Comments 2.9.2\n"
+"Project-Id-Version: Disable Comments 2.9.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disable-comments\n"
-"POT-Creation-Date: 2026-11-19 12:33:08+00:00\n"
+"POT-Creation-Date: 2026-12-09 12:05:37+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -67,36 +67,36 @@ msgid ""
 "rel=\"noopener noreferrer\">Privacy Policy</a>"
 msgstr ""
 
-#: disable-comments.php:351
+#: disable-comments.php:353
 #. translators: %s: WordPress version no.
 msgid "Disable Comments requires WordPress version %s or greater."
 msgstr ""
 
-#: disable-comments.php:1420
+#: disable-comments.php:1422
 msgid "Comment form submissions"
 msgstr ""
 
-#: disable-comments.php:1421
+#: disable-comments.php:1423
 msgid "Trackbacks"
 msgstr ""
 
-#: disable-comments.php:1422
+#: disable-comments.php:1424
 msgid "REST API comment requests"
 msgstr ""
 
-#: disable-comments.php:1523 disable-comments.php:3068
-#: disable-comments.php:3329 disable-comments.php:3808
-#: disable-comments.php:4267 disable-comments.php:4297
-#: disable-comments.php:5571 disable-comments.php:5592
+#: disable-comments.php:1525 disable-comments.php:3427
+#: disable-comments.php:3688 disable-comments.php:4198
+#: disable-comments.php:4657 disable-comments.php:4687
+#: disable-comments.php:6023 disable-comments.php:6044
 #: includes/class-xspeed-tips.php:261 includes/class-xspeed-tips.php:376
 msgid "Invalid request."
 msgstr ""
 
-#: disable-comments.php:1527 disable-comments.php:3072
-#: disable-comments.php:3333 disable-comments.php:3817
-#: disable-comments.php:3820 disable-comments.php:4278
-#: disable-comments.php:4305 disable-comments.php:5577
-#: disable-comments.php:5598 includes/class-xspeed-tips.php:265
+#: disable-comments.php:1529 disable-comments.php:3431
+#: disable-comments.php:3692 disable-comments.php:4207
+#: disable-comments.php:4210 disable-comments.php:4668
+#: disable-comments.php:4695 disable-comments.php:6029
+#: disable-comments.php:6050 includes/class-xspeed-tips.php:265
 #: includes/class-xspeed-tips.php:380
 msgid "Insufficient permissions."
 msgstr ""
@@ -105,32 +105,55 @@ msgstr ""
 msgid "Disable Comments"
 msgstr ""
 
-#: disable-comments.php:2059 disable-comments.php:2096
+#: disable-comments.php:2108 disable-comments.php:2145
 msgid "Sorry, this kind of comment is no longer being accepted on this item."
 msgstr ""
 
-#: disable-comments.php:2060
+#: disable-comments.php:2109
 msgid "Comment Type Closed"
 msgstr ""
 
-#: disable-comments.php:2247
-msgid "Notes - WordPress 6.9+ (note)"
+#: disable-comments.php:2274
+msgid "Sorry, trackbacks and pingbacks are closed for this item."
 msgstr ""
 
-#: disable-comments.php:2254 disable-comments.php:2930
+#: disable-comments.php:2275 disable-comments.php:2315
+msgid "Sorry, comments are closed for this item."
+msgstr ""
+
+#: disable-comments.php:2427
+#. translators: %s: plugin folder or file name.
+msgid "plugin: %s"
+msgstr ""
+
+#: disable-comments.php:2429
+#. translators: %s: must-use plugin file name.
+msgid "mu-plugin: %s"
+msgstr ""
+
+#: disable-comments.php:2431
+#. translators: %s: theme folder name.
+msgid "theme: %s"
+msgstr ""
+
+#: disable-comments.php:2602
+msgid "Notes and their reactions - WordPress 6.9+ (note, reaction)"
+msgstr ""
+
+#: disable-comments.php:2609 disable-comments.php:3289
 msgid "Product reviews - WooCommerce (review)"
 msgstr ""
 
-#: disable-comments.php:2362 disable-comments.php:2718
-#: disable-comments.php:2726
+#: disable-comments.php:2717 disable-comments.php:3073
+#: disable-comments.php:3081
 msgid "Comments are closed."
 msgstr ""
 
-#: disable-comments.php:2540
+#: disable-comments.php:2895
 msgid "Comments are disabled."
 msgstr ""
 
-#: disable-comments.php:2674
+#: disable-comments.php:3029
 #. translators: %s: disabled post types.
 msgid ""
 "Note: The <em>Disable Comments</em> plugin is currently active, and "
@@ -138,11 +161,11 @@ msgid ""
 "not be applicable for those post types."
 msgstr ""
 
-#: disable-comments.php:2674
+#: disable-comments.php:3029
 msgid ", "
 msgstr ""
 
-#: disable-comments.php:2707
+#: disable-comments.php:3062
 #. translators: %s: URL to Disabled Comment settings page.
 msgid ""
 "The <strong>Disable Comments</strong> plugin is active, but isn't "
@@ -150,76 +173,95 @@ msgid ""
 "page</a> to choose which post types to disable comments on."
 msgstr ""
 
-#: disable-comments.php:2842 views/partials/_disable.php:7
+#: disable-comments.php:3201 views/partials/_disable.php:7
 msgid "Settings"
 msgstr ""
 
-#: disable-comments.php:2843
+#: disable-comments.php:3202
 msgid "Tools"
 msgstr ""
 
-#: disable-comments.php:2860 views/partials/_delete.php:14
+#: disable-comments.php:3219 views/partials/_delete.php:14
 #: views/partials/_delete.php:258
 msgid "Delete Comments"
 msgstr ""
 
-#: disable-comments.php:2926
+#: disable-comments.php:3285
 msgid "Default (no type)"
 msgstr ""
 
-#: disable-comments.php:2957 disable-comments.php:6028
+#: disable-comments.php:3316 disable-comments.php:6480
 msgid "Logged out users"
 msgstr ""
 
-#: disable-comments.php:2981
+#: disable-comments.php:3340
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: disable-comments.php:3300
+#: disable-comments.php:3659
 #. translators: %s: number of comments deleted.
 msgid "Disable Comments just cleared %s comment for you."
 msgid_plural "Disable Comments just cleared %s comments for you."
 msgstr[0] ""
 msgstr[1] ""
 
-#: disable-comments.php:3304
+#: disable-comments.php:3663
 msgid "If it saved you some time, a quick review helps other people find it."
 msgstr ""
 
-#: disable-comments.php:3312
+#: disable-comments.php:3671
 msgid "Leave a review"
 msgstr ""
 
-#: disable-comments.php:3315
+#: disable-comments.php:3674
 msgid "No thanks, don't ask again"
 msgstr ""
 
-#: disable-comments.php:3504
+#: disable-comments.php:3869
 #. translators: %s: error message from the HTTP request.
 msgid ""
 "Could not load the front end to check it (%s). Some hosts block a site from "
 "requesting its own pages; that is not a problem with your theme."
 msgstr ""
 
-#: disable-comments.php:3517
+#: disable-comments.php:3882
 #. translators: %d: HTTP status code.
 msgid "The front end returned HTTP %d, so there was nothing to check."
 msgstr ""
 
-#: disable-comments.php:3603
+#: disable-comments.php:3970
 msgid ""
 "The page loaded, but this plugin could not report from inside it. That "
 "usually means a page cache served an older copy. Try again, or clear your "
 "cache first."
 msgstr ""
 
-#: disable-comments.php:3610
+#: disable-comments.php:3977
 msgid ""
 "Comments are off on this page and your theme is respecting that. Nothing to "
 "fix."
 msgstr ""
 
-#: disable-comments.php:3622
+#: disable-comments.php:3992
+#. translators: %s: comma-separated list of callbacks, e.g.
+#. "My_Forum::open_comments (plugin: my-forum)".
+msgid ""
+"Your settings close comments on this page, but other code reopens them "
+"after this plugin runs: %s. Visitors can see the comment form, but Disable "
+"Comments refuses anything submitted through it. Deactivate or reconfigure "
+"that code, or, if it should reopen comments here, let it through with the "
+"disable_comments_allow_submission filter."
+msgstr ""
+
+#: disable-comments.php:3996
+msgid ""
+"Your settings close comments on this page, but other code reopens them "
+"after this plugin runs. Visitors can see the comment form, but Disable "
+"Comments refuses anything submitted through it. Look for a plugin or theme "
+"that filters comments_open or pings_open."
+msgstr ""
+
+#: disable-comments.php:4009
 msgid ""
 "Comments are off on this page, but you have chosen to keep existing "
 "comments (or certain comment types) visible — so the comment area is still "
@@ -227,13 +269,13 @@ msgid ""
 "Comments\" and \"Enable Certain Comment Types\" in the settings."
 msgstr ""
 
-#: disable-comments.php:3629
+#: disable-comments.php:4016
 msgid ""
 "Comments are still open on this page, so there is nothing for the theme to "
 "hide yet. Check the settings above before reading anything into this."
 msgstr ""
 
-#: disable-comments.php:3639
+#: disable-comments.php:4026
 #. translators: 1: theme name, 2: template file path.
 msgid ""
 "%1$s never calls comments_template(), so this plugin has no way to replace "
@@ -241,14 +283,14 @@ msgid ""
 "Look in %2$s, or in the single-post template that draws the comment area."
 msgstr ""
 
-#: disable-comments.php:3651
+#: disable-comments.php:4038
 #. translators: 1: theme name, 2: resolved template path.
 msgid ""
 "%1$s calls comments_template(), but something is overriding the empty "
 "template this plugin substitutes. The template actually rendered was %2$s."
 msgstr ""
 
-#: disable-comments.php:3662
+#: disable-comments.php:4049
 #. translators: %s: theme name.
 msgid ""
 "This plugin replaced the comments template successfully, but comment markup "
@@ -256,21 +298,21 @@ msgid ""
 "comments_template(). That part has to be removed in the theme."
 msgstr ""
 
-#: disable-comments.php:3827
+#: disable-comments.php:4217
 msgid ""
 "There is no published content with comments disabled to check yet. Disable "
 "comments on a post type that has published content, then run this again."
 msgstr ""
 
-#: disable-comments.php:3993
+#: disable-comments.php:4383
 msgid "That file is not valid JSON."
 msgstr ""
 
-#: disable-comments.php:3997
+#: disable-comments.php:4387
 msgid "That file does not contain Disable Comments settings."
 msgstr ""
 
-#: disable-comments.php:4007
+#: disable-comments.php:4397
 #. translators: 1: schema version in the file, 2: schema version this plugin
 #. understands.
 msgid ""
@@ -278,183 +320,203 @@ msgid ""
 "this site understands %2$d). Update the plugin first."
 msgstr ""
 
-#: disable-comments.php:4031
+#: disable-comments.php:4421
 msgid "That file contains no settings this version recognises."
 msgstr ""
 
-#: disable-comments.php:4382
+#: disable-comments.php:4776
+msgid "Settings saved. Usage data sharing is on."
+msgstr ""
+
+#: disable-comments.php:4777
+msgid "Settings saved. Usage data sharing is off."
+msgstr ""
+
+#: disable-comments.php:4783
 msgid "Saved"
 msgstr ""
 
-#: disable-comments.php:4752
+#: disable-comments.php:5204
 msgid "All comments"
 msgstr ""
 
-#: disable-comments.php:4806
+#: disable-comments.php:5258
 msgid "Spam comments"
 msgstr ""
 
-#: disable-comments.php:4991
+#: disable-comments.php:5443
 msgid "Anonymous"
 msgstr ""
 
-#: disable-comments.php:5767
+#: disable-comments.php:6219
 msgid "All spam comments have been deleted."
 msgstr ""
 
-#: disable-comments.php:5768
+#: disable-comments.php:6220
 msgid "All comments have been deleted"
 msgstr ""
 
-#: disable-comments.php:6106
+#: disable-comments.php:6558
 msgid "Comments are disabled site-wide for all content types"
 msgstr ""
 
-#: disable-comments.php:6107
+#: disable-comments.php:6559
 msgid "Comments are disabled only for blog posts"
 msgstr ""
 
-#: disable-comments.php:6108
+#: disable-comments.php:6560
 msgid "Comments are disabled only for pages"
 msgstr ""
 
-#: disable-comments.php:6109
+#: disable-comments.php:6561
 msgid "Comments are disabled for both posts and pages"
 msgstr ""
 
-#: disable-comments.php:6110
+#: disable-comments.php:6562
 msgid "Comments are disabled for multiple specific content types"
 msgstr ""
 
-#: disable-comments.php:6111
+#: disable-comments.php:6563
 msgid "Comments are enabled everywhere"
 msgstr ""
 
-#: disable-comments.php:6115
+#: disable-comments.php:6567
 #. translators: %s: disabled post types.
 msgid "Comments are disabled for: %s"
 msgstr ""
 
-#: disable-comments.php:6128
+#: disable-comments.php:6580
 #. translators: %s: sentence describing the global and post-type settings.
 msgid "%s. Conditional rules then close or reopen comments on individual posts"
 msgstr ""
 
-#: disable-comments.php:6135 disable-comments.php:6170
-#: disable-comments.php:6174 disable-comments.php:6190
-#: disable-comments.php:6205
+#: disable-comments.php:6597
+#. translators: %s: sentence describing the comment settings.
+msgid ""
+"%s, but other code can reopen them (see Overridden By). Submissions to "
+"closed posts are still refused"
+msgstr ""
+
+#: disable-comments.php:6604 disable-comments.php:6646
+#: disable-comments.php:6650 disable-comments.php:6666
+#: disable-comments.php:6681
 msgid "Enabled"
 msgstr ""
 
-#: disable-comments.php:6136 disable-comments.php:6170
-#: disable-comments.php:6174 disable-comments.php:6190
-#: disable-comments.php:6206
+#: disable-comments.php:6605 disable-comments.php:6646
+#: disable-comments.php:6650 disable-comments.php:6666
+#: disable-comments.php:6682
 msgid "Disabled"
 msgstr ""
 
-#: disable-comments.php:6137
+#: disable-comments.php:6606
 msgid "Not applicable"
 msgstr ""
 
-#: disable-comments.php:6143
+#: disable-comments.php:6612
 msgid "Comment Status"
 msgstr ""
 
-#: disable-comments.php:6147
-msgid "Plugin Configured"
+#: disable-comments.php:6616
+msgid "Overridden By"
 msgstr ""
 
-#: disable-comments.php:6148 disable-comments.php:6156
-#: disable-comments.php:6178 disable-comments.php:6182
-msgid "Yes"
-msgstr ""
-
-#: disable-comments.php:6148 disable-comments.php:6156
-#: disable-comments.php:6178 disable-comments.php:6182
-msgid "No"
-msgstr ""
-
-#: disable-comments.php:6151
-msgid "Total Comments"
-msgstr ""
-
-#: disable-comments.php:6155
-msgid "Global Disable Active"
-msgstr ""
-
-#: disable-comments.php:6159
-msgid "Disabled Post Types Count"
-msgstr ""
-
-#: disable-comments.php:6163
-msgid "Disabled Post Types"
-msgstr ""
-
-#: disable-comments.php:6166 disable-comments.php:6196
+#: disable-comments.php:6619 disable-comments.php:6642
+#: disable-comments.php:6672
 msgid "None"
 msgstr ""
 
-#: disable-comments.php:6169
+#: disable-comments.php:6623
+msgid "Plugin Configured"
+msgstr ""
+
+#: disable-comments.php:6624 disable-comments.php:6632
+#: disable-comments.php:6654 disable-comments.php:6658
+msgid "Yes"
+msgstr ""
+
+#: disable-comments.php:6624 disable-comments.php:6632
+#: disable-comments.php:6654 disable-comments.php:6658
+msgid "No"
+msgstr ""
+
+#: disable-comments.php:6627
+msgid "Total Comments"
+msgstr ""
+
+#: disable-comments.php:6631
+msgid "Global Disable Active"
+msgstr ""
+
+#: disable-comments.php:6635
+msgid "Disabled Post Types Count"
+msgstr ""
+
+#: disable-comments.php:6639
+msgid "Disabled Post Types"
+msgstr ""
+
+#: disable-comments.php:6645
 msgid "XML-RPC Comments"
 msgstr ""
 
-#: disable-comments.php:6173
+#: disable-comments.php:6649
 msgid "REST API Comments"
 msgstr ""
 
-#: disable-comments.php:6177 views/partials/_disable.php:194
+#: disable-comments.php:6653 views/partials/_disable.php:194
 msgid "Show Existing Comments"
 msgstr ""
 
-#: disable-comments.php:6181
+#: disable-comments.php:6657
 msgid "Network Active"
 msgstr ""
 
-#: disable-comments.php:6185
+#: disable-comments.php:6661
 msgid "Site-wide Settings"
 msgstr ""
 
-#: disable-comments.php:6189
+#: disable-comments.php:6665
 msgid "Role-based Exclusions"
 msgstr ""
 
-#: disable-comments.php:6193
+#: disable-comments.php:6669
 msgid "Excluded Roles"
 msgstr ""
 
-#: disable-comments.php:6203 views/partials/_settings.php:59
+#: disable-comments.php:6679 views/partials/_settings.php:59
 msgid "Conditional Rules"
 msgstr ""
 
-#: disable-comments.php:6209
+#: disable-comments.php:6685
 msgid "Conditional Rules Configured"
 msgstr ""
 
-#: disable-comments.php:6213
+#: disable-comments.php:6689
 msgid "Auto-close Comments After"
 msgstr ""
 
-#: disable-comments.php:6217
+#: disable-comments.php:6693
 #. translators: %s: number of days.
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: disable-comments.php:6220
+#: disable-comments.php:6696
 msgid "No age limit"
 msgstr ""
 
-#: disable-comments.php:6231
+#: disable-comments.php:6707
 msgid "Counting Blocked Attempts Since"
 msgstr ""
 
-#: disable-comments.php:6238
+#: disable-comments.php:6714
 #. translators: %s: name of the blocked request type.
 msgid "Blocked: %s"
 msgstr ""
 
-#: disable-comments.php:6247
+#: disable-comments.php:6723
 msgid "Complete overview of comment disable settings and configuration."
 msgstr ""
 
@@ -775,71 +837,84 @@ msgstr ""
 msgid "The Disable Comments plugin is not available on this site."
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:392
+#: includes/class-plugin-usage-tracker.php:441
 msgid ""
 "We can't detect any plugin information. This is most probably because you "
 "have not included the code in the plugin main file."
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:673
+#: includes/class-plugin-usage-tracker.php:733
+msgid "Your preference has been saved. Usage data sharing is off."
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:738
+#. translators: %s: link to the Disable Comments Settings tab.
+msgid "You can change this any time under %s."
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:739 views/settings.php:68
+msgid "Disable Comments Settings"
+msgstr ""
+
+#: includes/class-plugin-usage-tracker.php:756
 msgid "What we collect."
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:674
+#: includes/class-plugin-usage-tracker.php:757
 msgid "Sure, I'd like to help"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:675
+#: includes/class-plugin-usage-tracker.php:758
 msgid "No Thanks."
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:776
+#: includes/class-plugin-usage-tracker.php:862
 msgid "Sorry to see you go"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:777
+#: includes/class-plugin-usage-tracker.php:863
 msgid ""
 "Before you deactivate the plugin, would you quickly give us your reason for "
 "doing so?"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:780
+#: includes/class-plugin-usage-tracker.php:866
 msgid "I no longer need the plugin"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:782
+#: includes/class-plugin-usage-tracker.php:868
 msgid "I found a better plugin"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:783
+#: includes/class-plugin-usage-tracker.php:869
 msgid "Please share which plugin"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:785
+#: includes/class-plugin-usage-tracker.php:871
 msgid "I couldn't get the plugin to work"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:786
+#: includes/class-plugin-usage-tracker.php:872
 msgid "It's a temporary deactivation"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:788
+#: includes/class-plugin-usage-tracker.php:874
 msgid "Other"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:789
+#: includes/class-plugin-usage-tracker.php:875
 msgid "Please share the reason"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:868
+#: includes/class-plugin-usage-tracker.php:954
 msgid "Submitting form"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:927
+#: includes/class-plugin-usage-tracker.php:1013
 msgid "Submit and Deactivate"
 msgstr ""
 
-#: includes/class-plugin-usage-tracker.php:927
+#: includes/class-plugin-usage-tracker.php:1013
 msgid "Just Deactivate"
 msgstr ""
 
@@ -1157,7 +1232,7 @@ msgstr ""
 #: views/partials/_disable.php:227 views/partials/_disable.php:293
 #: views/partials/_disable.php:397 views/partials/_disable.php:458
 #: views/partials/_disable.php:547 views/partials/_disable.php:563
-#: views/partials/_settings.php:78
+#: views/partials/_settings.php:78 views/partials/_settings.php:396
 msgid "On"
 msgstr ""
 
@@ -1165,7 +1240,7 @@ msgstr ""
 #: views/partials/_disable.php:228 views/partials/_disable.php:294
 #: views/partials/_disable.php:398 views/partials/_disable.php:459
 #: views/partials/_disable.php:548 views/partials/_disable.php:564
-#: views/partials/_settings.php:79
+#: views/partials/_settings.php:79 views/partials/_settings.php:397
 msgid "Off"
 msgstr ""
 
@@ -1405,11 +1480,11 @@ msgid ""
 "via XML-RPC or REST API specifications."
 msgstr ""
 
-#: views/partials/_disable.php:588 views/partials/_settings.php:376
+#: views/partials/_disable.php:588 views/partials/_settings.php:433
 msgid "Save all disable comments settings"
 msgstr ""
 
-#: views/partials/_disable.php:589 views/partials/_settings.php:377
+#: views/partials/_disable.php:589 views/partials/_settings.php:434
 msgid "Save Changes"
 msgstr ""
 
@@ -1584,6 +1659,45 @@ msgstr ""
 msgid "Check my theme"
 msgstr ""
 
+#: views/partials/_settings.php:378
+msgid "Usage Data Sharing"
+msgstr ""
+
+#: views/partials/_settings.php:381
+msgid ""
+"Whether this site shares usage data with WPDeveloper. This shows the choice "
+"saved from the opt-in notice, and you can change it here at any time."
+msgstr ""
+
+#: views/partials/_settings.php:399
+msgid "Share usage data with WPDeveloper"
+msgstr ""
+
+#: views/partials/_settings.php:406
+msgid "Saved setting: On. Usage data is being shared."
+msgstr ""
+
+#: views/partials/_settings.php:407
+msgid "Saved setting: Off. No usage data is sent."
+msgstr ""
+
+#: views/partials/_settings.php:415
+#. translators: 1: service host name, 2: privacy policy link.
+msgid ""
+"When this is on, the plugin sends a report to WPInsight (%1$s), "
+"WPDeveloper's usage-analytics service, once when you turn it on and then "
+"about once a day, and again when the plugin is deactivated. When it is off, "
+"nothing is sent. %2$s"
+msgstr ""
+
+#: views/partials/_settings.php:417
+msgid "Privacy Policy"
+msgstr ""
+
+#: views/partials/_settings.php:423
+msgid "What is sent"
+msgstr ""
+
 #: views/partials/_sidebar.php:8
 msgid "Read Our Tutorials"
 msgstr ""
@@ -1660,10 +1774,6 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: views/settings.php:68
-msgid "Disable Comments Settings"
-msgstr ""
-
 #. Plugin URI of the plugin/theme
 msgid "https://wordpress.org/plugins/disable-comments/"
 msgstr ""
@@ -1683,7 +1793,7 @@ msgstr ""
 msgid "https://wpdeveloper.com"
 msgstr ""
 
-#: disable-comments.php:2851
+#: disable-comments.php:3210
 msgctxt "settings menu title"
 msgid "Disable Comments"
 msgstr ""

@@ -173,9 +173,15 @@ class URE_Assign_Role {
                         value="Without role (<?php echo esc_attr( $users_quant );?>)" onclick="URE_No_Role_Users.move_dialog()">
 <?php
     if ( self::$counter===0 ) {
+        // A Pro add-on (User Role Auto-Expire) may render its own fields into this dialog,
+        // e.g. the expiration block for the granted role. Empty for the free version.
+        $pro_dialog_html = apply_filters( 'ure_no_role_dialog_html', '' );
 ?>
         <div id="move_from_no_role_dialog" class="ure-dialog">
-            <div id="move_from_no_role_content" style="padding: 10px;"></div>                
+            <div id="move_from_no_role_content" style="padding: 10px;"><?php
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $pro_dialog_html is produced by this plugin's own filter callback (Pro add-on), which escapes every dynamic value it outputs.
+                echo $pro_dialog_html;
+            ?></div>
         </div>
 <?php
         self::$counter++;

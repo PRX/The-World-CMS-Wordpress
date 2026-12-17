@@ -113,6 +113,14 @@ function pmxe_wp_ajax_wpae_preview(){
 		exit( json_encode(array('html' => ob_get_clean())) );
 	}
 
+	if ( ! \Wpae\App\Service\PhpGate::isAllowed() && \Wpae\App\Service\PhpGate::optionsCallPhp($exportOptions) ) {
+		?>
+		<div class="error"><p><?php echo esc_html(\Wpae\App\Service\PhpGate::blockedShortMessage()); ?></p></div>
+		<?php
+		\Wpae\WordPress\WpmlLanguage::restore($wpml_switched);
+		exit( json_encode(array('html' => ob_get_clean())) );
+	}
+
 	if ( 'advanced' == $exportOptions['export_type'] )
 	{
 		if ( XmlExportEngine::$is_user_export ) {
@@ -328,6 +336,8 @@ function pmxe_wp_ajax_wpae_preview(){
 				libxml_use_internal_errors(true);
 				try{
 					$xml = XmlCsvExport::export_xml(true);
+				} catch (WpaePhpBlockedException $e) {
+					pmxe_wpae_preview_exit_with_php_blocked($e, $wpml_switched);
 				} catch (WpaeMethodNotFoundException | WpaeInvalidStringException | WpaeTooMuchRecursionException $e) {
 					pmxe_wpae_preview_exit_with_snippet_error($e, $originalXmlTemplate, $wpml_switched);
 				}
@@ -350,7 +360,9 @@ function pmxe_wp_ajax_wpae_preview(){
 
                         try {
                             $xml = PMXE_XMLWriter::preprocess_xml( XmlExportEngine::$exportOptions['custom_xml_template_header'] ) . "\n" . $xml . "\n" . PMXE_XMLWriter::preprocess_xml( XmlExportEngine::$exportOptions['custom_xml_template_footer'] );
-                        } catch (WpaeMethodNotFoundException | WpaeInvalidStringException | WpaeTooMuchRecursionException $e) {
+                        } catch (WpaePhpBlockedException $e) {
+					pmxe_wpae_preview_exit_with_php_blocked($e, $wpml_switched);
+				} catch (WpaeMethodNotFoundException | WpaeInvalidStringException | WpaeTooMuchRecursionException $e) {
                             pmxe_wpae_preview_exit_with_snippet_error($e, $originalXmlTemplate, $wpml_switched);
                         }
 
@@ -518,6 +530,13 @@ function pmxe_wp_ajax_wpae_preview(){
 
 	\Wpae\WordPress\WpmlLanguage::restore($wpml_switched);
 	exit(json_encode(array('html' => ob_get_clean()))); die;
+}
+
+function pmxe_wpae_preview_exit_with_php_blocked(WpaePhpBlockedException $e, $wpml_switched)
+{
+	echo '<span class="error">' . esc_html($e->getMessage()) . '</span>';
+	\Wpae\WordPress\WpmlLanguage::restore($wpml_switched);
+	exit( json_encode(array('html' => ob_get_clean())) );
 }
 
 function pmxe_wpae_preview_exit_with_snippet_error(Exception $e, $originalXmlTemplate, $wpml_switched)

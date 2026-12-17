@@ -9,6 +9,10 @@ function pmxe_wp_ajax_wpae_send_to_codebox(){
 		exit( json_encode(array('html' => __('Permission denied.', 'wp_all_export_plugin'))) );
 	}
 
+	if ( ! \Wpae\App\Service\PhpGate::isAllowed() ) {
+		exit( json_encode(array('html' => \Wpae\App\Service\PhpGate::editorDisabledMessage())) );
+	}
+
 	// Check if 'codeboxaction' is set and handle accordingly
 	$codeboxAction = isset($_POST['codeboxaction']) ? wp_unslash($_POST['codeboxaction']) : '';
 

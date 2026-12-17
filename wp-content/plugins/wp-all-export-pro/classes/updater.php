@@ -11,7 +11,7 @@ if (!class_exists('PMXE_Updater')) {
 
         protected function productName()
         {
-            return isset($this->apiData['item_name']) && '' !== $this->apiData['item_name']
+            return ! $this->isMainPlugin() && isset($this->apiData['item_name']) && '' !== $this->apiData['item_name']
                 ? (string) $this->apiData['item_name']
                 : 'WP All Export Pro';
         }

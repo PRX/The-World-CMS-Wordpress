@@ -20,9 +20,9 @@ if ($update_previous->options['export_to'] == XmlExportEngine::EXPORT_TYPE_XML &
             <h2><?php esc_html_e('Confirm & Run', 'wp_all_export_plugin'); ?></h2>
         </div>
         <div class="wpallexport-links">
-            <a href="http://www.wpallimport.com/support/"
+            <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/support/', 'export_process')); ?>"
                target="_blank"><?php esc_html_e('Support', 'wp_all_export_plugin'); ?></a> | <a
-                href="http://www.wpallimport.com/documentation/"
+                href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/documentation/', 'export_process')); ?>"
                 target="_blank"><?php esc_html_e('Documentation', 'wp_all_export_plugin'); ?></a>
         </div>
 
@@ -49,7 +49,7 @@ if ($update_previous->options['export_to'] == XmlExportEngine::EXPORT_TYPE_XML &
             </div>
             <?php
 
-            if ( ( XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XMLExportEngine::get_addons_service()->isWooCommerceOrderAddonActive() ) && XmlExportWooCommerceOrder::$is_active && $update_previous->options['export_type'] == 'specific') {
+            if ( ( XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XMLExportEngine::get_addons_service()->isWooCommerceOrderAddonActive() ) && (XmlExportEngine::$woo_order_export && XmlExportWooCommerceOrder::$is_active) && $update_previous->options['export_type'] == 'specific') {
 
                 $exportList = new PMXE_Export_List();
                 foreach ($exportList->getBy('parent_id', $update_previous->id)->convertRecords() as $child_export) {
@@ -116,6 +116,28 @@ if ($update_previous->options['export_to'] == XmlExportEngine::EXPORT_TYPE_XML &
                     <div class="found_records terminated" style="background-position: 0 50% !important;">
                         <h3><?php esc_html_e('The export stopped because of an error in the custom XML template', 'wp_all_export_plugin'); ?></h3>
                         <h4 style="width: 78%; line-height: 25px;" class="wpae-template-error-message"></h4>
+                    </div>
+                </div>
+                <a style="position: absolute; top: 35%; right: 10px; display: block; padding-top: 1px;" class="button wpallexport-large-button" href="<?php echo esc_url(add_query_arg(array('page' => 'pmxe-admin-manage', 'id' => $update_previous->id, 'action' => 'template', '_wpnonce_template' => wp_create_nonce('template')), admin_url('admin.php'))); ?>"><?php esc_html_e('Edit Template', 'wp_all_export_plugin'); ?></a>
+            </div>
+        </span>
+        <span id="wpallexport-php-blocked" style="display: none;">
+            <div class="wpallexport-content-section" style="display:block; position: relative;">
+                <div class="wpallexport-notify-wrapper">
+                    <div class="found_records terminated" style="background-position: 0 50% !important;">
+                        <h3><?php esc_html_e('The export stopped because PHP functions are disabled on this site', 'wp_all_export_plugin'); ?></h3>
+                        <h4 style="width: 78%; line-height: 25px;" class="wpae-php-blocked-message"></h4>
+                    </div>
+                </div>
+                <a style="position: absolute; top: 35%; right: 10px; display: block; padding-top: 1px;" class="button wpallexport-large-button" href="<?php echo esc_url(add_query_arg(array('page' => 'pmxe-admin-manage', 'id' => $update_previous->id, 'action' => 'template', '_wpnonce_template' => wp_create_nonce('template')), admin_url('admin.php'))); ?>"><?php esc_html_e('Edit Template', 'wp_all_export_plugin'); ?></a>
+            </div>
+        </span>
+        <span id="wpallexport-run-error" style="display: none;">
+            <div class="wpallexport-content-section" style="display:block; position: relative;">
+                <div class="wpallexport-notify-wrapper">
+                    <div class="found_records terminated" style="background-position: 0 50% !important;">
+                        <h3><?php esc_html_e('The export stopped because of an error', 'wp_all_export_plugin'); ?></h3>
+                        <h4 style="width: 78%; line-height: 25px;" class="wpae-run-error-message"></h4>
                     </div>
                 </div>
                 <a style="position: absolute; top: 35%; right: 10px; display: block; padding-top: 1px;" class="button wpallexport-large-button" href="<?php echo esc_url(add_query_arg(array('page' => 'pmxe-admin-manage', 'id' => $update_previous->id, 'action' => 'template', '_wpnonce_template' => wp_create_nonce('template')), admin_url('admin.php'))); ?>"><?php esc_html_e('Edit Template', 'wp_all_export_plugin'); ?></a>
@@ -284,6 +306,26 @@ if ($update_previous->options['export_to'] == XmlExportEngine::EXPORT_TYPE_XML &
                             $('#process_notice').hide();
                             $('#wpallexport-template-error').find('.wpae-template-error-message').html(refusal.message);
                             $('#wpallexport-template-error').show();
+                            $('#status').text('<?php echo esc_js(__('Error', 'wp_all_export_plugin')); ?>');
+                            window.onbeforeunload = false;
+
+                            return;
+                        }
+
+                        if (refusal && refusal.code === 'wpae_php_blocked') {
+                            $('#process_notice').hide();
+                            $('#wpallexport-php-blocked').find('.wpae-php-blocked-message').html(refusal.message);
+                            $('#wpallexport-php-blocked').show();
+                            $('#status').text('<?php echo esc_js(__('Error', 'wp_all_export_plugin')); ?>');
+                            window.onbeforeunload = false;
+
+                            return;
+                        }
+
+                        if (refusal && refusal.code === 'wpae_run_error') {
+                            $('#process_notice').hide();
+                            $('#wpallexport-run-error').find('.wpae-run-error-message').html(refusal.message);
+                            $('#wpallexport-run-error').show();
                             $('#status').text('<?php echo esc_js(__('Error', 'wp_all_export_plugin')); ?>');
                             window.onbeforeunload = false;
 

@@ -62,10 +62,10 @@
                                                 <span class="loader" style="position: absolute;left: 55px;bottom: 58px;display:none;"></span>
                                             </span>
                                             <span class="activate-license-entry-group">
-                                                <input type="password" id="add-subscription-field"
+                                                <input type="password" id="add-subscription-field" autocomplete="new-password"
                                                        placeholder="<?php _e('Enter your license', 'wp_all_export_plugin'); ?>"/>
                                                 <span id="find-subscription-link"><a
-		                                                href="https://www.wpallimport.com/portal/automatic-scheduling/"
+		                                                href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/portal/automatic-scheduling/', 'src_Scheduling_SchedulingSubscribeUI')); ?>"
 		                                                target="_blank"><?php _e('Find your license', 'wp_all_export_plugin'); ?></a></span>
                                             </span>
                                         </span>

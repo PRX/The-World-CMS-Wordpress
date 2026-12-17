@@ -16,7 +16,7 @@ abstract class AdminNotice
     {
         ?>
         <div class="<?php echo esc_attr($this->getType());?>"><p>
-                <?php echo wp_kses_post($this->message); ?>
+                <?php echo wp_kses_post(class_exists('\Wpae\Telemetry\Telemetry') ? \Wpae\Telemetry\Telemetry::links($this->message, 'admin_notice') : $this->message); ?>
             </p></div>
         <?php
     }

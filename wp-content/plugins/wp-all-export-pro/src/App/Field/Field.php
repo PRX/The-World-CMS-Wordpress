@@ -64,6 +64,10 @@ abstract class Field
                     $functionSnippet = $function;
 
                     $function = str_replace(array('[', ']'), '', $function);
+                    if (strpos($function, '(') === false) {
+                        continue;
+                    }
+
                     $function = str_replace("('", "(\"", $function);
                     $function = str_replace("( '", "(\"", $function);
                     $function = str_replace("')", "\")", $function);
@@ -82,6 +86,7 @@ abstract class Field
                     $wpaeGoogleMerchantsFieldName = $this->getFieldName();
 
                     if (function_exists($functionName)) {
+                        \Wpae\App\Service\PhpGate::requireAllowed();
                         $functionValue = eval('return ' . $function . ';');
                     } else {
                         $functionValue = "";

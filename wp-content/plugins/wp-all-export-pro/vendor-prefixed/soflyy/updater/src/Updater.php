@@ -183,8 +183,9 @@ abstract class Updater
 
     /**
      * Extra parameters to append to the ping. Empty on purpose: the service
-     * discards anything outside php_version, rollout_bucket and
-     * active_schedules.
+     * records php_version, rollout_bucket, the active_schedules family and the
+     * identity parameters (install_id, environment, is_multisite), the last
+     * three of which identityParameters() already sends.
      *
      * @return array<string,mixed>
      */
@@ -326,8 +327,9 @@ abstract class Updater
         }
 
         $this->stampCall();
+        $this->forgetSignatureRecords();
 
-        $fetched = $this->client->fetch([], $this->additionalRequestParameters() + $this->diagnosticParameters());
+        $fetched = $this->client->fetch([], $this->additionalRequestParameters() + $this->identityParameters() + $this->diagnosticParameters());
 
         if (is_object($fetched)) {
             $this->cache->put($this->cacheKey, $this->withVersionStamp($fetched));
@@ -343,16 +345,26 @@ abstract class Updater
     }
 
     /**
-     * An unstamped record, written by an earlier build, is trusted as before.
+     * An unstamped record, written by an earlier build, is trusted while it
+     * still offers a newer build; one that cannot would hide any release
+     * published since for the rest of its TTL.
      *
      * @param  object  $cached
      * @return bool
      */
     private function cachedAtThisVersion($cached)
     {
-        return ! is_object($cached)
-            || ! isset($cached->{self::CACHED_VERSION_KEY})
-            || (string) $cached->{self::CACHED_VERSION_KEY} === $this->version;
+        if (! is_object($cached)) {
+            return true;
+        }
+
+        if (isset($cached->{self::CACHED_VERSION_KEY})) {
+            return (string) $cached->{self::CACHED_VERSION_KEY} === $this->version;
+        }
+
+        return ! isset($cached->new_version)
+            || ! is_scalar($cached->new_version)
+            || version_compare($this->version, (string) $cached->new_version, '<');
     }
 
     /**
@@ -422,6 +434,32 @@ abstract class Updater
 
         $this->stamp = $stamp;
         update_option($this->callStampKey, $stamp, false);
+    }
+
+    /**
+     * A build that verified signatures left these, and its notice would reappear if the site were rolled back to it.
+     *
+     * @return void
+     */
+    private function forgetSignatureRecords()
+    {
+        delete_option('soflyy_updater_signature_' . $this->cacheKey);
+        delete_option('soflyy_updater_signature_report_' . $this->cacheKey);
+    }
+
+    /**
+     * Who is asking: the install's opaque id, its declared environment type
+     * and whether it is a network. Null values are left off the wire.
+     *
+     * @return array<string,string|null>
+     */
+    protected function identityParameters()
+    {
+        return [
+            'install_id' => InstallId::get(),
+            'environment' => function_exists('wp_get_environment_type') ? wp_get_environment_type() : null,
+            'is_multisite' => is_multisite() ? '1' : '0',
+        ];
     }
 
     /**
@@ -577,6 +615,13 @@ abstract class Updater
 
         if (! isset($transient->{$list})) {
             $transient->{$list} = [];
+        }
+
+        if ('response' === $list) {
+            // Core's automatic updater matches on it, and the service derives
+            // it from the path the ping sent, which on Windows it cannot parse.
+            $entry = clone $entry;
+            $entry->plugin = $this->name;
         }
 
         $transient->{$list}[$this->name] = $entry;

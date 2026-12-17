@@ -35,16 +35,25 @@
   "repositories": [
     {
       "type": "vcs",
+      "url": "https://github.com/soflyy/wpai-phpspreadsheet.git"
+    },
+    {
+      "type": "vcs",
       "url": "https://github.com/soflyy/wpai-test-harness"
     },
     {
       "type": "vcs",
       "url": "https://github.com/soflyy/wpai-updater-sdk"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/soflyy/wpai-telemetry"
     }
   ],
   "require": {
-    "phpoffice/phpspreadsheet": "^1.30",
-    "soflyy/updater": "^2.7.0"
+    "soflyy/wpai-phpspreadsheet": "^1.30.9-p1",
+    "soflyy/updater": "^2.12.0",
+    "soflyy/wpai-telemetry": "^1.0.0"
   },
   "require-dev": {
     "soflyy/wpai-test-harness": "dev-master",
@@ -62,11 +71,15 @@
       "classmap_prefix": "Soflyy_WpAllExportPro_Vendor_",
       "packages": [
         "soflyy/updater",
-        "phpoffice/phpspreadsheet"
+        "soflyy/wpai-phpspreadsheet",
+        "soflyy/wpai-telemetry"
       ],
       "delete_vendor_packages": false,
       "update_call_sites": false,
       "exclude_from_copy": {
+        "file_patterns": [
+          "^soflyy/wpai-telemetry/(tests/|phpunit\\.xml|\\.gitignore$)"
+        ],
         "packages": [
           "symfony/polyfill-mbstring",
           "ezyang/htmlpurifier"

@@ -14,6 +14,7 @@ final class Surfaces
         'wp_ajax_soflyy_updater_dismiss_refusal',
         'wp_ajax_wpae_dismiss_ad',
         'wp_ajax_wpae_settings_check_license',
+        'wp_ajax_wpae_upsell_shown',
     ];
 
     /** Gated inside the handler: the runner is chunked, and a hook-level refusal would abandon a run mid-flight. */

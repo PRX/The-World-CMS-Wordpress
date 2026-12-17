@@ -80,7 +80,7 @@ final class XmlExportCpt
 				// skip shop order items data
 				if ($pType == "shop_order" and strpos($exportOptions['cc_label'][$ID], "item_data__") !== false and !$is_item_data) continue;
 
-				$fieldName = apply_filters('wp_all_export_field_name', wp_all_export_parse_field_name($exportOptions['cc_name'][$ID]), XmlExportEngine::$exportID);
+				$fieldName = apply_filters('wp_all_export_field_name', wp_all_export_parse_field_name($exportOptions['cc_name'][$ID], wp_all_export_field_name_data_names($exportOptions, $ID)), XmlExportEngine::$exportID);
 				$fieldValue = str_replace("item_data__", "", $exportOptions['cc_value'][$ID]);
 				$fieldLabel = str_replace("item_data__", "", $exportOptions['cc_label'][$ID]);
 				$fieldSql = $exportOptions['cc_sql'][$ID];
@@ -151,7 +151,7 @@ final class XmlExportCpt
 
 					// Run addons export field hooks
 					$addons = XmlExportEngine::get_addons();
-					$addonFieldOptions = maybe_unserialize($fieldOptions);
+					$addonFieldOptions = \Wpae\App\Service\FieldValue::unserializeOptions($fieldOptions);
 
 					if (in_array($fieldType, $addons)) {
 						$article = apply_filters(
@@ -276,11 +276,13 @@ final class XmlExportCpt
 							break;
 
 						case 'date':
-							$post_date = prepare_date_field_value($fieldSettings, get_post_time('U', true, $entry->ID), "Y-m-d H:i:s");
+							$dateHasNoGmt = '0000-00-00 00:00:00' === get_post_field('post_date_gmt', $entry->ID);
+							$post_date = prepare_date_field_value($fieldSettings, get_post_time('U', !$dateHasNoGmt, $entry->ID), "Y-m-d H:i:s", $dateHasNoGmt);
 							wp_all_export_write_article($article, $element_name, apply_filters('pmxe_post_date', pmxe_filter($post_date, $fieldSnippet), $entry->ID));
 							break;
 						case 'post_modified':
-							$post_date = prepare_date_field_value($fieldSettings, get_post_modified_time('U', true, $entry->ID), "Y-m-d H:i:s");
+							$modifiedHasNoGmt = '0000-00-00 00:00:00' === get_post_field('post_modified_gmt', $entry->ID);
+							$post_date = prepare_date_field_value($fieldSettings, get_post_modified_time('U', !$modifiedHasNoGmt, $entry->ID), "Y-m-d H:i:s", $modifiedHasNoGmt);
 							wp_all_export_write_article($article, $element_name, apply_filters('pmxe_post_modified_date', pmxe_filter($post_date, $fieldSnippet), $entry->ID));
 							break;
 						case 'parent':
@@ -379,6 +381,7 @@ final class XmlExportCpt
 
 								// Clear the meta values from the previous iteration.
 								$cur_meta_values = null;
+								$orderHasField = false;
 
 								$val = "";
 
@@ -389,6 +392,7 @@ final class XmlExportCpt
 									$metaName = 'get' . $fieldValue;
 
 									if(method_exists('WC_Order', $metaName)) {
+										$orderHasField = true;
 										$cur_meta_values = $order->$metaName();
 										// Match how WooCommerce stores these props as post meta, which is what a posts-storage export writes.
 										if (is_bool($cur_meta_values)) {
@@ -401,11 +405,12 @@ final class XmlExportCpt
 										}
 									}else {
 										$cur_meta_values = $order->get_meta( $fieldValue );
+										$orderHasField = $order->meta_exists( $fieldValue );
 									}
 								}
 
-								// Retrieve meta from *postmeta table if no value was found above.
-								if ( empty( $cur_meta_values ) ) {
+								// With HPOS authoritative, postmeta only holds stale pre-migration copies of the order's own fields.
+								if ( empty( $cur_meta_values ) && ! $orderHasField ) {
 									$cur_meta_values = get_post_meta( $entryId, $fieldValue );
 								}
 
@@ -446,7 +451,7 @@ final class XmlExportCpt
 
                                     global $acf;
 
-                                    $field_options = unserialize($fieldOptions);
+                                    $field_options = unserialize($fieldOptions, array('allowed_classes' => false));
 
                                     if (!$is_xml_export) {
                                         switch ($field_options['type']) {
@@ -519,11 +524,11 @@ final class XmlExportCpt
 						case 'woo':
 
 						if ($is_xml_export) {
-						    if(XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) {
+						    if(XmlExportEngine::$woo_export && (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive())) {
                                 XmlExportEngine::$woo_export->export_xml($xmlWriter, $entry, $exportOptions, $ID);
                             }
                         } else {
-                            if(XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) {
+                            if(XmlExportEngine::$woo_export && (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive())) {
                                 XmlExportEngine::$woo_export->export_csv($article, $woo, $entry, $exportOptions, $ID);
                             }
 						}
@@ -533,11 +538,11 @@ final class XmlExportCpt
 						case 'woo_order':
 
 							if ($is_xml_export) {
-                                if(XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive()) {
+                                if(XmlExportEngine::$woo_order_export && (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive())) {
                                     XmlExportEngine::$woo_order_export->export_xml($xmlWriter, $entry, $exportOptions, $ID, $preview);
                                 }
 							} else {
-                                if(XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive()) {
+                                if(XmlExportEngine::$woo_order_export && (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive())) {
                                     XmlExportEngine::$woo_order_export->export_csv($article, $woo_order, $entry, $exportOptions, $ID, $preview);
                                 }
 							}
@@ -657,7 +662,7 @@ final class XmlExportCpt
 
                                     if ($fieldLabel == 'product_type') {
 
-                                        if ($entry->post_type == 'product_variation') $article[$element_name] = 'variable';
+                                        if ($entry->post_type == 'product_variation') $article[$element_name] = pmxe_filter('variable', $fieldSnippet);
 
                                     }
 
@@ -676,7 +681,25 @@ final class XmlExportCpt
 									if (strpos($fieldCode, '[') === 0) {
 										$val = do_shortcode(str_replace("%%VALUE%%", $val, $fieldCode));
 									} else {
-										$val = eval('return ' . stripcslashes(str_replace("%%VALUE%%", $val, $fieldCode)) . ';');
+										\Wpae\App\Service\PhpGate::requireAllowed();
+										$wpae_bound = array($val);
+										$wpae_snippet = str_replace("%%VALUE%%", wp_all_export_bound_placeholder(0), stripcslashes($fieldCode));
+										try {
+											$val = eval('return ' . wp_all_export_bind_eval_values($wpae_snippet, $wpae_bound) . ';');
+										} catch (\ParseError $e) {
+											// An empty value pasted in the old way can leave invalid PHP; read it as null instead.
+											if (trim((string) $val) !== '') {
+												throw $e;
+											}
+											$val = eval('return ' . wp_all_export_bind_eval_values($wpae_snippet) . ';');
+										} catch (\TypeError $e) {
+											// A non-numeric value where the snippet needs a number used to be coerced to its leading number instead of stopping the export.
+											if ( ! is_string($val) || is_numeric(trim($val))) {
+												throw $e;
+											}
+											$wpae_bound = array((float) $val);
+											$val = eval('return ' . wp_all_export_bind_eval_values($wpae_snippet) . ';');
+										}
 									}
 								}
 								wp_all_export_write_article($article, $element_name, apply_filters('pmxe_sql_field', $val, $element_name, $entry->ID));
@@ -812,8 +835,15 @@ final class XmlExportCpt
                 break;
 			case 'comment_status':
 				$templateOptions['is_update_comment_status'] = 1;
+				$templateOptions['comment_status'] = 'xpath';
+				$templateOptions['comment_status_xpath'] = '{' . $field_tpl_key . '[1]}';
 				$templateOptions['is_product_enable_reviews'] = 'xpath';
 				$templateOptions['single_product_enable_reviews'] = '[str_replace("open","yes",{' . $field_tpl_key . '[1]})]';
+				break;
+			case 'ping_status':
+				$templateOptions['is_update_ping_status'] = 1;
+				$templateOptions['ping_status'] = 'xpath';
+				$templateOptions['ping_status_xpath'] = '{' . $field_tpl_key . '[1]}';
 				break;
 			case 'post_type':
 

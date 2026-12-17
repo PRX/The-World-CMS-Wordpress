@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-15T18:05:59+00:00\n"
+"POT-Creation-Date: 2026-12-10T21:49:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp_all_export_plugin\n"
@@ -75,8 +75,8 @@ msgstr ""
 msgid "Partner Discounts"
 msgstr ""
 
-#: actions/init.php:31
-#: actions/init.php:37
+#: actions/init.php:90
+#: actions/init.php:96
 msgid "Error. Incorrect API key, check the WP All Export Pro settings page."
 msgstr ""
 
@@ -116,13 +116,13 @@ msgstr ""
 #: actions/wp_ajax_wpae_remove_token.php:11
 #: actions/wp_ajax_wpae_settings_check_license.php:6
 #: actions/wp_ajax_wpae_settings_check_license.php:10
-#: actions/wp_ajax_wpallexport.php:9
-#: actions/wp_ajax_wpallexport.php:13
-#: controllers/admin/manage.php:409
-#: controllers/admin/manage.php:446
-#: controllers/admin/manage.php:481
-#: controllers/admin/manage.php:532
-#: controllers/admin/manage.php:591
+#: actions/wp_ajax_wpallexport.php:21
+#: actions/wp_ajax_wpallexport.php:25
+#: controllers/admin/manage.php:418
+#: controllers/admin/manage.php:455
+#: controllers/admin/manage.php:490
+#: controllers/admin/manage.php:539
+#: controllers/admin/manage.php:598
 #: wpae_api.php:7
 #: wpae_api.php:11
 msgid "Security check"
@@ -132,12 +132,24 @@ msgstr ""
 msgid "Specification not found."
 msgstr ""
 
-#: actions/wp_ajax_save_functions.php:56
+#: actions/wp_ajax_save_functions.php:63
 msgid "PHP code must be wrapped in \"&lt;?php\" and \"?&gt;\""
 msgstr ""
 
-#: actions/wp_ajax_save_functions.php:68
+#: actions/wp_ajax_save_functions.php:75
 msgid "File has been successfully updated."
+msgstr ""
+
+#. translators: %s: why the request to the service failed
+#: actions/wp_ajax_save_scheduling.php:52
+#, php-format
+msgid "The schedule was not saved because there was a problem contacting Automatic Scheduling: %s"
+msgstr ""
+
+#. translators: %s: why the request to the service failed
+#: actions/wp_ajax_save_scheduling.php:61
+#, php-format
+msgid "Your changes were saved, but there was a problem contacting Automatic Scheduling, so the existing schedule may keep running: %s"
 msgstr ""
 
 #: actions/wp_ajax_wpae_available_rules.php:34
@@ -290,78 +302,78 @@ msgstr ""
 msgid "Customize Export File"
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:396
+#: actions/wp_ajax_wpae_filtering_count.php:408
 msgid "Unable to Export"
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:397
+#: actions/wp_ajax_wpae_filtering_count.php:409
 msgid "Exporting taxonomies requires WordPress 4.6 or greater"
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:548
-#: actions/wp_ajax_wpae_filtering_count.php:557
-#: actions/wp_ajax_wpae_filtering_count.php:582
+#: actions/wp_ajax_wpae_filtering_count.php:560
+#: actions/wp_ajax_wpae_filtering_count.php:569
+#: actions/wp_ajax_wpae_filtering_count.php:594
 msgid "Your export is ready to run."
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:549
-#: actions/wp_ajax_wpae_filtering_count.php:583
+#: actions/wp_ajax_wpae_filtering_count.php:561
+#: actions/wp_ajax_wpae_filtering_count.php:595
 #, php-format
 msgid "WP All Export will export the most recent %s."
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:558
+#: actions/wp_ajax_wpae_filtering_count.php:570
 #, php-format
 msgid "WP All Export will export %d %s."
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:561
-#: actions/wp_ajax_wpae_filtering_count.php:564
-#: actions/wp_ajax_wpae_filtering_count.php:567
-#: actions/wp_ajax_wpae_filtering_count.php:594
-#: actions/wp_ajax_wpae_filtering_count.php:597
-#: actions/wp_ajax_wpae_filtering_count.php:600
+#: actions/wp_ajax_wpae_filtering_count.php:573
+#: actions/wp_ajax_wpae_filtering_count.php:576
+#: actions/wp_ajax_wpae_filtering_count.php:579
+#: actions/wp_ajax_wpae_filtering_count.php:606
+#: actions/wp_ajax_wpae_filtering_count.php:609
+#: actions/wp_ajax_wpae_filtering_count.php:612
 msgid "Nothing to export."
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:562
-#: actions/wp_ajax_wpae_filtering_count.php:595
+#: actions/wp_ajax_wpae_filtering_count.php:574
+#: actions/wp_ajax_wpae_filtering_count.php:607
 #, php-format
 msgid "All %s have already been exported."
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:565
-#: actions/wp_ajax_wpae_filtering_count.php:598
-#: actions/wp_ajax_wpae_filtering_count.php:620
+#: actions/wp_ajax_wpae_filtering_count.php:577
+#: actions/wp_ajax_wpae_filtering_count.php:610
+#: actions/wp_ajax_wpae_filtering_count.php:632
 #, php-format
 msgid "No matching %s found for selected filter rules."
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:568
-#: actions/wp_ajax_wpae_filtering_count.php:601
-#: actions/wp_ajax_wpae_filtering_count.php:622
+#: actions/wp_ajax_wpae_filtering_count.php:580
+#: actions/wp_ajax_wpae_filtering_count.php:613
+#: actions/wp_ajax_wpae_filtering_count.php:634
 #, php-format
 msgid "There aren't any %s to export."
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:591
+#: actions/wp_ajax_wpae_filtering_count.php:603
 msgid "Drag &amp; drop data to include in the export file."
 msgstr ""
 
-#: actions/wp_ajax_wpae_filtering_count.php:618
+#: actions/wp_ajax_wpae_filtering_count.php:630
 msgid "Continue to configure and run your export."
 msgstr ""
 
 #: actions/wp_ajax_wpae_preview.php:61
-#: controllers/admin/export.php:275
+#: controllers/admin/export.php:281
 msgid "XML template is empty."
 msgstr ""
 
-#: actions/wp_ajax_wpae_preview.php:497
+#: actions/wp_ajax_wpae_preview.php:509
 msgid "Data not found."
 msgstr ""
 
-#: actions/wp_ajax_wpae_preview.php:506
+#: actions/wp_ajax_wpae_preview.php:518
 msgid "This format is not supported."
 msgstr ""
 
@@ -373,23 +385,23 @@ msgstr ""
 msgid "Permission denied."
 msgstr ""
 
-#: actions/wp_ajax_wpae_send_to_codebox.php:18
+#: actions/wp_ajax_wpae_send_to_codebox.php:22
 msgid "Successfully reverted to functions file."
 msgstr ""
 
-#: actions/wp_ajax_wpae_send_to_codebox.php:24
+#: actions/wp_ajax_wpae_send_to_codebox.php:28
 msgid "No code provided."
 msgstr ""
 
-#: actions/wp_ajax_wpae_send_to_codebox.php:36
+#: actions/wp_ajax_wpae_send_to_codebox.php:40
 msgid "CodeBox is already in use."
 msgstr ""
 
-#: actions/wp_ajax_wpae_send_to_codebox.php:46
+#: actions/wp_ajax_wpae_send_to_codebox.php:50
 msgid "Code successfully sent to CodeBox."
 msgstr ""
 
-#: actions/wp_ajax_wpae_send_to_codebox.php:48
+#: actions/wp_ajax_wpae_send_to_codebox.php:52
 msgid "Failed to send code to CodeBox."
 msgstr ""
 
@@ -408,18 +420,18 @@ msgstr ""
 
 #: actions/wp_ajax_wpae_settings_check_license.php:118
 #: actions/wp_ajax_wpae_settings_check_license.php:170
-#: controllers/admin/settings.php:253
+#: controllers/admin/settings.php:258
 msgid "Not active on this site"
 msgstr ""
 
 #: actions/wp_ajax_wpae_settings_check_license.php:119
-#: controllers/admin/settings.php:254
+#: controllers/admin/settings.php:259
 msgid "Couldn't reach the licensing server, so this key couldn't be re-checked. This site stays unlicensed until it can be."
 msgstr ""
 
 #: actions/wp_ajax_wpae_settings_check_license.php:128
 #: actions/wp_ajax_wpae_settings_check_license.php:136
-#: controllers/admin/settings.php:250
+#: controllers/admin/settings.php:255
 msgid "Status unavailable"
 msgstr ""
 
@@ -428,7 +440,7 @@ msgid "Couldn't reach the licensing server, so this key couldn't be re-checked. 
 msgstr ""
 
 #: actions/wp_ajax_wpae_settings_check_license.php:137
-#: controllers/admin/settings.php:251
+#: controllers/admin/settings.php:256
 msgid "Couldn't reach the licensing server. Your license is unaffected. Retry when you have a connection."
 msgstr ""
 
@@ -521,105 +533,111 @@ msgstr ""
 msgid "The licensing server reported a problem with this key. Check it in the <a href=\"%s\" target=\"_blank\">customer portal</a>."
 msgstr ""
 
-#: actions/wp_ajax_wpallexport.php:30
+#: actions/wp_ajax_wpallexport.php:42
 msgid "Export is not defined."
 msgstr ""
 
-#: actions/wp_loaded.php:438
-#: src/App/UnsecuredController/SchedulingController.php:216
-#: src/Pro/Filtering/FilteringFactory.php:33
-#: src/Pro/Filtering/FilteringFactory.php:45
-#: src/Pro/Filtering/FilteringFactory.php:53
-#: wp-all-export-pro.php:662
+#. translators: 1: file name, 2: line number
+#: actions/wp_ajax_wpallexport.php:655
+#, php-format
+msgid "(%1$s, line %2$d)"
+msgstr ""
+
+#: actions/wp_loaded.php:439
+#: src/App/UnsecuredController/SchedulingController.php:245
+#: src/Pro/Filtering/FilteringFactory.php:34
+#: src/Pro/Filtering/FilteringFactory.php:48
+#: src/Pro/Filtering/FilteringFactory.php:57
+#: wp-all-export-pro.php:652
 msgid "The User Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href=\"https://www.wpallimport.com/portal/downloads\" target=\"_blank\">https://www.wpallimport.com/portal/downloads</a>"
 msgstr ""
 
-#: actions/wp_loaded.php:447
+#: actions/wp_loaded.php:449
 msgid "The WooCommerce Export Add-On Pro is required to run this expor t. If you already own it, you can download the add-on here: <a href=\"https://www.wpallimport.com/portal/downloads\" target=\"_blank\">https://www.wpallimport.com/portal/downloads</a>"
 msgstr ""
 
-#: actions/wp_loaded.php:455
-#: actions/wp_loaded.php:461
-#: src/App/UnsecuredController/SchedulingController.php:232
-#: src/App/UnsecuredController/SchedulingController.php:242
-#: src/Pro/Filtering/FilteringFactory.php:58
-#: src/Pro/Filtering/FilteringFactory.php:62
-#: src/Pro/Filtering/FilteringFactory.php:69
-#: wp-all-export-pro.php:642
-#: wp-all-export-pro.php:644
-#: wp-all-export-pro.php:646
-#: wp-all-export-pro.php:653
-#: wp-all-export-pro.php:694
-#: wp-all-export-pro.php:698
+#: actions/wp_loaded.php:458
+#: actions/wp_loaded.php:465
+#: src/App/UnsecuredController/SchedulingController.php:263
+#: src/App/UnsecuredController/SchedulingController.php:275
+#: src/Pro/Filtering/FilteringFactory.php:63
+#: src/Pro/Filtering/FilteringFactory.php:68
+#: src/Pro/Filtering/FilteringFactory.php:76
+#: wp-all-export-pro.php:632
+#: wp-all-export-pro.php:634
+#: wp-all-export-pro.php:636
+#: wp-all-export-pro.php:643
+#: wp-all-export-pro.php:684
+#: wp-all-export-pro.php:688
 msgid "The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href=\"https://www.wpallimport.com/portal/downloads\" target=\"_blank\">https://www.wpallimport.com/portal/downloads</a>"
 msgstr ""
 
-#: actions/wp_loaded.php:466
-#: src/App/UnsecuredController/SchedulingController.php:236
-#: src/Pro/Filtering/FilteringFactory.php:37
-#: wp-all-export-pro.php:702
+#: actions/wp_loaded.php:471
+#: src/App/UnsecuredController/SchedulingController.php:268
+#: src/Pro/Filtering/FilteringFactory.php:39
+#: wp-all-export-pro.php:692
 msgid "The ACF Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href=\"https://www.wpallimport.com/portal/downloads\" target=\"_blank\">https://www.wpallimport.com/portal/downloads</a>"
 msgstr ""
 
-#: actions/wp_loaded.php:488
+#: actions/wp_loaded.php:494
 #, php-format
 msgid "Export #%s canceled."
 msgstr ""
 
-#: actions/wp_loaded.php:498
-#: actions/wp_loaded.php:563
+#: actions/wp_loaded.php:504
+#: actions/wp_loaded.php:569
 #: src/App/Service/ScheduledExport.php:19
-#: src/App/Service/ScheduledExport.php:71
+#: src/App/Service/ScheduledExport.php:73
 #, php-format
 msgid "Export #%s is currently in manually process. Request skipped."
 msgstr ""
 
-#: actions/wp_loaded.php:507
-#: src/App/Service/ScheduledExport.php:43
+#: actions/wp_loaded.php:513
+#: src/App/Service/ScheduledExport.php:45
 #, php-format
 msgid "#%s Cron job triggered."
 msgstr ""
 
-#: actions/wp_loaded.php:514
+#: actions/wp_loaded.php:520
 #: src/App/Service/ScheduledExport.php:25
 #, php-format
 msgid "Export #%s currently in process. Request skipped."
 msgstr ""
 
-#: actions/wp_loaded.php:521
+#: actions/wp_loaded.php:527
 #, php-format
 msgid "Export #%s already triggered. Request skipped."
 msgstr ""
 
-#: actions/wp_loaded.php:555
-#: src/App/Service/ScheduledExport.php:65
+#: actions/wp_loaded.php:561
+#: src/App/Service/ScheduledExport.php:67
 #, php-format
 msgid "Export #%s is not triggered. Request skipped."
 msgstr ""
 
-#: actions/wp_loaded.php:579
-#: src/App/Service/ScheduledExport.php:112
+#: actions/wp_loaded.php:585
+#: src/App/Service/ScheduledExport.php:114
 #, php-format
 msgid "Export #%s complete"
 msgstr ""
 
-#: actions/wp_loaded.php:586
-#: src/App/Service/ScheduledExport.php:117
+#: actions/wp_loaded.php:592
+#: src/App/Service/ScheduledExport.php:119
 #, php-format
 msgid "Records Processed %s."
 msgstr ""
 
-#: actions/wp_loaded.php:595
-#: src/App/Service/ScheduledExport.php:124
+#: actions/wp_loaded.php:601
+#: src/App/Service/ScheduledExport.php:126
 #, php-format
 msgid "Export #%s already processing. Request skipped."
 msgstr ""
 
-#: actions/wp_loaded.php:720
+#: actions/wp_loaded.php:726
 msgid "File doesn't exist"
 msgstr ""
 
-#: actions/wp_loaded.php:729
+#: actions/wp_loaded.php:735
 msgid "Export hash is not valid."
 msgstr ""
 
@@ -657,73 +675,73 @@ msgstr ""
 msgid "Required PHP components are missing.<br/><br/>WP All Export requires XMLReader, and XMLWriter PHP modules to be installed.<br/>These are standard features of PHP, and are necessary for WP All Export to write the files you are trying to export.<br/>Please contact your web hosting provider and ask them to install and activate the DOMDocument, XMLReader, and XMLWriter PHP modules."
 msgstr ""
 
-#: controllers/admin/export.php:221
+#: controllers/admin/export.php:222
 #: src/App/Controller/ExportController.php:138
 #, php-format
 msgid "You've reached your max_input_vars limit of %d. Please contact your web host to increase it."
 msgstr ""
 
-#: controllers/admin/export.php:249
+#: controllers/admin/export.php:255
 msgid "You haven't selected any columns for export."
 msgstr ""
 
-#: controllers/admin/export.php:253
+#: controllers/admin/export.php:259
 msgid "CSV delimiter must be specified."
 msgstr ""
 
-#: controllers/admin/export.php:259
+#: controllers/admin/export.php:265
 msgid "Main XML Tag is required."
 msgstr ""
 
-#: controllers/admin/export.php:264
+#: controllers/admin/export.php:270
 msgid "Single Record XML Tag is required."
 msgstr ""
 
-#: controllers/admin/export.php:268
+#: controllers/admin/export.php:274
 msgid "Main XML Tag equals to Single Record XML Tag."
 msgstr ""
 
-#: controllers/admin/export.php:328
-#: controllers/admin/export.php:494
-#: controllers/admin/manage.php:306
+#: controllers/admin/export.php:335
+#: controllers/admin/export.php:503
+#: controllers/admin/manage.php:313
 msgid "Options updated"
 msgstr ""
 
-#: controllers/admin/manage.php:342
+#: controllers/admin/manage.php:351
 msgid "Export deleted"
 msgstr ""
 
-#: controllers/admin/manage.php:381
+#: controllers/admin/manage.php:390
 #, php-format
 msgid "%d %s deleted"
 msgstr ""
 
-#: controllers/admin/manage.php:381
-#: controllers/admin/manage.php:395
+#: controllers/admin/manage.php:390
+#: controllers/admin/manage.php:404
 msgid "export"
 msgid_plural "exports"
 msgstr[0] ""
 msgstr[1] ""
 
-#: controllers/admin/manage.php:395
+#: controllers/admin/manage.php:404
 #, php-format
 msgid "Client mode enabled for %d %s"
 msgstr ""
 
-#: controllers/admin/manage.php:465
+#: controllers/admin/manage.php:474
 msgid "The exported bundle is missing and can't be downloaded. Please re-run your export to re-generate it."
 msgstr ""
 
-#: controllers/admin/manage.php:469
+#: controllers/admin/manage.php:478
 msgid "This export doesn't exist."
 msgstr ""
 
-#: controllers/admin/manage.php:571
+#: controllers/admin/manage.php:578
 msgid "File format not supported"
 msgstr ""
 
-#: controllers/admin/manage.php:576
-#: controllers/admin/manage.php:580
+#: controllers/admin/manage.php:583
+#: controllers/admin/manage.php:587
 msgid "The exported file is missing and can't be downloaded. Please re-run your export to re-generate it."
 msgstr ""
 
@@ -766,116 +784,116 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: controllers/admin/settings.php:243
+#: controllers/admin/settings.php:248
 msgid "Saving…"
 msgstr ""
 
-#: controllers/admin/settings.php:244
+#: controllers/admin/settings.php:249
 msgid "You have unsaved changes that will be lost."
 msgstr ""
 
-#: controllers/admin/settings.php:245
+#: controllers/admin/settings.php:250
 msgid "Copied"
 msgstr ""
 
-#: controllers/admin/settings.php:246
+#: controllers/admin/settings.php:251
 msgid "Press Ctrl+C"
 msgstr ""
 
-#: controllers/admin/settings.php:247
+#: controllers/admin/settings.php:252
 msgid "Confirm"
 msgstr ""
 
-#: controllers/admin/settings.php:248
+#: controllers/admin/settings.php:253
 msgid "Are you sure?"
 msgstr ""
 
-#: controllers/admin/settings.php:249
+#: controllers/admin/settings.php:254
 #: views/admin/export/template/add_new_field.php:412
-#: views/admin/manage/index.php:569
+#: views/admin/manage/index.php:572
 msgid "Cancel"
 msgstr ""
 
-#: controllers/admin/settings.php:255
+#: controllers/admin/settings.php:260
 msgid "Generate a new secret key? Every cron job you have already set up will stop working until you update it with the new URLs."
 msgstr ""
 
-#: controllers/admin/settings.php:256
+#: controllers/admin/settings.php:261
 #: views/admin/settings/_tab_zapier.php:25
 msgid "Generate new key"
 msgstr ""
 
-#: controllers/admin/settings.php:257
+#: controllers/admin/settings.php:262
 msgid "Generate a new API key? Every Zap that uses the current key will stop working until you update it."
 msgstr ""
 
-#: controllers/admin/settings.php:459
-#: controllers/admin/settings.php:626
+#: controllers/admin/settings.php:466
+#: controllers/admin/settings.php:638
 msgid "License activated."
 msgstr ""
 
-#: controllers/admin/settings.php:493
-#: controllers/admin/settings.php:503
+#: controllers/admin/settings.php:505
+#: controllers/admin/settings.php:515
 msgid "License removed"
 msgstr ""
 
-#: controllers/admin/settings.php:524
+#: controllers/admin/settings.php:536
 msgid "Unknown File extension. Only txt files are permitted"
 msgstr ""
 
-#: controllers/admin/settings.php:533
+#: controllers/admin/settings.php:545
 msgid "The template is invalid. Options are missing."
 msgstr ""
 
-#: controllers/admin/settings.php:536
+#: controllers/admin/settings.php:548
 msgid "The template you've uploaded is intended to be used with WP All Import plugin."
 msgstr ""
 
-#: controllers/admin/settings.php:543
+#: controllers/admin/settings.php:555
 #, php-format
 msgid "%d template imported"
 msgid_plural "%d templates imported"
 msgstr[0] ""
 msgstr[1] ""
 
-#: controllers/admin/settings.php:547
+#: controllers/admin/settings.php:559
 msgid "Wrong imported data format"
 msgstr ""
 
-#: controllers/admin/settings.php:548
+#: controllers/admin/settings.php:560
 msgid "File is empty or doesn't exests"
 msgstr ""
 
-#: controllers/admin/settings.php:550
+#: controllers/admin/settings.php:562
 msgid "Undefined entry!"
 msgstr ""
 
-#: controllers/admin/settings.php:551
+#: controllers/admin/settings.php:563
 msgid "Please select file."
 msgstr ""
 
-#: controllers/admin/settings.php:556
+#: controllers/admin/settings.php:568
 msgid "Templates must be selected"
 msgstr ""
 
-#: controllers/admin/settings.php:565
+#: controllers/admin/settings.php:577
 #, php-format
 msgid "%d template deleted"
 msgid_plural "%d templates deleted"
 msgstr[0] ""
 msgstr[1] ""
 
-#: controllers/admin/settings.php:659
+#: controllers/admin/settings.php:671
 msgid "Secret key must contain at least one letter, number, dot, dash, or underscore."
 msgstr ""
 
-#: controllers/admin/settings.php:661
+#: controllers/admin/settings.php:673
 #, php-format
 msgid "Secret key can only contain letters, numbers, dots, dashes, and underscores. Try %s."
 msgstr ""
 
-#: controllers/admin/settings.php:686
-#: controllers/admin/settings.php:752
+#: controllers/admin/settings.php:690
+#: controllers/admin/settings.php:756
 msgid "Settings saved"
 msgstr ""
 
@@ -1015,27 +1033,27 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
-#: libraries/XmlExportEngine.php:950
+#: libraries/XmlExportEngine.php:983
 msgid "All"
 msgstr ""
 
-#: libraries/XmlExportEngine.php:1150
+#: libraries/XmlExportEngine.php:1186
 msgid "User Role"
 msgstr ""
 
-#: libraries/XmlExportEngine.php:1370
+#: libraries/XmlExportEngine.php:1406
 msgid "SQL Query"
 msgstr ""
 
-#: libraries/XmlExportEngine.php:1406
+#: libraries/XmlExportEngine.php:1442
 msgid "Missing custom XML template header."
 msgstr ""
 
-#: libraries/XmlExportEngine.php:1410
+#: libraries/XmlExportEngine.php:1446
 msgid "Missing custom XML template post loop."
 msgstr ""
 
-#: libraries/XmlExportEngine.php:1414
+#: libraries/XmlExportEngine.php:1450
 msgid "Missing custom XML template footer."
 msgstr ""
 
@@ -1044,134 +1062,214 @@ msgid "Term Meta"
 msgstr ""
 
 #. translators: 1: export ID, 2: the template error
-#: models/export/record.php:50
+#. translators: 1: export ID, 2: why the export stopped
+#: models/export/record.php:71
+#: models/export/record.php:123
 #, php-format
 msgid "Export #%1$s stopped: %2$s"
 msgstr ""
 
-#: models/export/record.php:839
+#. translators: 1: export ID, 2: the error message, 3: file name, 4: line number
+#: models/export/record.php:96
+#, php-format
+msgid "Export #%1$s stopped: %2$s (%3$s, line %4$d)"
+msgstr ""
+
+#: models/export/record.php:924
 msgid ""
 "The other two files in this zip are the export file containing all of your data and the import template for WP All Import. \n"
 "\n"
 "To import this data, create a new import with WP All Import and upload this zip file."
 msgstr ""
 
-#: src/App/Gate/Messages.php:104
+#: src/App/Gate/Messages.php:111
 #, php-format
 msgid "<strong>WP All Export Pro requires a license key.</strong> Exports will not run until a license key is entered on the <a href=\"%1$s\">Settings</a> page. No key? See <a href=\"%2$s\" target=\"_blank\">details &amp; pricing</a>. Already a customer? Get your key from the <a href=\"%3$s\" target=\"_blank\">customer portal</a>."
 msgstr ""
 
-#: src/App/Gate/Messages.php:125
+#: src/App/Gate/Messages.php:132
 #, php-format
 msgid "<strong>The license key entered for WP All Export Pro is not valid.</strong> Exports will not run until a valid key is saved on the <a href=\"%1$s\">Settings</a> page. Your key is in the <a href=\"%2$s\" target=\"_blank\">customer portal</a>."
 msgstr ""
 
-#: src/App/Gate/Messages.php:139
+#: src/App/Gate/Messages.php:146
 #, php-format
 msgid "<strong>Your WP All Export Pro license has expired.</strong> Exports will not run until it is renewed. Renew in the <a href=\"%1$s\" target=\"_blank\">customer portal</a>, then save your key again on the <a href=\"%2$s\">Settings</a> page (or wait up to a day)."
 msgstr ""
 
-#: src/App/Gate/Messages.php:153
+#: src/App/Gate/Messages.php:160
 #, php-format
 msgid "<strong>Your WP All Export Pro license has reached its site limit.</strong> Exports will not run on this site until a site is freed up. Manage your sites in the <a href=\"%s\" target=\"_blank\">customer portal</a>."
 msgstr ""
 
-#: src/App/Gate/Messages.php:166
+#: src/App/Gate/Messages.php:173
 #, php-format
 msgid "<strong>WP All Export Pro could not verify your license key.</strong> The licensing server has not confirmed it in 30 days. Check the key on the <a href=\"%s\">Settings</a> page and save it again."
 msgstr ""
 
 #. translators: %1$s: date the license grace period ends. %2$s: customer portal URL. %3$s: URL of the plugin's Settings page.
-#: src/App/Gate/Messages.php:187
+#: src/App/Gate/Messages.php:194
 #, php-format
 msgid "<strong>Your WP All Export Pro license has expired.</strong> Exports will stop working on %1$s. Renew in the <a href=\"%2$s\" target=\"_blank\">customer portal</a>, then save your key again on the <a href=\"%3$s\">Settings</a> page."
 msgstr ""
 
 #. translators: %1$s: date the license grace period ends. %2$s: URL of the plugin's Settings page.
-#: src/App/Gate/Messages.php:199
+#: src/App/Gate/Messages.php:206
 #, php-format
 msgid "<strong>WP All Export Pro could not verify your license key yet.</strong> Exports keep working until %1$s while we retry daily. If this persists, save your key again on the <a href=\"%2$s\">Settings</a> page."
 msgstr ""
 
 #. translators: %1$s: date the license grace period ends. %2$s: URL of the plugin's Settings page. %3$s: customer portal URL.
-#: src/App/Gate/Messages.php:210
+#: src/App/Gate/Messages.php:217
 #, php-format
 msgid "<strong>Your WP All Export Pro license is no longer valid.</strong> Exports will stop working on %1$s. Check the key on the <a href=\"%2$s\">Settings</a> page or get it from the <a href=\"%3$s\" target=\"_blank\">customer portal</a>."
 msgstr ""
 
-#: src/App/Gate/Messages.php:234
+#: src/App/Gate/Messages.php:241
 #, php-format
 msgid "<strong>Your WP All Export Pro license is no longer valid.</strong> Exports will stop working. Check the key on the <a href=\"%1$s\">Settings</a> page or get it from the <a href=\"%2$s\" target=\"_blank\">customer portal</a>."
 msgstr ""
 
-#: src/App/Gate/Messages.php:254
+#: src/App/Gate/Messages.php:261
 msgid "If you cannot open Settings, ask a site administrator."
 msgstr ""
 
-#: src/App/Gate/Messages.php:263
+#: src/App/Gate/Messages.php:270
 msgid "That page isn't available until WP All Export Pro is licensed. Enter your license key below and you'll be able to open it again."
 msgstr ""
 
-#: src/App/Gate/Messages.php:298
+#: src/App/Gate/Messages.php:305
 msgid "Exports will stop working when the grace period ends."
 msgstr ""
 
 #. translators: %s: date the license grace period ends.
-#: src/App/Gate/Messages.php:302
+#: src/App/Gate/Messages.php:309
 #, php-format
 msgid "Exports will stop working on %s."
 msgstr ""
 
-#: src/App/Gate/Messages.php:311
+#: src/App/Gate/Messages.php:318
 msgid "Exports aren't running on this site."
 msgstr ""
 
-#: src/App/Gate/Messages.php:320
+#: src/App/Gate/Messages.php:327
 msgid "The rest of this page is hidden until a valid license key is entered. Your exports, templates and settings have not been changed and nothing has been deleted."
 msgstr ""
 
-#: src/App/Gate/Messages.php:364
+#: src/App/Gate/Messages.php:371
 msgid "<strong>WP All Export Pro isn't licensed on this site.</strong><br>Exports can't be run until a site administrator enters a license key. Please contact whoever manages this site; they'll be able to sort it out from the WP All Export settings."
 msgstr ""
 
-#: src/App/Gate/Messages.php:373
+#: src/App/Gate/Messages.php:380
 msgid "License required"
 msgstr ""
 
-#: src/App/Gate/Messages.php:379
+#: src/App/Gate/Messages.php:386
 msgid "Export skipped: WP All Export Pro isn't licensed on this site."
 msgstr ""
 
-#: src/App/Gate/Messages.php:396
+#: src/App/Gate/Messages.php:403
 msgid "This export stopped part-way, so the file it had started writing is incomplete. Nothing was deleted. Once the license is valid, run the export again to get a complete file."
 msgstr ""
 
-#: src/App/Gate/Messages.php:405
+#: src/App/Gate/Messages.php:412
 msgid "Export stopped, license required"
 msgstr ""
 
-#: src/App/Gate/Surfaces.php:181
+#: src/App/Gate/Surfaces.php:182
 msgid "WP All Export: license gate"
+msgstr ""
+
+#: src/App/Service/PhpGate.php:32
+msgid "because DISALLOW_FILE_EDIT and DISALLOW_FILE_MODS are both set in wp-config.php"
+msgstr ""
+
+#: src/App/Service/PhpGate.php:34
+msgid "by code that uses the wp_all_export_is_php_allowed filter"
+msgstr ""
+
+#. translators: %s: why PHP functions are disabled
+#: src/App/Service/PhpGate.php:169
+#, php-format
+msgid "This export uses PHP functions or a WP_Query, but PHP functions are disabled on this site %s. The export was stopped before any records were exported. Remove that code from the export, or change the code that disables PHP functions."
+msgstr ""
+
+#. translators: %s: why PHP functions are disabled, e.g. "because DISALLOW_FILE_EDIT and DISALLOW_FILE_MODS are both set in wp-config.php"
+#: src/App/Service/PhpGate.php:172
+#, php-format
+msgid "This export uses PHP functions or a WP_Query, but PHP functions are disabled on this site %s. The export was stopped before any records were exported. Remove that code from the export, or allow PHP functions with the wp_all_export_is_php_allowed filter."
+msgstr ""
+
+#. translators: %s: why PHP functions are disabled
+#: src/App/Service/PhpGate.php:179
+#, php-format
+msgid "This export uses PHP functions or a WP_Query, but PHP functions are disabled on this site %s. Runs of this export stop with an error. Remove that code, or change the code that disables PHP functions."
+msgstr ""
+
+#. translators: %s: why PHP functions are disabled
+#: src/App/Service/PhpGate.php:182
+#, php-format
+msgid "This export uses PHP functions or a WP_Query, but PHP functions are disabled on this site %s. Runs of this export stop with an error. Remove that code, or allow PHP functions with the wp_all_export_is_php_allowed filter."
+msgstr ""
+
+#. translators: %s: why PHP functions are disabled
+#: src/App/Service/PhpGate.php:189
+#, php-format
+msgid "PHP functions are disabled on this site %s. Exports that use PHP functions or a WP_Query stop with an error. To allow PHP functions, change the code that disables them."
+msgstr ""
+
+#. translators: %s: why PHP functions are disabled
+#: src/App/Service/PhpGate.php:192
+#, php-format
+msgid "PHP functions are disabled on this site %s. Exports that use PHP functions or a WP_Query stop with an error. To allow PHP functions, use the wp_all_export_is_php_allowed filter."
+msgstr ""
+
+#. translators: %s: why PHP functions are disabled
+#: src/App/Service/PhpGate.php:199
+#, php-format
+msgid "WP_Query exports are disabled on this site %s. Choose a post type to export instead, or change the code that disables PHP functions."
+msgstr ""
+
+#. translators: %s: why PHP functions are disabled
+#: src/App/Service/PhpGate.php:202
+#, php-format
+msgid "WP_Query exports are disabled on this site %s. Choose a post type to export instead, or allow PHP functions with the wp_all_export_is_php_allowed filter."
+msgstr ""
+
+#. translators: %s: why PHP functions are disabled
+#: src/App/Service/PhpGate.php:208
+#, php-format
+msgid "The function editor has been disabled %s."
+msgstr ""
+
+#: src/App/Service/PhpGate.php:246
+#, php-format
+msgid "<strong>WP All Export:</strong> PHP functions are disabled on this site %1$s. These exports use PHP functions or a WP_Query and will stop with an error instead of running: %2$s. Remove that code from them, or change the code that disables PHP functions."
+msgstr ""
+
+#: src/App/Service/PhpGate.php:247
+#, php-format
+msgid "<strong>WP All Export:</strong> PHP functions are disabled on this site %1$s. These exports use PHP functions or a WP_Query and will stop with an error instead of running: %2$s. Remove that code from them, or allow PHP functions with the wp_all_export_is_php_allowed filter."
 msgstr ""
 
 #: src/App/UnsecuredController/SchedulingController.php:48
 msgid "This export is configured to run as records are created and cannot be run via this method."
 msgstr ""
 
-#: src/App/UnsecuredController/SchedulingController.php:102
+#: src/App/UnsecuredController/SchedulingController.php:105
 msgid "his export is configured to run as records are created and cannot be run via this method."
 msgstr ""
 
-#: src/App/UnsecuredController/SchedulingController.php:220
+#: src/App/UnsecuredController/SchedulingController.php:250
 msgid "The Gravity Forms Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href=\"https://www.wpallimport.com/portal/downloads\" target=\"_blank\">https://www.wpallimport.com/portal/downloads</a>"
 msgstr ""
 
-#: src/Pro/Filtering/FilteringFactory.php:83
 #: src/Pro/Filtering/FilteringFactory.php:91
+#: src/Pro/Filtering/FilteringFactory.php:100
 msgid "The WooCommerce add-on is required. If you already own it, you can download the add-on here: <a href=\"https://www.wpallimport.com/portal/downloads\" target=\"_blank\">https://www.wpallimport.com/portal/downloads</a>"
 msgstr ""
 
-#: src/Pro/Filtering/FilteringFactory.php:114
+#: src/Pro/Filtering/FilteringFactory.php:123
 msgid "Filtering Options"
 msgstr ""
 
@@ -1296,6 +1394,10 @@ msgstr ""
 msgid "What times do you want this export to run?"
 msgstr ""
 
+#: src/Telemetry/Consent.php:39
+msgid "You do not have permission to change usage tracking."
+msgstr ""
+
 #: views/admin/export/blocks/filters.php:9
 msgid "Element"
 msgstr ""
@@ -1330,7 +1432,7 @@ msgstr ""
 #: views/admin/export/template.php:32
 #: views/admin/manage/update.php:29
 #: views/admin/settings/index.php:41
-#: views/admin/settings/_tab_support.php:10
+#: views/admin/settings/_tab_support.php:12
 msgid "Documentation"
 msgstr ""
 
@@ -1409,7 +1511,7 @@ msgstr ""
 
 #: views/admin/export/index.php:244
 #: views/admin/export/index.php:253
-#: views/admin/export/template.php:640
+#: views/admin/export/template.php:646
 msgid "Click here to purchase the WooCommerce Export Add-On"
 msgstr ""
 
@@ -1419,9 +1521,9 @@ msgstr ""
 
 #: views/admin/export/index.php:288
 #: views/admin/export/options.php:173
-#: views/admin/export/process.php:133
-#: views/admin/export/template.php:663
-#: views/admin/manage/index.php:635
+#: views/admin/export/process.php:155
+#: views/admin/export/template.php:669
+#: views/admin/manage/index.php:638
 #: views/admin/manage/scheduling.php:62
 #: views/admin/manage/templates.php:14
 #: views/admin/manage/update.php:121
@@ -1442,24 +1544,24 @@ msgid "Export Settings"
 msgstr ""
 
 #: views/admin/export/options.php:123
-#: views/admin/manage/index.php:315
+#: views/admin/manage/index.php:318
 msgid "Scheduling Options"
 msgstr ""
 
 #: views/admin/export/options.php:165
-#: views/admin/export/template.php:655
+#: views/admin/export/template.php:661
 msgid "Back"
 msgstr ""
 
 #: views/admin/export/options.php:168
-#: views/admin/export/template.php:652
+#: views/admin/export/template.php:658
 msgid "Back to Manage Exports"
 msgstr ""
 
 #: views/admin/export/options/settings.php:9
-#: views/admin/export/template.php:233
-#: views/admin/export/template.php:303
-#: views/admin/export/template.php:524
+#: views/admin/export/template.php:237
+#: views/admin/export/template.php:307
+#: views/admin/export/template.php:528
 msgid "Advanced Options"
 msgstr ""
 
@@ -1614,16 +1716,28 @@ msgid "The export stopped because of an error in the custom XML template"
 msgstr ""
 
 #: views/admin/export/process.php:121
+#: views/admin/export/process.php:132
+#: views/admin/export/process.php:143
 #: views/admin/manage/index.php:211
 #: views/admin/manage/update.php:107
 msgid "Edit Template"
 msgstr ""
 
-#: views/admin/export/process.php:275
+#: views/admin/export/process.php:128
+msgid "The export stopped because PHP functions are disabled on this site"
+msgstr ""
+
+#: views/admin/export/process.php:139
+msgid "The export stopped because of an error"
+msgstr ""
+
+#: views/admin/export/process.php:297
 msgid "stopped"
 msgstr ""
 
-#: views/admin/export/process.php:287
+#: views/admin/export/process.php:309
+#: views/admin/export/process.php:319
+#: views/admin/export/process.php:329
 msgid "Error"
 msgstr ""
 
@@ -1714,7 +1828,7 @@ msgstr ""
 
 #: views/admin/export/success_page.php:245
 #: views/admin/export/success_page.php:270
-#: views/admin/manage/index.php:336
+#: views/admin/manage/index.php:339
 msgid "Import with WP All Import"
 msgstr ""
 
@@ -1732,230 +1846,230 @@ msgstr ""
 msgid "Drag & Drop"
 msgstr ""
 
-#: views/admin/export/template.php:169
+#: views/admin/export/template.php:173
 msgid "Drag & drop data from \"Available Data\" on the right to include it in the export or click \"Add Field To Export\" below."
 msgstr ""
 
-#: views/admin/export/template.php:196
+#: views/admin/export/template.php:200
 #, php-format
 msgid "Warning: without %s you won't be able to re-import this data back to this site using WP All Import."
 msgstr ""
 
-#: views/admin/export/template.php:213
+#: views/admin/export/template.php:217
 msgid "Add Field"
 msgstr ""
 
-#: views/admin/export/template.php:215
+#: views/admin/export/template.php:219
 msgid "Add All"
 msgstr ""
 
-#: views/admin/export/template.php:217
+#: views/admin/export/template.php:221
 msgid "Clear All"
 msgstr ""
 
-#: views/admin/export/template.php:223
-#: views/admin/export/template.php:515
+#: views/admin/export/template.php:227
+#: views/admin/export/template.php:519
 #: views/admin/export/template/add_new_field.php:414
 msgid "Preview"
 msgstr ""
 
-#: views/admin/export/template.php:240
+#: views/admin/export/template.php:244
 msgid "Root XML Element"
 msgstr ""
 
-#: views/admin/export/template.php:249
+#: views/admin/export/template.php:253
 #, php-format
 msgid "Single %s XML Element"
 msgstr ""
 
-#: views/admin/export/template.php:266
-#: views/admin/export/template.php:347
-#: views/admin/export/template.php:534
+#: views/admin/export/template.php:270
+#: views/admin/export/template.php:351
+#: views/admin/export/template.php:538
 msgid "You will not be able to reimport data to the product variations, and you will not be able to import these products to another site."
 msgstr ""
 
-#: views/admin/export/template.php:269
-#: views/admin/export/template.php:350
-#: views/admin/export/template.php:537
+#: views/admin/export/template.php:273
+#: views/admin/export/template.php:354
+#: views/admin/export/template.php:541
 msgid "You will not be able to reimport data to the parent products, and you will not be able to import these products to another site."
 msgstr ""
 
-#: views/admin/export/template.php:273
+#: views/admin/export/template.php:277
 #, php-format
 msgid "There are certain characters that cannot be included in an XML file unless they are wrapped in CDATA tags.<br/>Read more about CDATA tags: <a target='_blank' style='font-size: 12px;' href='%s'>%s</a>."
 msgstr ""
 
-#: views/admin/export/template.php:276
-#: views/admin/export/template.php:548
+#: views/admin/export/template.php:280
+#: views/admin/export/template.php:552
 msgid "Automatically wrap data in CDATA tags when it contains illegal characters"
 msgstr ""
 
-#: views/admin/export/template.php:280
-#: views/admin/export/template.php:556
+#: views/admin/export/template.php:284
+#: views/admin/export/template.php:560
 msgid "Always wrap data in CDATA tags"
 msgstr ""
 
-#: views/admin/export/template.php:284
-#: views/admin/export/template.php:564
+#: views/admin/export/template.php:288
+#: views/admin/export/template.php:568
 msgid "Never wrap data in CDATA tags"
 msgstr ""
 
-#: views/admin/export/template.php:286
-#: views/admin/export/template.php:567
+#: views/admin/export/template.php:290
+#: views/admin/export/template.php:571
 msgid "Warning: This may result in an invalid XML file"
 msgstr ""
 
-#: views/admin/export/template.php:310
+#: views/admin/export/template.php:314
 msgid "Separator:"
 msgstr ""
 
-#: views/admin/export/template.php:315
+#: views/admin/export/template.php:319
 msgid "CSV Format"
 msgstr ""
 
-#: views/admin/export/template.php:318
+#: views/admin/export/template.php:322
 msgid "Standard (RFC 4180)"
 msgstr ""
 
-#: views/admin/export/template.php:322
+#: views/admin/export/template.php:326
 msgid "Backslash-escaped (compatible with older WP All Import)"
 msgstr ""
 
-#: views/admin/export/template.php:324
+#: views/admin/export/template.php:328
 msgid "Standard CSV opens correctly in Excel, Google Sheets and current WP All Import. Backslash-escaped matches files from earlier versions of WP All Export."
 msgstr ""
 
-#: views/admin/export/template.php:329
+#: views/admin/export/template.php:333
 msgid "CSV Header Row"
 msgstr ""
 
-#: views/admin/export/template.php:333
+#: views/admin/export/template.php:337
 msgid "Include header row and column titles in export"
 msgstr ""
 
-#: views/admin/export/template.php:357
+#: views/admin/export/template.php:361
 msgid "Display each product in its own row"
 msgstr ""
 
-#: views/admin/export/template.php:359
+#: views/admin/export/template.php:363
 msgid "If an order contains multiple products, each product will have its own row. If disabled, each product will have its own column."
 msgstr ""
 
-#: views/admin/export/template.php:364
+#: views/admin/export/template.php:368
 #: views/admin/export/template/advanced_field_options.php:28
 msgid "Fill in empty columns"
 msgstr ""
 
-#: views/admin/export/template.php:367
+#: views/admin/export/template.php:371
 msgid "If enabled, each order item will appear as its own row with all order info filled in for every column. If disabled, order info will only display on one row with only the order item info displaying in additional rows."
 msgstr ""
 
-#: views/admin/export/template.php:381
+#: views/admin/export/template.php:385
 msgid "Remove empty columns from export file"
 msgstr ""
 
-#: views/admin/export/template.php:385
+#: views/admin/export/template.php:389
 msgid "When enabled, any column without data for at least one row will be removed from the generated export file."
 msgstr ""
 
-#: views/admin/export/template.php:401
+#: views/admin/export/template.php:405
 msgid "WPML"
 msgstr ""
 
-#: views/admin/export/template.php:411
+#: views/admin/export/template.php:415
 msgid "Language"
 msgstr ""
 
-#: views/admin/export/template.php:431
+#: views/admin/export/template.php:435
 msgid "Export Type"
 msgstr ""
 
-#: views/admin/export/template.php:436
+#: views/admin/export/template.php:440
 msgid "Choose your export type"
 msgstr ""
 
-#: views/admin/export/template.php:438
+#: views/admin/export/template.php:442
 msgid "Spreadsheet"
 msgstr ""
 
-#: views/admin/export/template.php:442
+#: views/admin/export/template.php:446
 msgid "Feed"
 msgstr ""
 
-#: views/admin/export/template.php:456
+#: views/admin/export/template.php:460
 msgid "CSV File"
 msgstr ""
 
-#: views/admin/export/template.php:457
+#: views/admin/export/template.php:461
 msgid "Excel File (XLS)"
 msgstr ""
 
-#: views/admin/export/template.php:458
+#: views/admin/export/template.php:462
 msgid "Excel File (XLSX)"
 msgstr ""
 
-#: views/admin/export/template.php:467
+#: views/admin/export/template.php:471
 msgid "Simple XML Feed"
 msgstr ""
 
-#: views/admin/export/template.php:468
+#: views/admin/export/template.php:472
 msgid "Custom XML Feed"
 msgstr ""
 
-#: views/admin/export/template.php:472
+#: views/admin/export/template.php:476
 msgid "Google Merchant Center Product Feed"
 msgstr ""
 
-#: views/admin/export/template.php:498
+#: views/admin/export/template.php:502
 msgid "XML Editor"
 msgstr ""
 
-#: views/admin/export/template.php:510
+#: views/admin/export/template.php:514
 msgid "Help"
 msgstr ""
 
-#: views/admin/export/template.php:541
+#: views/admin/export/template.php:545
 #, php-format
 msgid "There are certain characters that cannot be included in an XML file unless they are wrapped in CDATA tags.<br/>Read more about CDATA tags: <a target='_blank' href='%s' style='font-size: 12px;'>%s</a>."
 msgstr ""
 
-#: views/admin/export/template.php:596
+#: views/admin/export/template.php:601
 #: views/admin/export/template/functions_editor.php:31
 #: views/admin/settings/_tab_functions.php:9
 msgid "Function Editor"
 msgstr ""
 
-#: views/admin/export/template.php:615
+#: views/admin/export/template.php:621
 msgid "Save settings as a template"
 msgstr ""
 
-#: views/admin/export/template.php:618
+#: views/admin/export/template.php:624
 msgid "Template name..."
 msgstr ""
 
-#: views/admin/export/template.php:623
+#: views/admin/export/template.php:629
 msgid "Load Template..."
 msgstr ""
 
-#: views/admin/export/template.php:639
+#: views/admin/export/template.php:645
 msgid "The WooCommerce Export Add-On Pro Is Required to Export to Google Merchant Center."
 msgstr ""
 
-#: views/admin/export/template.php:673
+#: views/admin/export/template.php:679
 #: views/admin/export/template/add_new_field.php:402
 msgid "Available Data"
 msgstr ""
 
-#: views/admin/export/template.php:697
+#: views/admin/export/template.php:703
 msgid "Add Field To Export"
 msgstr ""
 
-#: views/admin/export/template.php:698
-#: views/admin/export/template.php:708
+#: views/admin/export/template.php:704
+#: views/admin/export/template.php:714
 msgid "Edit Export Field"
 msgstr ""
 
-#: views/admin/export/template.php:707
+#: views/admin/export/template.php:713
 msgid "Custom XML Feeds"
 msgstr ""
 
@@ -1982,7 +2096,7 @@ msgstr ""
 #: views/admin/export/template/add_new_field.php:416
 #: views/admin/manage/index.php:99
 #: views/admin/manage/index.php:250
-#: views/admin/manage/index.php:620
+#: views/admin/manage/index.php:623
 msgid "Delete"
 msgstr ""
 
@@ -2280,17 +2394,17 @@ msgid "Info & Options"
 msgstr ""
 
 #: views/admin/manage/index.php:98
-#: views/admin/manage/index.php:618
+#: views/admin/manage/index.php:621
 msgid "Bulk actions"
 msgstr ""
 
 #: views/admin/manage/index.php:100
-#: views/admin/manage/index.php:621
+#: views/admin/manage/index.php:624
 msgid "Toggle Client Mode"
 msgstr ""
 
 #: views/admin/manage/index.php:102
-#: views/admin/manage/index.php:627
+#: views/admin/manage/index.php:630
 msgid "Apply"
 msgstr ""
 
@@ -2303,93 +2417,101 @@ msgstr ""
 msgid "No previous exports found."
 msgstr ""
 
-#: views/admin/manage/index.php:321
+#: views/admin/manage/index.php:254
+msgid "Will not run:"
+msgstr ""
+
+#: views/admin/manage/index.php:324
 msgid "Google Merchant Center Info"
 msgstr ""
 
-#: views/admin/manage/index.php:343
+#: views/admin/manage/index.php:346
 #: views/admin/manage/templates.php:7
 msgid "Download Import Templates"
 msgstr ""
 
-#: views/admin/manage/index.php:470
+#: views/admin/manage/index.php:473
 msgid "triggered with cron"
 msgstr ""
 
-#: views/admin/manage/index.php:477
-#: views/admin/manage/index.php:492
-#: views/admin/manage/index.php:505
+#: views/admin/manage/index.php:480
+#: views/admin/manage/index.php:495
+#: views/admin/manage/index.php:508
 #, php-format
 msgid "last activity %s ago"
 msgstr ""
 
-#: views/admin/manage/index.php:483
+#: views/admin/manage/index.php:486
 msgid "currently processing with cron"
 msgstr ""
 
-#: views/admin/manage/index.php:498
+#: views/admin/manage/index.php:501
 msgid "Export currently in progress"
 msgstr ""
 
-#: views/admin/manage/index.php:514
-#: views/admin/manage/index.php:518
+#: views/admin/manage/index.php:517
+#: views/admin/manage/index.php:521
 #, php-format
 msgid "Export Attempt at %s"
 msgstr ""
 
-#: views/admin/manage/index.php:520
+#: views/admin/manage/index.php:523
 msgid "Export canceled"
 msgstr ""
 
-#: views/admin/manage/index.php:522
+#: views/admin/manage/index.php:525
 #, php-format
 msgid "Last run: %s"
 msgstr ""
 
-#: views/admin/manage/index.php:522
+#: views/admin/manage/index.php:525
 msgid "never"
 msgstr ""
 
-#: views/admin/manage/index.php:526
+#: views/admin/manage/index.php:529
 #, php-format
-msgid "%d Records Exported since"
-msgstr ""
+msgid "%d Record Exported since"
+msgid_plural "%d Records Exported since"
+msgstr[0] ""
+msgstr[1] ""
 
-#: views/admin/manage/index.php:532
+#: views/admin/manage/index.php:535
 #, php-format
-msgid "%d Records Exported"
-msgstr ""
+msgid "%d Record Exported"
+msgid_plural "%d Records Exported"
+msgstr[0] ""
+msgstr[1] ""
 
-#: views/admin/manage/index.php:540
+#: views/admin/manage/index.php:543
 #, php-format
 msgid "Format: %s"
 msgstr ""
 
-#: views/admin/manage/index.php:546
+#: views/admin/manage/index.php:549
 msgid "settings edited since last run"
 msgstr ""
 
-#: views/admin/manage/index.php:561
+#: views/admin/manage/index.php:564
 msgid "Run Export"
 msgstr ""
 
-#: views/admin/manage/index.php:565
+#: views/admin/manage/index.php:568
 msgid "Cancel Cron"
 msgstr ""
 
-#: views/admin/manage/index.php:576
+#: views/admin/manage/index.php:579
 msgid "Disable Export"
 msgstr ""
 
-#: views/admin/manage/index.php:581
+#: views/admin/manage/index.php:584
 msgid "Enable Export"
 msgstr ""
 
-#: views/admin/manage/index.php:623
+#: views/admin/manage/index.php:626
 msgid "Restore"
 msgstr ""
 
-#: views/admin/manage/index.php:624
+#: views/admin/manage/index.php:627
 msgid "Delete Permanently"
 msgstr ""
 
@@ -2490,11 +2612,35 @@ msgstr ""
 msgid "This tab was added by an add-on that is no longer rendering it."
 msgstr ""
 
+#: views/admin/settings/telemetry.php:9
+msgid "Usage Tracking"
+msgstr ""
+
+#: views/admin/settings/telemetry.php:13
+msgid "Usage data"
+msgstr ""
+
+#: views/admin/settings/telemetry.php:18
+msgid "Allow Usage Tracking"
+msgstr ""
+
+#: views/admin/settings/telemetry.php:20
+msgid "By allowing us to track usage data, we'll know which features, add-ons and export types to improve first."
+msgstr ""
+
+#: views/admin/settings/telemetry.php:20
+msgid "This setting applies to WP All Import and WP All Export."
+msgstr ""
+
+#: views/admin/settings/telemetry.php:23
+msgid "Save Settings"
+msgstr ""
+
 #: views/admin/settings/_fields.php:139
 #: views/admin/settings/_fields.php:196
 #: views/admin/settings/_fields.php:217
 #: views/admin/settings/_tab_cron.php:23
-#: views/admin/settings/_tab_support.php:22
+#: views/admin/settings/_tab_support.php:24
 #: views/admin/settings/_tab_zapier.php:24
 msgid "Copy"
 msgstr ""
@@ -2653,31 +2799,31 @@ msgstr ""
 msgid "Required to run exports on a schedule without setting up your own cron jobs. <a href=\"%1$s\" target=\"_blank\">Get your key</a>, or <a href=\"%2$s\" class=\"scheduling-subscribe-link\">subscribe</a>."
 msgstr ""
 
-#: views/admin/settings/_tab_support.php:4
+#: views/admin/settings/_tab_support.php:6
 msgid "Get help"
 msgstr ""
 
-#: views/admin/settings/_tab_support.php:5
+#: views/admin/settings/_tab_support.php:7
 msgid "Support answers faster when a system report is attached. It saves a round trip asking for your versions and limits."
 msgstr ""
 
-#: views/admin/settings/_tab_support.php:9
+#: views/admin/settings/_tab_support.php:11
 msgid "Contact support"
 msgstr ""
 
-#: views/admin/settings/_tab_support.php:13
+#: views/admin/settings/_tab_support.php:15
 msgid "System report"
 msgstr ""
 
-#: views/admin/settings/_tab_support.php:22
+#: views/admin/settings/_tab_support.php:24
 msgid "system report"
 msgstr ""
 
-#: views/admin/settings/_tab_support.php:29
+#: views/admin/settings/_tab_support.php:31
 msgid "Environment"
 msgstr ""
 
-#: views/admin/settings/_tab_support.php:32
+#: views/admin/settings/_tab_support.php:34
 msgid "Versions, server limits, and active plugins. No license keys, secret keys, site URLs, or export data. Your theme and plugin list are included, which on a client site may identify the build."
 msgstr ""
 
@@ -2768,35 +2914,51 @@ msgstr ""
 msgid "Click 'Revert to Functions File' to stop using WPCodeBox and restore your local functions file."
 msgstr ""
 
+#: views/admin/telemetry-notice.php:9
+msgid "Help make WP All Export better"
+msgstr ""
+
+#: views/admin/telemetry-notice.php:10
+msgid "Share how you use WP All Import and WP All Export, and we'll know which features, add-ons and export types to improve first. You can change this anytime in Settings."
+msgstr ""
+
+#: views/admin/telemetry-notice.php:12
+msgid "Allow"
+msgstr ""
+
+#: views/admin/telemetry-notice.php:13
+msgid "No thanks"
+msgstr ""
+
 #: wp-all-export-pro.php:35
 msgid "Please de-activate and remove the free version of the WP All Export before activating the paid version."
 msgstr ""
 
-#: wp-all-export-pro.php:498
-#: wp-all-export-pro.php:502
+#: wp-all-export-pro.php:484
+#: wp-all-export-pro.php:488
 #, php-format
 msgid "Uploads folder %s must be writable"
 msgstr ""
 
-#: wp-all-export-pro.php:506
+#: wp-all-export-pro.php:492
 msgid "<strong style=\"font-size:16px\">WP All Export Pro requires the User Export Add-On Pro</strong><p>Your User and Customer exports will not be able to run until you install the User Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>"
 msgstr ""
 
-#: wp-all-export-pro.php:507
-#: wp-all-export-pro.php:510
-#: wp-all-export-pro.php:515
-#: wp-all-export-pro.php:520
+#: wp-all-export-pro.php:493
+#: wp-all-export-pro.php:496
+#: wp-all-export-pro.php:501
+#: wp-all-export-pro.php:506
 msgid "Download Add-On"
 msgstr ""
 
-#: wp-all-export-pro.php:509
+#: wp-all-export-pro.php:495
 msgid "<strong style=\"font-size:16px\">WP All Export Pro requires the User Export Add-On Pro for Customer exports</strong><p>Your WooCommerce Customer exports will not be able to run until you install the User Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>"
 msgstr ""
 
-#: wp-all-export-pro.php:514
+#: wp-all-export-pro.php:500
 msgid "<strong style=\"font-size:16px\">WP All Export Pro requires the WooCommerce Export Add-On Pro</strong><p>Your Products, Orders, Reviews and Coupons exports will not be able to run until you install the WooCommerce Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>"
 msgstr ""
 
-#: wp-all-export-pro.php:519
+#: wp-all-export-pro.php:505
 msgid "<strong style=\"font-size:16px\">WP All Export Pro requires the ACF Export Add-On Pro</strong><p>Exports that contain ACF fields will not be able to run until you install the ACF Export Add-On Pro for WP All Export Pro. That add-on has been added to all customer accounts which had a WP All Export license before this requirement, free of charge.</p>"
 msgstr ""

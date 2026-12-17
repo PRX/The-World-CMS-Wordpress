@@ -791,11 +791,13 @@
 
 		    	$(selector).on('change', function(evt, params) {
 
+		    		var selectedField = (params && params.selected) ? params.selected : $(evt.target).val();
+
 		    		$('#wp_all_export_available_rules').html('<div class="wp_all_export_preloader" style="display:block;"></div>');
 
 		    		var date_fields = ['post_date', 'post_modified', 'comment_date', 'comment_parent_date', 'comment_parent_date_gmt', 'user_registered', 'cf__completed_date', 'product_date', '_date_paid'];
 
-	    			if ( date_fields.indexOf(params.selected) > -1 )
+	    			if ( date_fields.indexOf(selectedField) > -1 )
 		    		{
 		    			$('#date_field_notice').show();
 		    		}
@@ -809,7 +811,7 @@
 		    		var request = {
 						action: 'wpae_available_rules',
 						data: {
-							'selected' : params.selected,
+							'selected' : selectedField,
 							'type' : type,
 						},
 						security: wp_all_export_security
@@ -823,7 +825,8 @@
 							$('#wp_all_export_available_rules').html(response.html);
 							$('#wp_all_export_rule').chosen({width:"98%"});
 							$('#wp_all_export_rule').on('change', function(evt, params) {
-								if (params.selected == 'is_empty' || params.selected == 'is_not_empty')
+								var selectedRule = (params && params.selected) ? params.selected : $(evt.target).val();
+								if (selectedRule == 'is_empty' || selectedRule == 'is_not_empty')
 									$('#wp_all_export_value').hide();
 								else
 									$('#wp_all_export_value').show();
@@ -2610,13 +2613,14 @@
     	if ($el.val() == "" || $rule.val() == "") return;
 
     	var relunumber = $('.wp_all_export_filtering_rules').find('li').length + 1;
+    	var escapedValue = $('<div/>').text($val.val()).html().replace(/"/g, '&quot;');
 
     	var html = '<li id="item_'+ relunumber +'" class="dragging"><div class="drag-element">';
     		html += '<input type="hidden" value="'+ $el.val() +'" class="wp_all_export_xml_element" name="wp_all_export_xml_element['+relunumber+']"/>';
     		html += '<input type="hidden" value="'+ $el.find('option:selected').html() +'" class="wp_all_export_xml_element_title" name="wp_all_export_xml_element_title['+relunumber+']"/>';
     		html += '<input type="hidden" value="'+ $rule.val() +'" class="wp_all_export_rule" name="wp_all_export_rule['+relunumber+']"/>';
-    		html += '<input type="hidden" value="'+ $val.val() +'" class="wp_all_export_value" name="wp_all_export_value['+relunumber+']"/>';
-    		html += '<span class="rule_element">' + $el.find('option:selected').html() + '</span> <span class="rule_as_is">' + $rule.find('option:selected').html() + '</span> <span class="rule_condition_value">"' + $val.val() +'"</span>';
+    		html += '<input type="hidden" value="'+ escapedValue +'" class="wp_all_export_value" name="wp_all_export_value['+relunumber+']"/>';
+    		html += '<span class="rule_element">' + $el.find('option:selected').html() + '</span> <span class="rule_as_is">' + $rule.find('option:selected').html() + '</span> <span class="rule_condition_value">"' + escapedValue +'"</span>';
     		html += '<span class="condition"> <label for="rule_and_'+relunumber+'">AND</label><input id="rule_and_'+relunumber+'" type="radio" value="and" name="rule['+relunumber+']" checked="checked" class="rule_condition"/><label for="rule_or_'+relunumber+'">OR</label><input id="rule_or_'+relunumber+'" type="radio" value="or" name="rule['+relunumber+']" class="rule_condition"/> </span>';
     		html += '</div><a href="javascript:void(0);" class="icon-item remove-ico"></a></li>';
 

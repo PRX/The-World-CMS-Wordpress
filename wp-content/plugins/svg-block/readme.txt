@@ -1,10 +1,10 @@
 === SVG Block ===
 Contributors:      Mr2P
 Tags:              block, SVG, image, icon, button
-Requires PHP:      7.1
-Requires at least: 6.5
-Tested up to:      7.0
-Stable tag:        1.2.4
+Requires PHP:      8.0
+Requires at least: 6.9
+Tested up to:      7.2
+Stable tag:        1.3.2
 License:           GPL-3.0
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 Donate link:       https://boldblocks.net?utm_source=wp.org&utm_campaign=readme&utm_medium=link&utm_content=SVG+Block+Donate
@@ -46,8 +46,8 @@ If this plugin is useful for you, please do a quick review and [rate it](https:/
 
 Please check out my other plugins if you're interested:
 
-- **[Content Blocks Builder](https://wordpress.org/plugins/content-blocks-builder)** - This plugin turns the Block Editor into a powerful page builder by allowing you to create blocks, variations, and patterns directly in the Block Editor without needing a code editor.
-- **[Meta Field Block](https://wordpress.org/plugins/display-a-meta-field-as-block)** - A block to display custom fields as blocks on the front end. It supports custom fields for posts, terms, users, and setting fields. It can also be used in the Query Loop block.
+- **[Content Blocks Builder](https://wordpress.org/plugins/content-blocks-builder)** - Build custom layouts and blocks visually in the Block Editor without needing a code editor, using only core blocks and native Gutenberg features.
+- **[Meta Field Block](https://wordpress.org/plugins/display-a-meta-field-as-block)** - A single block to display custom fields in the Block Editor without coding. It supports ACF, MetaBox, WooCommerce, meta, rest field, shortcode and more. Works everywhere: in the Site Editor (FSE), the Block Editor, inside Query Loop, WooCommerce Product Collection, Term Query blocks, and even in template files.
 - **[Icon separator](https://wordpress.org/plugins/icon-separator)** - A tiny block just like the core/separator block but with the ability to add an icon.
 - **[Breadcrumb Block](https://wordpress.org/plugins/breadcrumb-block)** - A simple breadcrumb trail block that supports JSON-LD structured data and is compatible with WooCommerce.
 - **[Block Enhancements](https://wordpress.org/plugins/block-enhancements)** - Adds practical features to blocks like icons, box shadows, transforms, etc.
@@ -100,6 +100,41 @@ Anyone can use this plugin.
 7. Block's placeholder
 
 == Changelog ==
+
+= 1.3.2 =
+*Release Date - 15 December 2026*
+
+* Fixed - The attachment metadata filter returns the metadata, the strict callbacks of the other plugins no longer fail
+* Improved - The icon library cache, SVG-attachment filters
+* Improved - The color dropdown of the settings follows the border color of the editor
+
+= 1.3.1 =
+*Release Date - 10 December 2026*
+
+* Improved - The icon library loads faster by caching the sanitized SVG images of the media library
+* Improved - The icon library is available to users who can edit posts
+* Security - The icon library only returns the SVG images the current user is allowed to read
+* Fixed - Empty SVG uploads are rejected
+* Fixed - SVG dimensions with percentages or relative units are handled correctly
+* Fixed - Super admins can upload SVG images on every site
+
+= 1.3.0 =
+*Release Date - 03 December 2026*
+
+* Added - The settings of the button are available when the block has no link
+* Fixed - The setting of the aspect ratio of the block is reset with its attribute
+* Fixed - The elements of the SVG have an unique id in the editor
+* Fixed - The ARIA references of the SVG point to its elements
+* Fixed - The endpoint of the icon library returns a response instead of sending it
+* Fixed - The breakpoints of the plugin are sanitized
+* Fixed - The upload of an SVG image is rejected when it cannot be sanitized
+* Fixed - The markup of the SVG is sanitized before it is parsed into a DOM node
+* Improved - The deprecated formats of the block are covered
+* Security - The title and the description of the SVG are not parsed as markup
+* Security - The sanitizer of the SVG is updated to the version 1.1.1
+* Updated - The runtime dependencies are shipped with the plugin
+* Updated - Required PHP 8.0
+* Updated - Required WordPress 6.9
 
 = 1.2.4 =
 *Release Date - 07 May 2026*

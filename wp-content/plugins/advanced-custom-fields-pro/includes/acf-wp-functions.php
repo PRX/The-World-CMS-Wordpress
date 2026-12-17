@@ -285,12 +285,20 @@ function acf_get_object_id( $object ) {
  * serialized settings as HTML and can change string lengths, which corrupts them.
  * Settings must already be sanitized, see _acf_maybe_kses_internal_post_settings().
  *
+ * When `ID` belongs to a post of a different `post_type` (or to no post), a new post is
+ * inserted instead, so callers should use the returned post ID.
+ *
  * @since 6.8.11
  *
  * @param array $postarr Slashed post data, as passed to wp_insert_post().
  * @return integer|WP_Error The post ID on success. The value 0 or WP_Error on failure.
  */
 function acf_insert_or_update_internal_post( $postarr ) {
+	// Only update a post of the same type, so an unrelated post can't be overwritten through a supplied ID.
+	if ( ! empty( $postarr['ID'] ) && ! empty( $postarr['post_type'] ) && get_post_type( (int) $postarr['ID'] ) !== $postarr['post_type'] ) {
+		unset( $postarr['ID'] );
+	}
+
 	// Remember the exact content being saved, so other posts written by hooks during the save are still filtered.
 	$saving = acf_get_data( 'saving_internal_post_content' );
 	acf_set_data( 'saving_internal_post_content', $postarr['post_content'] ?? null );
@@ -317,16 +325,26 @@ function acf_insert_or_update_internal_post( $postarr ) {
  * @since 6.8.11
  * @internal
  *
- * @param array   $data                An array of slashed, sanitized post data.
- * @param array   $postarr             An array of sanitized post data.
- * @param array   $unsanitized_postarr An array of slashed yet unsanitized post data.
- * @param boolean $update              Whether this is an existing post being updated.
+ * @param array        $data                An array of slashed, sanitized post data.
+ * @param array        $postarr             An array of sanitized post data.
+ * @param array|object $unsanitized_postarr The slashed yet unsanitized post data, exactly as passed to
+ *                                          wp_insert_post(), which also accepts an object such as a WP_Post.
+ * @param boolean      $update              Whether this is an existing post being updated.
  * @return array
  */
 function _acf_preserve_internal_post_content( $data, $postarr, $unsanitized_postarr, $update = false ) {
 	$internal_post_types = array_merge( array( 'acf-field' ), acf_get_internal_post_types() );
 
-	if ( ! isset( $data['post_type'], $unsanitized_postarr['post_content'] ) || ! in_array( $data['post_type'], $internal_post_types, true ) ) {
+	if ( ! isset( $data['post_type'] ) || ! in_array( $data['post_type'], $internal_post_types, true ) ) {
+		return $data;
+	}
+
+	// wp_insert_post() passes its argument on before converting it to an array, so it may be an object.
+	if ( is_object( $unsanitized_postarr ) ) {
+		$unsanitized_postarr = get_object_vars( $unsanitized_postarr );
+	}
+
+	if ( ! is_array( $unsanitized_postarr ) || ! isset( $unsanitized_postarr['post_content'] ) ) {
 		return $data;
 	}
 
@@ -423,7 +441,7 @@ function _acf_maybe_kses_internal_post_settings( $settings ) {
  */
 function _acf_kses_post_deep_with_keys( $data ) {
 	if ( is_string( $data ) ) {
-		return preg_match( '~<[a-zA-Z/!?]~', $data ) ? wp_kses_post( $data ) : $data;
+		return preg_match( '~<[a-zA-Z/!?]~', $data ) ? wp_kses_post( acf_normalize_kses_ampersands( $data ) ) : $data;
 	}
 
 	if ( ! is_array( $data ) ) {

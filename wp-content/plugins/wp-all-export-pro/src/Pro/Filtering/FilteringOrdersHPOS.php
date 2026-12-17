@@ -130,7 +130,7 @@ class FilteringOrdersHPOS extends \Wpae\Pro\Filtering\FilteringCPT
                 $this->queryWhere .= "$this->ordersTableName.currency " . $this->parse_condition($rule);
                 break;
             case 'cf__order_key':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_operational_data AS operational_data ON ($this->ordersTableName.id = operational_data.order_id) ";
+                $this->queryJoin['operational_data'] = " INNER JOIN {$this->wpdb->prefix}wc_order_operational_data AS operational_data ON ($this->ordersTableName.id = operational_data.order_id) ";
                 $this->queryWhere .= " operational_data.order_key " . $this->parse_condition($rule);
                 break;
             case 'post_date':
@@ -138,7 +138,7 @@ class FilteringOrdersHPOS extends \Wpae\Pro\Filtering\FilteringCPT
                 $this->queryWhere .= "$this->ordersTableName.date_created_gmt " . $this->parse_condition($rule);
                 break;
             case 'cf__completed_date':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_operational_data AS operational_data ON ($this->ordersTableName.id = operational_data.order_id) ";
+                $this->queryJoin['operational_data'] = " INNER JOIN {$this->wpdb->prefix}wc_order_operational_data AS operational_data ON ($this->ordersTableName.id = operational_data.order_id) ";
                 $this->parse_date_field($rule);
                 $this->queryWhere .= "operational_data.date_completed_gmt " . $this->parse_condition($rule);
                 break;
@@ -158,87 +158,87 @@ class FilteringOrdersHPOS extends \Wpae\Pro\Filtering\FilteringCPT
                 $this->queryWhere .= "$this->ordersTableName.customer_note " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_first_name':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.first_name " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_last_name':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.last_name " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_company':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.company " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_address_1':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.address_1 " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_address_2':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.address_2 " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_city':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.city " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_state':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.state " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_postcode':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.postcode " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_country':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.country " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_email':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.email " . $this->parse_condition($rule);
                 break;
             case 'cf__billing_phone':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id) ";
+                $this->queryJoin['billing_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS billing_address ON ($this->ordersTableName.id = billing_address.order_id AND billing_address.address_type = 'billing') ";
                 $this->queryWhere .= "billing_address.phone " . $this->parse_condition($rule);
                 break;
             case 'cf__shipping_first_name':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id) ";
+                $this->queryJoin['shipping_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id AND shipping_address.address_type = 'shipping') ";
                 $this->queryWhere .= "shipping_address.first_name " . $this->parse_condition($rule);
                 break;
             case 'cf__shipping_last_name':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id) ";
+                $this->queryJoin['shipping_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id AND shipping_address.address_type = 'shipping') ";
                 $this->queryWhere .= "shipping_address.last_name " . $this->parse_condition($rule);
                 break;
             case 'cf__shipping_company':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id) ";
+                $this->queryJoin['shipping_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id AND shipping_address.address_type = 'shipping') ";
                 $this->queryWhere .= "shipping_address.company " . $this->parse_condition($rule);
                 break;
             case 'cf__shipping_address_1':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id) ";
+                $this->queryJoin['shipping_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id AND shipping_address.address_type = 'shipping') ";
                 $this->queryWhere .= "shipping_address.address_1 " . $this->parse_condition($rule);
                 break;
             case 'cf__shipping_address_2':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id) ";
+                $this->queryJoin['shipping_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id AND shipping_address.address_type = 'shipping') ";
                 $this->queryWhere .= "shipping_address.address_2 " . $this->parse_condition($rule);
                 break;
             case 'cf__shipping_city':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id) ";
+                $this->queryJoin['shipping_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id AND shipping_address.address_type = 'shipping') ";
                 $this->queryWhere .= "shipping_address.city " . $this->parse_condition($rule);
                 break;
             case 'cf__shipping_state':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id) ";
+                $this->queryJoin['shipping_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id AND shipping_address.address_type = 'shipping') ";
                 $this->queryWhere .= "shipping_address.state " . $this->parse_condition($rule);
                 break;
             case 'cf__shipping_postcode':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id) ";
+                $this->queryJoin['shipping_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id AND shipping_address.address_type = 'shipping') ";
                 $this->queryWhere .= "shipping_address.postcode " . $this->parse_condition($rule);
                 break;
             case 'cf__shipping_country':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id) ";
+                $this->queryJoin['shipping_address'] = " INNER JOIN {$this->wpdb->prefix}wc_order_addresses AS shipping_address ON ($this->ordersTableName.id = shipping_address.order_id AND shipping_address.address_type = 'shipping') ";
                 $this->queryWhere .= "shipping_address.country " . $this->parse_condition($rule);
                 break;
             case 'cf__created_via':
-                $this->queryJoin[] = " INNER JOIN {$this->wpdb->prefix}wc_order_operational_data AS operational_data ON ($this->ordersTableName.id = operational_data.order_id) ";
+                $this->queryJoin['operational_data'] = " INNER JOIN {$this->wpdb->prefix}wc_order_operational_data AS operational_data ON ($this->ordersTableName.id = operational_data.order_id) ";
                 $this->queryWhere .= "operational_data.created_via " . $this->parse_condition($rule);
                 break;
             case 'cf__transaction_id':

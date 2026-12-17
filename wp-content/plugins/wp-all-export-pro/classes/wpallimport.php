@@ -602,7 +602,7 @@ final class PMXE_Wpallimport
 						);
 					}
 
-					$field_options = unserialize($options['cc_options'][$ID]);
+					$field_options = unserialize($options['cc_options'][$ID], array('allowed_classes' => false));
 
 					// add ACF group ID to the template options
 					if( ! in_array($field_options['group_id'], self::$templateOptions['acf'])){
@@ -663,7 +663,7 @@ final class PMXE_Wpallimport
                             XmlExportWooCommerceReview::prepare_import_template($options, self::$templateOptions, $element_name, $ID);
                         }
                     }
-                    if(XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive()) {
+                    if(XmlExportEngine::$woo_order_export && (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive())) {
 
                         XmlExportWooCommerceOrder::prepare_import_template($options, self::$templateOptions, $element_name, $ID);
                     }
@@ -673,7 +673,7 @@ final class PMXE_Wpallimport
 						apply_filters("pmxe_{$addon}_addon_prepare_import_template", $options, self::$templateOptions, $element_name, $ID);
 					}
 
-                    $field_options = maybe_unserialize($options['cc_options'][$ID]);
+                    $field_options = \Wpae\App\Service\FieldValue::unserializeOptions($options['cc_options'][$ID]);
 
                     foreach (\XmlExportEngine::get_addons() as $addon) {
                         apply_filters("pmxe_{$addon}_addon_prepare_import_template", $options, self::$templateOptions, $element_name, $ID);

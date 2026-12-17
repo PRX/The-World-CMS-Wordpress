@@ -19,14 +19,14 @@ $random = uniqid();
                 <input type="radio" class="export_variations <?php if (PMXE_EDITION != 'paid') {
                     echo "variations_disabled";
                 } ?>"
-                    <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) { echo "disabled"; }?>
+                    <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive() && !XmlExportEngine::get_addons_service()->isWooCommerceProAddonActive()) { echo "disabled"; }?>
                        value="<?php echo esc_attr(XmlExportEngine::VARIABLE_PRODUCTS_EXPORT_PARENT_AND_VARIATION); ?>" <?php if ($post['export_variations'] == XmlExportEngine::VARIABLE_PRODUCTS_EXPORT_PARENT_AND_VARIATION && PMXE_EDITION == 'paid' && XmlExportEngine::get_addons_service()->isWooCommerceAddonActive()) { ?> checked="checked"  <?php } ?>
                        name="<?php echo esc_attr($random)?>_export_variations"/><?php esc_html_e("Export product variations and their parent products", 'wp_all_export_plugin'); ?>
             </label>
             <div class="sub-options sub-options-<?php echo esc_attr(XmlExportEngine::VARIABLE_PRODUCTS_EXPORT_PARENT_AND_VARIATION);?>">
                 <label style="display: block; margin-bottom: 8px;">
                     <input
-                           <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) { echo "disabled"; }?>
+                           <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive() && !XmlExportEngine::get_addons_service()->isWooCommerceProAddonActive()) { echo "disabled"; }?>
                            type="radio"
                            name="<?php echo esc_attr($random); ?>_export_variations_title_1"
                            value="<?php echo esc_attr(XmlExportEngine::VARIATION_USE_PARENT_TITLE); ?>"
@@ -38,7 +38,7 @@ $random = uniqid();
                 <div class="clear"></div>
                 <label style="display: block; margin-bottom: 8px;">
                     <input type="radio"
-                        <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) { echo "disabled"; }?>
+                        <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive() && !XmlExportEngine::get_addons_service()->isWooCommerceProAddonActive()) { echo "disabled"; }?>
                            name="<?php echo esc_attr($random); ?>_export_variations_title_1"
                            value="<?php echo esc_attr(XmlExportEngine::VARIATION_USE_DEFAULT_TITLE); ?>"
                         <?php if($post['export_variations_title'] == XmlExportEngine::VARIATION_USE_DEFAULT_TITLE) { ?>
@@ -52,14 +52,14 @@ $random = uniqid();
         <div style="margin: 6px 0;">
             <label>
                 <input type="radio" class="export_variations"
-                    <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) { echo "disabled"; }?>
+                    <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive() && !XmlExportEngine::get_addons_service()->isWooCommerceProAddonActive()) { echo "disabled"; }?>
                        value="<?php echo esc_attr(XmlExportEngine::VARIABLE_PRODUCTS_EXPORT_VARIATION); ?>" <?php if ($post['export_variations'] == XmlExportEngine::VARIABLE_PRODUCTS_EXPORT_VARIATION || PMXE_EDITION == 'free') { ?> checked="checked" <?php } ?>
                           name="<?php echo $random; ?>_export_variations"/><?php esc_html_e("Only export product variations", 'wp_all_export_plugin'); ?>
             </label>
             <div class="sub-options sub-options-<?php echo esc_attr(XmlExportEngine::VARIABLE_PRODUCTS_EXPORT_VARIATION); ?>">
                 <label style="display: block; margin-bottom: 8px;">
                     <input type="radio"
-                        <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) { echo "disabled"; }?>
+                        <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive() && !XmlExportEngine::get_addons_service()->isWooCommerceProAddonActive()) { echo "disabled"; }?>
                            name="<?php echo esc_attr($random); ?>_export_variations_title_2"
                               value="<?php echo esc_attr(XmlExportEngine::VARIATION_USE_PARENT_TITLE); ?>"
                               <?php if($post['export_variations_title'] == XmlExportEngine::VARIATION_USE_PARENT_TITLE) {?>
@@ -70,7 +70,7 @@ $random = uniqid();
                 <div class="clear"></div>
                 <label>
                     <input type="radio"
-                        <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) { echo "disabled"; }?>
+                        <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive() && !XmlExportEngine::get_addons_service()->isWooCommerceProAddonActive()) { echo "disabled"; }?>
 
                            name="<?php echo esc_attr($random); ?>_export_variations_title_2"
                               value="<?php echo esc_attr(XmlExportEngine::VARIATION_USE_DEFAULT_TITLE); ?>"
@@ -87,16 +87,19 @@ $random = uniqid();
                 <input type="radio" class="export_variations <?php if (PMXE_EDITION != 'paid') {
                     echo "variations_disabled";
                 } ?>"
-                    <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) { echo "disabled"; echo " checked"; }?>
+                    <?php if(XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive() && !XmlExportEngine::get_addons_service()->isWooCommerceProAddonActive()) { echo "disabled"; echo " checked"; }?>
 
                        value="<?php echo esc_attr(XmlExportEngine::VARIABLE_PRODUCTS_EXPORT_PARENT); ?>" <?php if ($post['export_variations'] == XmlExportEngine::VARIABLE_PRODUCTS_EXPORT_PARENT && PMXE_EDITION == 'paid') { ?> checked="checked" <?php } ?>
                           name="<?php echo $random?>_export_variations"/><?php esc_html_e("Only export parent products", 'wp_all_export_plugin'); ?>
             </label>
         </div>
-        <?php if( XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive() ){ ?>
-            <div class="wpallexport-free-edition-notice" style="padding: 20px; margin-bottom: 10px; display: block;">
+        <?php if( XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive() && !XmlExportEngine::get_addons_service()->isWooCommerceProAddonActive() ){ ?>
+            <div<?php
+                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Complete attribute from a fixed internal allowlist; escaping the fragment would break HTML quoting.
+                            echo \Wpae\Telemetry\Upsells::attribute('variations');
+                        ?> class="wpallexport-free-edition-notice" style="padding: 20px; margin-bottom: 10px; display: block;">
                 <p>The WooCommerce Export Add-On is required to export variations.</p>
-                <a style="margin: 1em 0;" class="upgrade_link" target="_blank" href="http://www.wpallimport.com/portal/discounts?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-variations">
+                <a style="margin: 1em 0;" class="upgrade_link" target="_blank" href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/portal/discounts?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-variations', 'export_variation_options')); ?>">
                     Purchase the WooCommerce Export Add-On</a>
             </div>
         <?php } ?>
