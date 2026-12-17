@@ -1,4 +1,4 @@
-FROM serversideup/php:8.5.13-fpm-apache
+FROM serversideup/php:8.5.14-fpm-apache-v5.2.8
 
 USER root
 
