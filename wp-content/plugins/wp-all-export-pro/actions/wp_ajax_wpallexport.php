@@ -4,6 +4,18 @@
  */
 function pmxe_wp_ajax_wpallexport()
 {
+    try {
+        pmxe_wpallexport_run();
+    } catch (\Throwable $e) {
+        \Wpae\Telemetry\Telemetry::failedCurrent($e);
+        throw $e;
+    } finally {
+        \Wpae\Telemetry\Telemetry::unwatch();
+    }
+}
+
+function pmxe_wpallexport_run()
+{
 
     if (!check_ajax_referer('wp_all_export_secure', 'security', false)) {
         exit(esc_html__('Security check', 'wp_all_export_plugin'));
@@ -53,6 +65,15 @@ function pmxe_wp_ajax_wpallexport()
 
     $exportOptions = $export->options + PMXE_Plugin::get_default_import_options();
 
+    if (! \Wpae\App\Service\PhpGate::isAllowed() && \Wpae\App\Service\PhpGate::optionsCallPhp($exportOptions)) {
+        pmxe_wpallexport_stop_on_php_blocked($export, false);
+    }
+
+    \Wpae\Telemetry\Telemetry::watch($export);
+    if ((int) $export->exported === 0) {
+        \Wpae\Telemetry\Telemetry::start($export, 'manual');
+    }
+
     wp_reset_postdata();
 
 	if(empty($exportOptions['cpt'])) {
@@ -86,7 +107,7 @@ function pmxe_wp_ajax_wpallexport()
     $errors = new WP_Error();
     $engine = new XmlExportEngine($exportOptions, $errors);
 
-    $posts_per_page = $exportOptions['records_per_iteration'];
+    $posts_per_page = (int) $exportOptions['records_per_iteration'];
 
     $defaultOrder = 'ASC';
 
@@ -97,13 +118,15 @@ function pmxe_wp_ajax_wpallexport()
     }
 
     if ($exportOptions['export_type'] == 'advanced') {
+        \Wpae\App\Service\PhpGate::requireAllowed();
+
         if (XmlExportEngine::$is_user_export) {
             add_action('pre_user_query', 'wp_all_export_pre_user_query', 10, 1);
-            $exportQuery = eval('return new WP_User_Query(array(' . $exportOptions['wp_query'] . ', \'offset\' => ' . $export->exported . ', \'number\' => ' . $posts_per_page . ' ));');
+            $exportQuery = eval('return new WP_User_Query(array(' . $exportOptions['wp_query'] . ', \'offset\' => ' . (int) $export->exported . ', \'number\' => ' . $posts_per_page . ' ));');
             remove_action('pre_user_query', 'wp_all_export_pre_user_query');
         } elseif (XmlExportEngine::$is_comment_export || XmlExportEngine::$is_woo_review_export) {
             add_action('comments_clauses', 'wp_all_export_comments_clauses', 10, 1);
-            $exportQuery = eval('return new WP_Comment_Query(array(' . $exportOptions['wp_query'] . ', \'offset\' => ' . $export->exported . ', \'number\' => ' . $posts_per_page . ' ));');
+            $exportQuery = eval('return new WP_Comment_Query(array(' . $exportOptions['wp_query'] . ', \'offset\' => ' . (int) $export->exported . ', \'number\' => ' . $posts_per_page . ' ));');
             remove_action('comments_clauses', 'wp_all_export_comments_clauses');
         }
         else {
@@ -113,7 +136,7 @@ function pmxe_wp_ajax_wpallexport()
 
             add_filter('posts_join', 'wp_all_export_posts_join', 10, 1);
             add_filter('posts_where', 'wp_all_export_posts_where', 10, 1);
-            $code = 'return new WP_Query(array(' . $exportOptions['wp_query'] . ', \'offset\' => ' . $export->exported . ', \'posts_per_page\' => ' . $posts_per_page . ' ));';
+            $code = 'return new WP_Query(array(' . $exportOptions['wp_query'] . ', \'offset\' => ' . (int) $export->exported . ', \'posts_per_page\' => ' . $posts_per_page . ' ));';
             $exportQuery = eval($code);
 
             remove_filter('posts_where', 'wp_all_export_posts_where');
@@ -397,8 +420,12 @@ function pmxe_wp_ajax_wpallexport()
 
     try {
         XmlCsvExport::export();
+    } catch (WpaePhpBlockedException $e) {
+        pmxe_wpallexport_stop_on_php_blocked($export, $wpml_switched);
     } catch (WpaeMethodNotFoundException | WpaeInvalidStringException | WpaeTooMuchRecursionException $e) {
         pmxe_wpallexport_stop_on_template_error($export, $e, $wpml_switched);
+    } catch (\Throwable $e) {
+        pmxe_wpallexport_stop_on_run_error($export, $e, $wpml_switched);
     }
 
     $export->set(array(
@@ -440,8 +467,12 @@ function pmxe_wp_ajax_wpallexport()
                         require_once PMXE_ROOT_DIR . '/classes/XMLWriter.php';
                         try {
                             file_put_contents(PMXE_Plugin::$session->file, PMXE_XMLWriter::preprocess_xml(XmlExportEngine::$exportOptions['custom_xml_template_footer']), FILE_APPEND);
+                        } catch (WpaePhpBlockedException $e) {
+                            pmxe_wpallexport_stop_on_php_blocked($export, $wpml_switched);
                         } catch (WpaeMethodNotFoundException | WpaeInvalidStringException | WpaeTooMuchRecursionException $e) {
                             pmxe_wpallexport_stop_on_template_error($export, $e, $wpml_switched);
+                        } catch (\Throwable $e) {
+                            pmxe_wpallexport_stop_on_run_error($export, $e, $wpml_switched);
                         }
                         break;
                     default:
@@ -568,6 +599,7 @@ function isAdvancedSingleItemExport($postCount, $foundPosts)
 
 function pmxe_wpallexport_stop_on_template_error($export, Exception $e, $wpml_switched)
 {
+    \Wpae\Telemetry\Telemetry::failed($export, $e);
     $export->set(array(
         'executing' => 0,
         'processing' => 0,
@@ -584,5 +616,51 @@ function pmxe_wpallexport_stop_on_template_error($export, Exception $e, $wpml_sw
         'message' => $message,
         'html' => $message,
     ), 422);
+    exit;
+}
+
+function pmxe_wpallexport_stop_on_php_blocked($export, $wpml_switched)
+{
+    $export->set(array(
+        'executing' => 0,
+        'processing' => 0,
+        'canceled' => 0
+    ))->save();
+
+    $message = esc_html(\Wpae\App\Service\PhpGate::blockedMessage());
+
+    \Wpae\WordPress\WpmlLanguage::restore($wpml_switched);
+    pmxe_send_json(array(
+        'status' => 422,
+        'code' => 'wpae_php_blocked',
+        'message' => $message,
+        'html' => $message,
+    ), 422);
+    exit;
+}
+
+function pmxe_wpallexport_stop_on_run_error($export, \Throwable $e, $wpml_switched)
+{
+    $export->set(array(
+        'executing' => 0,
+        'processing' => 0,
+        'canceled' => 0
+    ))->save();
+
+    error_log(sprintf('WP All Export: export #%d stopped: %s in %s on line %d', $export->id, $e->getMessage(), $e->getFile(), $e->getLine()));
+
+    $message = wp_kses_post($e->getMessage());
+    if (!$e instanceof \Wpae\App\Service\Addons\AddonNotFoundException) {
+        /* translators: 1: file name, 2: line number */
+        $message .= ' ' . esc_html(sprintf(__('(%1$s, line %2$d)', 'wp_all_export_plugin'), basename($e->getFile()), $e->getLine()));
+    }
+
+    \Wpae\WordPress\WpmlLanguage::restore($wpml_switched);
+    pmxe_send_json(array(
+        'status' => 500,
+        'code' => 'wpae_run_error',
+        'message' => $message,
+        'html' => $message,
+    ), 500);
     exit;
 }

@@ -75,9 +75,9 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Render the block on the server.
 		 *
-		 * @param string   $block_content
-		 * @param array    $block
-		 * @param WP_Block $block_instance
+		 * @param string   $block_content  The block content.
+		 * @param array    $block          The block.
+		 * @param WP_Block $block_instance The block instance.
 		 * @return string
 		 */
 		public function svg_block_render_block( $block_content, $block, $block_instance ) {
@@ -111,25 +111,46 @@ if ( ! class_exists( Style::class ) ) :
 			// Give the SVG an unique id.
 			if ( $title || $description ) {
 				if ( $block_reader->next_tag( 'svg' ) ) {
-					$id = \uniqid();
+					$id = wp_unique_id( 'svg_block_' );
 					$block_reader->set_bookmark( 'svg' );
-					$block_reader->set_attribute( 'id', "svg_block_{$id}" );
+					$block_reader->set_attribute( 'id', $id );
 					$block_reader->set_attribute( 'role', 'img' );
 
-					if ( $title ) {
-						$block_reader->set_attribute( 'aria-labelledby', "svg_block_{$id}_title" );
-						if ( $block_reader->next_tag( 'title' ) ) {
-							$block_reader->set_attribute( 'id', "svg_block_{$id}_title" );
+					// The title and the description are the elements of the
+					// SVG, the ARIA references have to point to them. The
+					// blocks that were saved before the plugin added the
+					// elements have no title and no description in their
+					// markup, a reference to an element that does not exist
+					// is of no use to a screen reader.
+					$title_id = '';
+					$desc_id  = '';
 
-							$block_reader->seek( 'svg' );
+					if ( $title ) {
+						$block_reader->seek( 'svg' );
+
+						if ( $block_reader->next_tag( 'title' ) ) {
+							$title_id = $id . '_title';
+							$block_reader->set_attribute( 'id', $title_id );
 						}
 					}
 
 					if ( $description ) {
-						$block_reader->set_attribute( 'aria-describedby', "svg_block_{$id}_desc" );
+						$block_reader->seek( 'svg' );
+
 						if ( $block_reader->next_tag( 'desc' ) ) {
-							$block_reader->set_attribute( 'id', "svg_block_{$id}_desc" );
+							$desc_id = $id . '_desc';
+							$block_reader->set_attribute( 'id', $desc_id );
 						}
+					}
+
+					$block_reader->seek( 'svg' );
+
+					if ( $title_id ) {
+						$block_reader->set_attribute( 'aria-labelledby', $title_id );
+					}
+
+					if ( $desc_id ) {
+						$block_reader->set_attribute( 'aria-describedby', $desc_id );
 					}
 
 					$block_reader->release_bookmark( 'svg' );
@@ -151,7 +172,7 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Enqueue dynamic style for classic themes
 		 *
-		 * @param string $style
+		 * @param string $style The style.
 		 * @return void
 		 */
 		private function enqueue_block_style_for_classic_themes( $style ) {
@@ -225,8 +246,8 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Render style
 		 *
-		 * @param string $block_content
-		 * @param array  $block
+		 * @param string $block_content The block content.
+		 * @param array  $block         The block.
 		 * @return string
 		 */
 		public function render_block_style( $block_content, $block ) {
@@ -268,8 +289,8 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Get block dynamic style
 		 *
-		 * @param array  $block
-		 * @param string $selector
+		 * @param array  $block    The block.
+		 * @param string $selector The selector.
 		 * @return string
 		 */
 		private function get_block_style( $block, $selector ) {
@@ -285,7 +306,10 @@ if ( ! class_exists( Style::class ) ) :
 			$inner_classes = [];
 
 			// Build settings.
-			$settings = array_merge( $block['attrs'], $block['attrs']['boldblocks'] );
+			// The attributes are optional, a block can be saved without them.
+			$attrs      = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : [];
+			$boldblocks = isset( $attrs['boldblocks'] ) && is_array( $attrs['boldblocks'] ) ? $attrs['boldblocks'] : [];
+			$settings   = array_merge( $attrs, $boldblocks );
 
 			// Get responsive settings.
 			$breakpoints = $this->get_breakpoints();
@@ -422,10 +446,10 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Build custom style
 		 *
-		 * @param array $args
-		 * @param array &$style_array
-		 * @param array &$classes
-		 * @param array &$inner_classes
+		 * @param array $args          The args.
+		 * @param array $style_array   The style array.
+		 * @param array $classes       The classes.
+		 * @param array $inner_classes The inner classes.
 		 * @return string
 		 */
 		private function build_style( $args, &$style_array, &$classes, &$inner_classes ) {
@@ -473,9 +497,9 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Add style to the style array
 		 *
-		 * @param string $style
-		 * @param array  &$style_array
-		 * @param array  $args
+		 * @param string $style       The style.
+		 * @param array  $style_array The style array.
+		 * @param array  $args        The args.
 		 * @return void
 		 */
 		private function add_to_style_array( $style, &$style_array, $args ) {
@@ -493,16 +517,17 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Build style for z-index
 		 *
-		 * @param array $args
-		 * @param array &$style_array
-		 * @param array &$classes
+		 * @param array $args The args.
 		 * @return array
 		 */
-		private function build_zindex_style( $args, &$style_array, &$classes ) {
+		private function build_zindex_style( $args ) {
 			$styles = [];
 			$value  = $args['value'] ?? null;
 			if ( $this->is_valid_value( $value ) ) {
-				$styles['--svg--zindex'] = $value;
+				$zindex = $this->sanitize_css_value( $value );
+				if ( $this->is_valid_value( $zindex ) ) {
+					$styles['--svg--zindex'] = $zindex;
+				}
 			}
 
 			return $styles;
@@ -511,13 +536,10 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Build style for a color property
 		 *
-		 * @param array $args
-		 * @param array &$style_array
-		 * @param array &$classes
-		 * @param array &$inner_classes
+		 * @param array $args The args.
 		 * @return array
 		 */
-		private function build_color_style( $args, &$style_array, &$classes, &$inner_classes ) {
+		private function build_color_style( $args ) {
 			$styles = [];
 			$value  = $args['value'] ?? null;
 			if ( $this->is_valid_value( $value ) ) {
@@ -533,13 +555,10 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Build style for a shadow property
 		 *
-		 * @param array $args
-		 * @param array &$style_array
-		 * @param array &$classes
-		 * @param array &$inner_classes
+		 * @param array $args The args.
 		 * @return array
 		 */
-		private function build_shadow_style( $args, &$style_array, &$classes, &$inner_classes ) {
+		private function build_shadow_style( $args ) {
 			$styles = [];
 			$value  = $args['value'] ?? null;
 			if ( $value && is_array( $value ) ) {
@@ -547,10 +566,10 @@ if ( ! class_exists( Style::class ) ) :
 					function ( $shadow ) {
 						$shadow_styles = [
 							'inset'  => $shadow['inset'] ?? false ? 'inset' : '',
-							'x'      => $shadow['x'] ?? '0px',
-							'y'      => $shadow['y'] ?? '0px',
-							'blur'   => $shadow['blur'] ?? '0px',
-							'spread' => $shadow['spread'] ?? '0px',
+							'x'      => $this->sanitize_css_value( $shadow['x'] ?? '0px' ),
+							'y'      => $this->sanitize_css_value( $shadow['y'] ?? '0px' ),
+							'blur'   => $this->sanitize_css_value( $shadow['blur'] ?? '0px' ),
+							'spread' => $this->sanitize_css_value( $shadow['spread'] ?? '0px' ),
 						];
 
 						$color = $this->get_css_color_value( $shadow['color'] ?? '' );
@@ -572,10 +591,10 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Build responsive style
 		 *
-		 * @param array $args
-		 * @param array &$responsive_style_array
-		 * @param array &$classes
-		 * @param array &$inner_classes
+		 * @param array $args                   The args.
+		 * @param array $responsive_style_array The responsive style array.
+		 * @param array $classes                The classes.
+		 * @param array $inner_classes          The inner classes.
 		 * @return string
 		 */
 		private function build_responsive_style( $args, &$responsive_style_array, &$classes, &$inner_classes ) {
@@ -674,7 +693,7 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Build style for spacing properties
 		 *
-		 * @param array $args
+		 * @param array $args The args.
 		 * @return string
 		 */
 		private function build_spacing_style( $args ) {
@@ -717,7 +736,7 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Build style for size properties
 		 *
-		 * @param array $args
+		 * @param array $args The args.
 		 * @return string
 		 */
 		private function build_size_style( $args ) {
@@ -725,8 +744,11 @@ if ( ! class_exists( Style::class ) ) :
 			$value       = $args['value'] ?? [];
 			if ( $this->is_valid_value( $value['value'] ?? null ) ) {
 				$property = $args['var'] ?? '';
+				$size     = $this->sanitize_css_value( $value['value'] );
 
-				$style_array[ '--svg--' . $property ] = $value['value'];
+				if ( $this->is_valid_value( $size ) ) {
+					$style_array[ '--svg--' . $property ] = $size;
+				}
 			}
 
 			return $style_array;
@@ -735,14 +757,17 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Build style for justify alignment
 		 *
-		 * @param array $args
+		 * @param array $args The args.
 		 * @return string
 		 */
 		private function build_justify_alignment_style( $args ) {
 			$style_array = [];
 			$value       = $args['value'] ?? null;
 			if ( $this->is_valid_value( $value ) ) {
-				$style_array['--svg--justify-alignment'] = $value;
+				$alignment = $this->sanitize_css_value( $value );
+				if ( $this->is_valid_value( $alignment ) ) {
+					$style_array['--svg--justify-alignment'] = $alignment;
+				}
 			}
 
 			return $style_array;
@@ -751,7 +776,7 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Build style for border
 		 *
-		 * @param array $args
+		 * @param array $args The args.
 		 * @return string
 		 */
 		private function build_border_style( $args ) {
@@ -760,13 +785,22 @@ if ( ! class_exists( Style::class ) ) :
 			if ( $this->is_valid_value( $value ) ) {
 				$borders = [];
 				if ( $this->is_valid_value( $value['width'] ?? null ) ) {
-					$borders[] = $value['width'];
+					$width = $this->sanitize_css_value( $value['width'] );
+					if ( $this->is_valid_value( $width ) ) {
+						$borders[] = $width;
+					}
 				}
 				if ( $this->is_valid_value( $value['style'] ?? null ) ) {
-					$borders[] = $value['style'];
+					$border_style = $this->sanitize_css_value( $value['style'] );
+					if ( $this->is_valid_value( $border_style ) ) {
+						$borders[] = $border_style;
+					}
 				}
 				if ( $this->is_valid_value( $value['color'] ?? null ) ) {
-					$borders[] = $this->get_css_color_value( $value['color'] );
+					$color = $this->get_css_color_value( $value['color'] );
+					if ( $this->is_valid_value( $color ) ) {
+						$borders[] = $color;
+					}
 				}
 
 				$border_style = implode( ' ', $borders );
@@ -781,17 +815,17 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Build style for border radius
 		 *
-		 * @param array $args
+		 * @param array $args The args.
 		 * @return string
 		 */
 		private function build_border_radius_style( $args ) {
 			$style_array = [];
 			$value       = $args['value'] ?? null;
 			if ( $this->is_valid_value( $value ) ) {
-				$top_left     = $value['top-left'] ?? null;
-				$top_right    = $value['top-right'] ?? null;
-				$bottom_right = $value['bottom-right'] ?? null;
-				$bottom_left  = $value['bottom-left'] ?? null;
+				$top_left     = $this->sanitize_css_value( $value['top-left'] ?? null );
+				$top_right    = $this->sanitize_css_value( $value['top-right'] ?? null );
+				$bottom_right = $this->sanitize_css_value( $value['bottom-right'] ?? null );
+				$bottom_left  = $this->sanitize_css_value( $value['bottom-left'] ?? null );
 
 				if ( $top_left || $top_right || $bottom_right || $bottom_left ) {
 					$top_left     = ! $this->is_valid_value( $top_left ) ? 0 : $top_left;
@@ -832,7 +866,7 @@ if ( ! class_exists( Style::class ) ) :
 						'mediaQuery' => '@media (min-width: 768px){##CONTENT##}',
 					],
 					'lg' => [
-						'breakpoint' =>  '1024px',
+						'breakpoint' => '1024px',
 						'mediaQuery' => '@media (min-width: 1024px){##CONTENT##}',
 					],
 				];
@@ -840,9 +874,9 @@ if ( ! class_exists( Style::class ) ) :
 					$cbb_breakpoints = get_option( 'cbb_breakpoints' );
 					if ( $cbb_breakpoints ) {
 						$cbb_breakpoints = array_column( $cbb_breakpoints, null, 'prefix' );
-						$sm_breakpoint   = $cbb_breakpoints['sm']['breakpoint'] ?? 576;
-						$md_breakpoint   = $cbb_breakpoints['md']['breakpoint'] ?? 768;
-						$lg_breakpoint   = $cbb_breakpoints['lg']['breakpoint'] ?? 1024;
+						$sm_breakpoint   = absint( $cbb_breakpoints['sm']['breakpoint'] ?? 576 );
+						$md_breakpoint   = absint( $cbb_breakpoints['md']['breakpoint'] ?? 768 );
+						$lg_breakpoint   = absint( $cbb_breakpoints['lg']['breakpoint'] ?? 1024 );
 
 						$breakpoints = [
 							'sm' => [
@@ -862,33 +896,66 @@ if ( ! class_exists( Style::class ) ) :
 				}
 
 				// Cache the result.
-				$this->breakpoints = apply_filters( 'boldblocks_svg_block_get_breakpoints', $breakpoints );
+				$this->breakpoints = $this->sanitize_breakpoints(
+					apply_filters( 'boldblocks_svg_block_get_breakpoints', $breakpoints )
+				);
 			}
 
 			return $this->breakpoints;
 		}
 
 		/**
+		 * Sanitize the breakpoints.
+		 *
+		 * The breakpoints are interpolated into the media queries of the CSS
+		 * of the plugin, the values have to be numbers. A value that is not
+		 * a number closes the media query and it adds rules to the CSS of
+		 * every page of the site.
+		 *
+		 * @param array $breakpoints The breakpoints.
+		 * @return array The sanitized breakpoints.
+		 */
+		private function sanitize_breakpoints( $breakpoints ) {
+			$sanitized = [];
+
+			foreach ( (array) $breakpoints as $prefix => $breakpoint ) {
+				$prefix      = sanitize_key( $prefix );
+				$value       = absint( $breakpoint['breakpoint'] ?? 0 );
+				$media_query = $breakpoint['mediaQuery'] ?? '';
+
+				// The media query is a template with the content of the
+				// block, it only holds the width of the breakpoint.
+				if ( 1 !== preg_match( '/^@media \(min-width: (\d+)px\)\{##CONTENT##\}$/', $media_query, $matches ) ) {
+					$media_query = '';
+				} else {
+					$media_query = '@media (min-width: ' . absint( $matches[1] ) . 'px){##CONTENT##}';
+				}
+
+				$sanitized[ $prefix ] = [
+					'breakpoint' => $value . 'px',
+					'mediaQuery' => $media_query,
+				];
+			}
+
+			return $sanitized;
+		}
+
+		/**
 		 * Generate block selector.
 		 *
-		 * @param string $block_name
-		 * @param string $prefix
 		 * @return string
 		 */
 		private function generate_selector() {
-			// Generate an unique value.
-			// $id = \uniqid();
-
-			// Buil selector.
+			// Build selector.
 			return wp_unique_id( 'svg-b-' );
 		}
 
 		/**
 		 * Add CSS class to block wrapper
 		 *
-		 * @param string  $block_content
-		 * @param string  $classes
-		 * @param boolean $is_inner
+		 * @param string  $block_content The block content.
+		 * @param string  $classes       The classes.
+		 * @param boolean $is_inner      The is inner.
 		 * @return string
 		 */
 		private function add_class_to_block( $block_content, $classes, $is_inner = false ) {
@@ -904,17 +971,17 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Detect a value is valid
 		 *
-		 * @param mixed $value
+		 * @param mixed $value The value.
 		 * @return boolean
 		 */
 		private function is_valid_value( $value ) {
-			return isset( $value ) && $value !== '';
+			return isset( $value ) && '' !== $value;
 		}
 
 		/**
 		 * Detect a value is string
 		 *
-		 * @param mixed $value
+		 * @param mixed $value The value.
 		 * @return boolean
 		 */
 		private function is_valid_string_value( $value ) {
@@ -924,7 +991,7 @@ if ( ! class_exists( Style::class ) ) :
 		/**
 		 * Get value for spacing var
 		 *
-		 * @param string $value
+		 * @param string $value The value.
 		 * @return string
 		 */
 		private function get_spacing_value( $value ) {
@@ -936,19 +1003,19 @@ if ( ! class_exists( Style::class ) ) :
 				preg_match( '/var:preset\|spacing\|(.+)/', $value, $slug );
 
 				if ( ! $slug ) {
-					return $value;
+					return '';
 				}
 
-				return "var(--wp--preset--spacing--{$slug[1]})";
+				return 'var(--wp--preset--spacing--' . sanitize_key( $slug[1] ) . ')';
 			}
 
-			return $value;
+			return $this->sanitize_css_value( $value );
 		}
 
 		/**
 		 * Get CSS value for a color object.
 		 *
-		 * @param array $color_array
+		 * @param array $color_array The color array.
 		 * @return string
 		 */
 		private function get_css_color_value( $color_array ) {
@@ -956,13 +1023,13 @@ if ( ! class_exists( Style::class ) ) :
 
 			if ( is_array( $color_array ) && ! empty( $color_array ) ) {
 				if ( $color_array['gradientSlug'] ?? false ) {
-					$value = "var(--wp--preset--gradient--{$color_array['gradientSlug']}, {$color_array['gradientValue']})";
+					$value = 'var(--wp--preset--gradient--' . sanitize_key( $color_array['gradientSlug'] ) . ', ' . $this->sanitize_css_value( $color_array['gradientValue'] ?? '' ) . ')';
 				} elseif ( $color_array['gradientValue'] ?? false ) {
-					$value = $color_array['gradientValue'];
+					$value = $this->sanitize_css_value( $color_array['gradientValue'] );
 				} elseif ( $color_array['slug'] ?? false ) {
-					$value = "var(--wp--preset--color--{$color_array['slug']}, {$color_array['value']})";
+					$value = 'var(--wp--preset--color--' . sanitize_key( $color_array['slug'] ) . ', ' . $this->sanitize_css_value( $color_array['value'] ?? '' ) . ')';
 				} elseif ( $color_array['value'] ?? false ) {
-					$value = $color_array['value'];
+					$value = $this->sanitize_css_value( $color_array['value'] );
 				}
 			}
 
@@ -970,9 +1037,49 @@ if ( ! class_exists( Style::class ) ) :
 		}
 
 		/**
+		 * Sanitize a value before it is used in a CSS declaration.
+		 *
+		 * Block attributes are user controlled. Interpolating them into the
+		 * generated CSS without validation allows arbitrary CSS rules to be
+		 * injected into every page that renders the block.
+		 *
+		 * @param mixed $value The value to sanitize.
+		 * @return string
+		 */
+		private function sanitize_css_value( $value ) {
+			if ( ! is_scalar( $value ) || is_bool( $value ) ) {
+				return '';
+			}
+
+			$value = trim( (string) $value );
+
+			if ( '' === $value ) {
+				return '';
+			}
+
+			// Characters that can terminate a declaration or a rule.
+			if ( preg_match( '/[;{}<>\\\\]/', $value ) ) {
+				return '';
+			}
+
+			// Comments can be used to hide the injected content.
+			if ( false !== strpos( $value, '/*' ) || false !== strpos( $value, '*/' ) ) {
+				return '';
+			}
+
+			// Functions that can load or run code.
+			if ( preg_match( '/\b(?:url|expression|javascript|vbscript|data|attr)\s*\(/i', $value ) ) {
+				return '';
+			}
+
+			// Control characters.
+			return (string) preg_replace( '/[\x00-\x1F\x7F]/', '', $value );
+		}
+
+		/**
 		 * Detect a responsive value is valid
 		 *
-		 * @param mixed $value
+		 * @param mixed $value The value.
 		 * @return boolean
 		 */
 		private function is_valid_responsive_value( $value ) {

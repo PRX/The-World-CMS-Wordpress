@@ -85,6 +85,10 @@ function pmxe_wp_ajax_wpae_filtering_count(){
     } catch (\Wpae\App\Service\Addons\AddonNotFoundException $e) {
 	    \Wpae\WordPress\WpmlLanguage::restore($wpml_switched);
 	    die($e->getMessage());
+    } catch (WpaePhpBlockedException $e) {
+	    ob_end_clean();
+	    \Wpae\WordPress\WpmlLanguage::restore($wpml_switched);
+	    exit(json_encode(array('html' => '<div class="founded_records"><h4>' . esc_html($e->getMessage()) . '</h4></div>', 'found_records' => 0, 'hasVariations' => false)));
     }
 
 	PMXE_Plugin::$session->set('whereclause', $filters->get('queryWhere'));
@@ -98,6 +102,14 @@ function pmxe_wp_ajax_wpae_filtering_count(){
 
 	$is_products_export = ($post['cpt'] == 'product' and class_exists('WooCommerce'));
 	$is_orders_export = ($post['cpt'] == 'shop_order' and class_exists('WooCommerce'));
+
+	if ($post['export_type'] == 'advanced' && ! \Wpae\App\Service\PhpGate::isAllowed())
+	{
+		ob_end_clean();
+		\Wpae\WordPress\WpmlLanguage::restore($wpml_switched);
+		$html = '<div class="founded_records"><h4>' . esc_html(\Wpae\App\Service\PhpGate::wpQueryDisabledMessage()) . '</h4></div>';
+		exit(json_encode(array('html' => $html, 'found_records' => 0, 'hasVariations' => false)));
+	}
 
 	if ($post['export_type'] == 'advanced')
 	{

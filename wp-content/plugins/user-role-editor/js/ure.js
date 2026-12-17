@@ -292,13 +292,15 @@ var ure_main = {
     
 
     sizes_update: function () {
-        
-        var width = jQuery('#ure_caps_td').css('width');
+
         var el = jQuery('#ure_caps_list_container');
-        el.css('width', width);
-        var height = jQuery('#ure_caps_td').css('height');
-        el.css('max-height', height);
-        
+        el.css('width', '100%');
+        var maxH = Math.min( 720, jQuery( window ).height() - 250 );
+        if ( maxH < 300 ) {
+            maxH = 300;
+        }
+        el.css('max-height', maxH + 'px');
+
     },
 
 

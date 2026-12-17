@@ -24,7 +24,7 @@ function pmxe_wp_loaded() {
         $zapier_api_key = PMXE_Plugin::getInstance()->getOption('zapier_api_key');
 
         $response = [];
-        if (!empty($zapier_api_key) and $zapier_api_key == $_GET['api_key']) {
+        if (!empty($zapier_api_key) and wp_all_export_secret_matches( $zapier_api_key, $_GET['api_key'] )) {
 
             pmxe_gate_zapier_refusal();
 
@@ -58,7 +58,7 @@ function pmxe_wp_loaded() {
         pmxe_set_max_execution_time();
         $zapier_api_key = PMXE_Plugin::getInstance()->getOption('zapier_api_key');
 
-        if ( ! empty($zapier_api_key) and $zapier_api_key == $_GET['api_key'] )
+        if ( ! empty($zapier_api_key) and wp_all_export_secret_matches( $zapier_api_key, $_GET['api_key'] ) )
         {
             pmxe_gate_zapier_refusal();
 
@@ -89,7 +89,7 @@ function pmxe_wp_loaded() {
         pmxe_set_max_execution_time();
         $zapier_api_key = PMXE_Plugin::getInstance()->getOption('zapier_api_key');
 
-        if ( ! empty($zapier_api_key) and $zapier_api_key == $_GET['api_key'] )
+        if ( ! empty($zapier_api_key) and wp_all_export_secret_matches( $zapier_api_key, $_GET['api_key'] ) )
         {
             pmxe_gate_zapier_refusal();
 
@@ -117,7 +117,7 @@ function pmxe_wp_loaded() {
         pmxe_set_max_execution_time();
         $zapier_api_key = PMXE_Plugin::getInstance()->getOption('zapier_api_key');
 
-        if ( ! empty($zapier_api_key) and $zapier_api_key == $_GET['api_key'] )
+        if ( ! empty($zapier_api_key) and wp_all_export_secret_matches( $zapier_api_key, $_GET['api_key'] ) )
         {
             pmxe_gate_zapier_refusal();
 
@@ -143,7 +143,7 @@ function pmxe_wp_loaded() {
         pmxe_set_max_execution_time();
         $zapier_api_key = PMXE_Plugin::getInstance()->getOption('zapier_api_key');
 
-        if ( ! empty($zapier_api_key) and $zapier_api_key == $_GET['api_key'] )
+        if ( ! empty($zapier_api_key) and wp_all_export_secret_matches( $zapier_api_key, $_GET['api_key'] ) )
         {
             pmxe_gate_zapier_refusal();
 
@@ -179,7 +179,7 @@ function pmxe_wp_loaded() {
         pmxe_set_max_execution_time();
         $zapier_api_key = PMXE_Plugin::getInstance()->getOption('zapier_api_key');
 
-        if ( ! empty($zapier_api_key) and $zapier_api_key == $_GET['api_key'] )
+        if ( ! empty($zapier_api_key) and wp_all_export_secret_matches( $zapier_api_key, $_GET['api_key'] ) )
         {
             pmxe_gate_zapier_refusal();
 
@@ -288,7 +288,7 @@ function pmxe_wp_loaded() {
         pmxe_set_max_execution_time();
         $zapier_api_key = PMXE_Plugin::getInstance()->getOption('zapier_api_key');
 
-        if ( ! empty($zapier_api_key) and $zapier_api_key == $_GET['api_key'] )
+        if ( ! empty($zapier_api_key) and wp_all_export_secret_matches( $zapier_api_key, $_GET['api_key'] ) )
         {
             pmxe_gate_zapier_refusal();
 
@@ -435,7 +435,8 @@ function pmxe_wp_loaded() {
                     ||
                     ($export->options['export_type'] == 'advanced' && $export->options['wp_query_selector'] == 'wp_user_query' && !$addons->isUserAddonActive())
                 ) {
-                    die(wp_kses_post(\__('The User Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin')));
+                    \Wpae\Telemetry\Telemetry::addonRequired('user', $export->options, $export, 'cron');
+                    die(\Wpae\Telemetry\Telemetry::links(wp_kses_post(\__('The User Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin')), 'addon_required'));
                 }
 
                 if(
@@ -444,7 +445,8 @@ function pmxe_wp_loaded() {
                     (!$addons->isWooCommerceAddonActive() && strpos($export->options['wp_query'], 'shop_coupon') !== false)
 
                 ) {
-                    die(wp_kses_post(\__('The WooCommerce Export Add-On Pro is required to run this expor t. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin')));
+                    \Wpae\Telemetry\Telemetry::addonRequired('woocommerce', $export->options, $export, 'cron');
+                    die(\Wpae\Telemetry\Telemetry::links(wp_kses_post(\__('The WooCommerce Export Add-On Pro is required to run this expor t. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin')), 'addon_required'));
                 }
 
                 if (((in_array('product', $cpt) && in_array('product_variation', $cpt) ) ||
@@ -452,24 +454,28 @@ function pmxe_wp_loaded() {
                         in_array('shop_coupon', $cpt) ||
                         in_array('shop_review', $cpt) ) &&
                     !$addons->isWooCommerceAddonActive()) {
-                    die(wp_kses_post(\__('The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin')));
+                    \Wpae\Telemetry\Telemetry::addonRequired('woocommerce', $export->options, $export, 'cron');
+                    die(\Wpae\Telemetry\Telemetry::links(wp_kses_post(\__('The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin')), 'addon_required'));
                 }
 
                 // Block Google Merchant Exports if the supporting add-on isn't active.
                 if(isset($export->options['xml_template_type']) && $export->options['xml_template_type'] == \XmlExportEngine::EXPORT_TYPE_GOOLE_MERCHANTS && !$addons->isWooCommerceAddonActive()) {
 
-                    die(wp_kses_post(\__('The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin')));
+                    \Wpae\Telemetry\Telemetry::addonRequired('woocommerce', $export->options, $export, 'cron');
+                    die(\Wpae\Telemetry\Telemetry::links(wp_kses_post(\__('The WooCommerce Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin')), 'addon_required'));
 
                 }
 
                 if((in_array('acf', $export->options['cc_type']) || $export->options['xml_template_type'] == 'custom' && in_array('acf', $export->options['custom_xml_template_options']['cc_type'])) && !$addons->isAcfAddonActive()) {
-                    die(wp_kses_post(\__('The ACF Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin')));
+                    \Wpae\Telemetry\Telemetry::addonRequired('acf', $export->options, $export, 'cron');
+                    die(\Wpae\Telemetry\Telemetry::links(wp_kses_post(\__('The ACF Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'wp_all_export_plugin')), 'addon_required'));
                 }
 
                 $cpt_string = reset($cpt);
 
                 if(strpos($cpt_string, 'custom_') === 0 && !class_exists('GF_Export_Add_On')) {
-                    die('The Gravity Forms Export Add-On Pro is required for this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>');
+                    \Wpae\Telemetry\Telemetry::addonRequired('gravity_forms', $export->options, $export, 'cron');
+                    die(\Wpae\Telemetry\Telemetry::links('The Gravity Forms Export Add-On Pro is required for this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>', 'addon_required'));
                 }
 
                 if ( ! $export->isEmpty() ){
@@ -613,7 +619,7 @@ function pmxe_wp_loaded() {
             $export->getById(intval($_GET['export_id']));
         }
 
-        if ( (isset($_GET['security_token']) && hash_equals( substr( md5( $cron_job_key . absint( $_GET['export_id'] ) ), 0, 16 ), sanitize_text_field( wp_unslash( $_GET['security_token'] ) ) )) || (isset($_GET['security_key']) && isset($export->options['security_token']) && hash_equals( (string) $export->options['security_token'], sanitize_text_field( wp_unslash( $_GET['security_key'] ) ) )) )
+        if ( (isset($_GET['security_token']) && is_string($_GET['security_token']) && ! empty($cron_job_key) && wp_all_export_secret_matches( substr( md5( $cron_job_key . absint( $_GET['export_id'] ) ), 0, 16 ), sanitize_text_field( wp_unslash( $_GET['security_token'] ) ) )) || (isset($_GET['security_key']) && is_string($_GET['security_key']) && isset($export->options['security_token']) && wp_all_export_secret_matches( (string) $export->options['security_token'], sanitize_text_field( wp_unslash( $_GET['security_key'] ) ) )) )
         {
             // After the token comparison, not before it: refusing first would
             // answer a caller who presented no token.

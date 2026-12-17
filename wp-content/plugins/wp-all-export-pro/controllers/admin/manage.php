@@ -259,6 +259,12 @@ class PMXE_Admin_Manage extends PMXE_Controller_Admin
 
 		    $post = $this->input->post($allowedUserProvidedOptions);
 
+		    foreach (array('export_only_new_stuff', 'export_only_modified_stuff', 'include_bom', 'creata_a_new_export_file', 'do_not_generate_file_on_new_records', 'split_large_exports') as $flag) {
+			    $post[$flag] = empty($post[$flag]) ? 0 : 1;
+		    }
+		    $post['split_large_exports_count'] = max(1, absint($post['split_large_exports_count']));
+		    $post['records_per_iteration'] = (int) $post['records_per_iteration'];
+
 		    // Add the non-client mode configurable options.
 		    $this->data['post'] = $post = array_merge( $defaultOptions, $post);
 	    }
@@ -271,6 +277,7 @@ class PMXE_Admin_Manage extends PMXE_Controller_Admin
 
             $iteration = (empty($item->options['creata_a_new_export_file']) && !empty($post['creata_a_new_export_file'])) ? 0 : $item->iteration;
 
+            $post = \Wpae\Scheduling\Scheduling::withValidTimes($post);
             $item->set(array('options' => $post, 'iteration' => $iteration))->save();
             if (!empty($post['friendly_name'])) {
                 if (current_user_can(PMXE_Plugin::$capabilities)) {
@@ -312,6 +319,8 @@ class PMXE_Admin_Manage extends PMXE_Controller_Admin
         $this->data['isWizard'] = false;
         $this->data['engine'] = new XmlExportEngine($post, $this->errors);
         $this->data['engine']->init_available_data();
+        // The filtering result box on this screen already shows the WP_Query refusal.
+        $this->errors->remove('php-blocked');
 
         $this->render();
     }
@@ -492,13 +501,13 @@ class PMXE_Admin_Manage extends PMXE_Controller_Admin
 
             if (!$export->getById($id)->isEmpty()) {
                 if (!empty($export->options['split_files_list'])) {
-                    $tmp_dir = $uploads['basedir'] . DIRECTORY_SEPARATOR . PMXE_Plugin::TEMP_DIRECTORY . DIRECTORY_SEPARATOR . md5($export->id) . DIRECTORY_SEPARATOR;
+                    $tmp_dir = $uploads['basedir'] . DIRECTORY_SEPARATOR . PMXE_Plugin::TEMP_DIRECTORY . DIRECTORY_SEPARATOR . 'split-' . wp_generate_password(32, false) . DIRECTORY_SEPARATOR;
                     $bundle_dir = $tmp_dir . 'split_files' . DIRECTORY_SEPARATOR;
-
-                    wp_all_export_rrmdir($tmp_dir);
 
                     @mkdir($tmp_dir);
                     @mkdir($bundle_dir);
+
+                    register_shutdown_function('wp_all_export_rrmdir', $tmp_dir);
 
                     foreach ($export->options['split_files_list'] as $file) {
                         @copy($file, $bundle_dir . basename($file));
@@ -511,8 +520,6 @@ class PMXE_Admin_Manage extends PMXE_Controller_Admin
                     PMXE_Zip::zipDir($bundle_dir, $bundle_path);
 
                     if (file_exists($bundle_path)) {
-                        $bundle_url = $uploads['baseurl'] . str_replace($uploads['basedir'], '', $bundle_path);
-
                         PMXE_download::zip($bundle_path);
                     }
                 }

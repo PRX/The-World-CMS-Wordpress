@@ -171,6 +171,7 @@ class PMXE_Admin_Export extends PMXE_Controller_Admin
 
         }
 
+        \Wpae\Telemetry\Telemetry::wizardStep('index', $this->isWizard, null, $post);
         $this->render();
     }
 
@@ -229,7 +230,12 @@ class PMXE_Admin_Export extends PMXE_Controller_Admin
 
         $this->data['engine'] = null;
 
-		XmlExportEngine::$exportQuery = empty(PMXE_Plugin::$session->get('exportQuery')) && !empty($this->data['export']->id) ? \Wpae\WordPress\ExportQuery::getInstance()->generate($DefaultOptions, $this->data['export']->id) : PMXE_Plugin::$session->get('exportQuery');
+		try {
+			XmlExportEngine::$exportQuery = empty(PMXE_Plugin::$session->get('exportQuery')) && !empty($this->data['export']->id) ? \Wpae\WordPress\ExportQuery::getInstance()->generate($DefaultOptions, $this->data['export']->id) : PMXE_Plugin::$session->get('exportQuery');
+		} catch (WpaePhpBlockedException $e) {
+			// The screen still opens so the code can be removed; the notice on it explains why runs are refused.
+			XmlExportEngine::$exportQuery = null;
+		}
 
         if (($load_template = $this->input->post('load_template'))) { // init form with template selected
             if (!$template->getById($load_template)->isEmpty()) {
@@ -313,6 +319,7 @@ class PMXE_Admin_Export extends PMXE_Controller_Admin
                     wp_redirect(esc_url_raw(add_query_arg(['action' => 'options','_wpnonce_options' => wp_create_nonce('options')], $this->baseUrl)));
                     die();
                 } else {
+                    $post = \Wpae\Scheduling\Scheduling::withValidTimes($post);
                     $this->data['export']->set(array('options' => $post, 'settings_update_on' => date('Y-m-d H:i:s')))->save();
 
                     if (!empty($post['friendly_name'])) {
@@ -362,6 +369,7 @@ class PMXE_Admin_Export extends PMXE_Controller_Admin
             $this->data['wpml_options'] = $language_list;
         }
 
+        \Wpae\Telemetry\Telemetry::wizardStep('template', $this->isWizard, $this->data['export'] ?? null, $post);
         $this->render();
     }
 
@@ -483,6 +491,7 @@ class PMXE_Admin_Export extends PMXE_Controller_Admin
                     }
 
 
+                    $post = \Wpae\Scheduling\Scheduling::withValidTimes($post);
                     $this->data['export']->set(array('options' => $post, 'settings_update_on' => date('Y-m-d H:i:s'), 'client_mode_enabled' => $post['allow_client_mode']))->save();
 
                     if (!empty($post['friendly_name'])) {
@@ -498,6 +507,7 @@ class PMXE_Admin_Export extends PMXE_Controller_Admin
             }
         }
 
+        \Wpae\Telemetry\Telemetry::wizardStep('options', $this->isWizard, $this->data['export'] ?? null, $post);
         $this->render();
     }
 
@@ -581,6 +591,9 @@ class PMXE_Admin_Export extends PMXE_Controller_Admin
 
                 $export->set($exportParams)->save();
 
+                \Wpae\Telemetry\Telemetry::start($export, 'manual', true);
+                \Wpae\Telemetry\Telemetry::watch($export);
+
                 // create an import for this export
                 if ($export->options['export_to'] == 'csv' || !in_array($export->options['xml_template_type'], array('custom', 'XmlGoogleMerchants'))) PMXE_Wpallimport::create_an_import($export);
                 PMXE_Plugin::$session->set('update_previous', $export->id);
@@ -591,7 +604,9 @@ class PMXE_Admin_Export extends PMXE_Controller_Admin
 
         
 
+        \Wpae\Telemetry\Telemetry::wizardStep('process', $this->isWizard, $export, (array) $export->options);
         $this->render();
+        \Wpae\Telemetry\Telemetry::unwatch();
     }
 
     /**

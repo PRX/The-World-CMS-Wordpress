@@ -15,6 +15,7 @@ class URE_User_Other_Roles {
 
     protected $lib = null;
     private static $counter = 0;
+    private $refused = array();
     
     function __construct() {
     
@@ -33,7 +34,8 @@ class URE_User_Other_Roles {
         add_action( 'admin_enqueue_scripts', array($this, 'load_js' ) );
         add_action( 'edit_user_profile', array($this, 'edit_user_profile_html'), 10, 1 );
         add_action( 'user_new_form', array($this, 'user_new_form'), 10, 1 );
-        add_action( 'profile_update', array($this, 'update'), 10 );
+        add_action( 'profile_update', array($this, 'update'), 10, 3 );
+        add_action( 'admin_notices', array( $this, 'refused_roles_notice' ) );
         
         $multisite = $this->lib->get('multisite');
         if ($multisite) {          
@@ -318,6 +320,13 @@ class URE_User_Other_Roles {
             return;  // No permissions to promote users
         }
 
+        if ( apply_filters('ure_replace_user_other_roles_section', false) ) {
+            // A Pro add-on (User Role Auto-Expire) renders its own "Assigned Roles & Expiration"
+            // section instead of this one. The 'additional_capabilities_display' filter above still
+            // hides WordPress's own caps section.
+            return;
+        }
+
 ?>
         <h3><?php esc_html_e('Additional Capabilities', 'user-role-editor'); ?></h3>
 <?php
@@ -347,7 +356,7 @@ class URE_User_Other_Roles {
      * Save additional user roles when user profile is updated, as WordPress itself doesn't know about them
      * Returns different numbers for automatic testing purpose
      */
-    public function update( $user_id ) {
+    public function update( $user_id, $old_user_data = null ) {
         
         if ( !current_user_can('promote_users') ) {
             return -1;  // No permissions to promote users
@@ -359,7 +368,8 @@ class URE_User_Other_Roles {
             return -1;  // Users may not assign roles to themselves
         }
         // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- update() is hooked to WordPress core's own 'profile_update' action, which core only fires after its own check_admin_referer('update-user_...') nonce check on the user-edit/profile screen; verified entirely outside this plugin, WPCS can't see it at all. Below, each role ID extracted from $_POST['ure_other_roles'] is checked against $editable_roles (WP core's own get_editable_roles()) via isset() before use - the function returns early (-2) for any role that isn't a real, existing editable role, so unslashing/sanitizing the raw POST value first would be a no-op.
-        if ( !isset( $_POST['ure_other_roles'] ) ) {
+        if ( !isset( $_POST['ure_other_roles'] ) || !is_string( $_POST['ure_other_roles'] ) ) {
+            // Malformed (e.g. ure_other_roles[]=...) or missing data: treat it as 'no data'.
             return 3;   // Add default other roles, there is no related data at the POST
         }
         if ( empty( $_POST['ure_other_roles'] ) ) {
@@ -369,31 +379,108 @@ class URE_User_Other_Roles {
         $user = get_userdata( $user_id );
         $data = explode(',', str_replace(' ', '', $_POST['ure_other_roles'] ) );
         // phpcs:enable
+        // WordPress has just replaced all roles of the user with the primary one.  A role the user had
+        // before that is not a new grant: it is given back whatever capabilities it carries.
+        $old_roles = array();
+        if ( $old_user_data instanceof WP_User ) {
+            $old_roles = array_map( 'strval', (array) $old_user_data->roles );   // the list of role names
+        }
         $editable_roles = get_editable_roles();
         $ure_other_roles = array();
+        $this->refused = array();
         foreach( $data as $role_id ) {
             if ( empty( $role_id ) ) {
                 continue;
             }            
-            if ( !isset( $editable_roles[ $role_id ] ) ) {
-                return -2;   // If the role isn't editable by the current user, stop processing - no permission to assign this role.
+            if ( is_array( $user->roles ) && in_array( $role_id, $user->roles ) ) {
+                continue;   // The primary role of the user
             }
-            if ( is_array( $user->roles ) && !in_array( $role_id, $user->roles ) ) {
-                $ure_other_roles[] = $role_id;
+            if ( in_array( $role_id, $old_roles ) ) {
+                $user->add_role( $role_id );
+                continue;
             }
-        }
-        if ( !empty( $ure_other_roles ) && !URE_Grant_Roles::check_roles_for_critical_caps( $ure_other_roles ) ) {
-            return -2;  // Target role carries capabilities the current user does not hold
-        }
+            if ( !isset( $editable_roles[ $role_id ] ) || !URE_Grant_Roles::check_roles_for_critical_caps( array( $role_id ) ) ) {
+                // The role is not assignable by the current user: skip it and show a notice after the
+                // redirect. The other posted roles are still processed - a refusal must not remove
+                // the roles the user had before the save.
+                if ( !in_array( $role_id, $this->refused, true ) ) {
+                    $this->refused[] = $role_id;
+                }
+                continue;
+            }
+            $ure_other_roles[] = $role_id;
+        } //end foreach
         foreach( $ure_other_roles as $role ) {
             $user->add_role( $role );
+        }
+        if ( !empty( $this->refused ) ) {
+            add_filter( 'wp_redirect', array( $this, 'append_refused_roles_to_redirect' ) );
+            return -2;   // at least one posted role was refused
         }
 
         return 2;
     }
     // end of update()
 
-    
+
+    /**
+     * Role IDs from the last update() call which were not assigned, as the current
+     * user is not allowed to grant them
+     *
+     * @return array
+     */
+    public function get_refused_roles() {
+
+        return $this->refused;
+    }
+    // end of get_refused_roles()
+
+
+    // Add the refused roles to the URL WordPress redirects to after the profile update,
+    // so the notice about them survives the redirect
+    public function append_refused_roles_to_redirect( $location ) {
+
+        if ( !empty( $this->refused ) ) {
+            $location = add_query_arg( 'ure_refused_roles', implode( ',', $this->refused ), $location );
+        }
+
+        return $location;
+    }
+    // end of append_refused_roles_to_redirect()
+
+
+    /**
+     * Show the top-of-the-page notice about the roles which were not assigned
+     *
+     * @return void
+     */
+    public function refused_roles_notice() {
+
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- display-only data from the redirect URL built by append_refused_roles_to_redirect(); no action is taken on it
+        if ( !isset( $_GET['ure_refused_roles'] ) || !is_string( $_GET['ure_refused_roles'] ) || !current_user_can( 'promote_users' ) ) {
+            return;
+        }
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every role ID is whitelist-checked against the real role names below, one by one, before any use
+        $refused = array_unique( explode( ',', $_GET['ure_refused_roles'] ) );
+        // phpcs:enable
+        $role_names = wp_roles()->get_names();
+        $names = array();
+        foreach ( $refused as $role_id ) {
+            if ( isset( $role_names[$role_id] ) ) {
+                $names[] = esc_html( $role_names[$role_id] ) .' ('. esc_html( $role_id ) .')';
+            }
+        }
+        if ( empty( $names ) ) {
+            return;
+        }
+        // translators: %s is the comma separated list of role names which were not assigned
+        $message = sprintf( __('These roles are not assigned, as you are not allowed to grant them: %s.', 'user-role-editor'), implode(', ', $names) );
+        $notice = new URE_Admin_Notice( 'warning', $message );
+        $notice->render();
+    }
+    // end of refused_roles_notice()
+
+
     public function add_default_other_roles( $user_id ) {
         
         if ( empty( $user_id ) ) {

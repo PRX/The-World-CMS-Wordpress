@@ -13,6 +13,8 @@ class Export
             'exported' => 0,
             'last_activity' => date('Y-m-d H:i:s')
         ))->update();
+
+        \Wpae\Telemetry\Telemetry::prepare($export, 'scheduling');
     }
 
     /**

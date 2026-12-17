@@ -1,6 +1,15 @@
 CHANGES LOG (full version).
 ===========================
 
+= [4.68] 30.11.2026 =
+* Security fix: Users page ("Change role to..." action), user profile page, "Add New User" page, "Add Existing User" invitation for multisite, REST API: a user with the "promote_users" capability could assign themselves or others roles with capabilities beyond their own. The check of the "Change role to..." action could be bypassed with specially crafted request parameters, and the role assignment made by WordPress itself at the other places was not under control. Such roles are refused at all these places now. Thanks to Thu Ta for the responsible disclosure.
+* Security fix: the list of critical capabilities checked at the role assignment is extended: it covers the WordPress administration capabilities which open the users, plugins, themes, network and options screens, and the User Role Editor own capabilities 'ure_edit_roles' and 'ure_manage_options' which open the plugin screens. A user may grant a role carrying such a capability only if he holds that capability himself. The list can be made longer or shorter with the 'ure_get_critical_capabilities' filter. Thanks to Maulana Abdan Sakur for the responsible disclosure.
+* Update: 'unfiltered_html' is a critical capability as well: a user who does not hold it can not grant a role which carries it, e.g. the Editor role.
+* Fix: Capabilities editor (roles and users): the page layout did not adapt properly to the browser window size - the toolbar could move out of view. It fits the window now and follows its resizing.
+* Fix: User profile page: additional/other roles with critical capabilities were removed from a user when a user manager without those capabilities saved the user's profile. The roles the user already had are kept now.
+* Update: User profile page: the roles which were not assigned at the profile save, as the current user is not allowed to grant them, named in dismissible notice, the other selected roles are still granted.
+* Update: Users page ("Grant Roles"): the roles which the current user is not allowed to grant are skipped and named in a dismissible notice, the other selected roles are still granted.
+
 = [4.67.1] 16.11.2026 =
 * Security fix: User profile page: a user with the "promote_users" capability could assign themselves or others roles with capabilities beyond their own by crafting a POST request to their own profile page. The self-assignment guard and critical-capability check introduced in 4.67 for the Users page role-assignment actions are now applied to the profile_update path as well. Thanks to Ahmed Mahmoud (Haktrak Networks) and Brandlion Cyber for the responsible disclosure.
 

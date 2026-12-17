@@ -48,6 +48,9 @@ class SchedulingLicenseController
             $post['license_status'] = $this->check_scheduling_license();
             $response = $this->activate_scheduling_licenses();
 
+            // The key may have changed while the site had no license to send it with.
+            \Wpae\Scheduling\Scheduling::create()->sendKeyToScheduledExports(PMXE_Plugin::getInstance()->getOption('cron_job_key'));
+
 	        if (class_exists('PMXI_Plugin')) {
 		        if (method_exists('PMXI_Plugin', 'getSchedulingName')) {
 

@@ -10,9 +10,7 @@ function pmxe_gform_pre_handle_confirmation($lead, $form)
 	$form_id = $form['id'];
     $entry_id = $lead['id'];
 
-    $list = new PMXE_Export_List();
-
-    $exportList = $list->setColumns($list->getTable() . '.*')->getBy();
+    $exportList = \Wpae\App\Service\RealTimeExports::running();
 
     foreach ($exportList as $export) {
         if (

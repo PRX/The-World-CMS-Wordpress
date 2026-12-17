@@ -10,6 +10,13 @@ function pmxe_wp_ajax_save_functions(){
 		exit( json_encode(array('html' => esc_html__('Security check', 'wp_all_export_plugin'))) );
 	}
 
+	if ( ! \Wpae\App\Service\PhpGate::isAllowed() ) {
+		exit( json_encode(array(
+			'result' => false,
+			'msg' => \Wpae\App\Service\PhpGate::editorDisabledMessage()
+		)) );
+	}
+
 	$uploads   = wp_upload_dir();
 	$functions = $uploads['basedir'] . DIRECTORY_SEPARATOR . WP_ALL_EXPORT_UPLOADS_BASE_DIRECTORY . DIRECTORY_SEPARATOR . 'functions.php';
 	$functions = apply_filters( 'wp_all_export_functions_file_path', $functions );

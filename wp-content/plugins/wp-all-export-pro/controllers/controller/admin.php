@@ -85,6 +85,14 @@ abstract class PMXE_Controller_Admin extends PMXE_Controller {
 
 		/* load plupload scripts */		
 		wp_enqueue_script('pmxe-admin-script', PMXE_ROOT_URL . '/static/js/admin.js', array('jquery', 'jquery-ui-dialog', 'jquery-ui-datepicker', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-core', 'jquery-ui-widget', 'jquery-ui-position', 'jquery-ui-autocomplete' ), PMXE_VERSION);
+        wp_localize_script('pmxe-admin-script', 'wpaeSchedulingLinks', array(
+            'one_site' => \Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/scheduling/1-site', 'scheduling'),
+            'three_sites' => \Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/scheduling/3-sites', 'scheduling'),
+            'upgrade_three_sites' => \Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/scheduling/upgrade-3-sites', 'scheduling'),
+            'ten_sites' => \Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/scheduling/10-sites', 'scheduling'),
+            'upgrade_ten_sites' => \Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/scheduling/upgrade-10-sites', 'scheduling'),
+            'unlimited_sites' => \Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/scheduling/unlimited-sites-9s9d82', 'scheduling'),
+        ));
 		wp_enqueue_script('pmxe-scheduling-script', PMXE_ROOT_URL . '/static/js/scheduling.js', array('pmxe-admin-script'), PMXE_VERSION);
 		wp_enqueue_script('pmxe-admin-validate-braces', PMXE_ROOT_URL . '/static/js/validate-braces.js', array('pmxe-admin-script' ), PMXE_VERSION);
 

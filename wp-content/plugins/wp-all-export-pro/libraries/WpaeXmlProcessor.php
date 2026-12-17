@@ -4,6 +4,8 @@ class WpaeXmlProcessor
 {
     const SNIPPET_DELIMITER = '*SNIPPET*';
 
+    const FILLER_SNIPPET = "[str_replace('a','b','c')]";
+
     /** @var  array */
     protected $tags;
 
@@ -36,7 +38,7 @@ class WpaeXmlProcessor
         $snippetCount = count($this->parseSnippetsInString($xml));
 
         if($snippetCount == 0 ) {
-            $xml .="<filler>[str_replace('a','b','c')]</filler>";
+            $xml .= '<filler>' . self::FILLER_SNIPPET . '</filler>';
         }
 
         // While we have snippets
@@ -379,11 +381,47 @@ class WpaeXmlProcessor
      * @param $functionName
      * @return mixed
      */
+    private function splitArguments($argsStr) {
+
+        $items = [];
+        $current = '';
+        $quote = null;
+        $length = strlen($argsStr);
+
+        for ($i = 0; $i < $length; $i++) {
+            $char = $argsStr[$i];
+
+            if ($quote !== null) {
+                $current .= $char;
+                if ($char === '\\' && $i + 1 < $length) {
+                    $current .= $argsStr[++$i];
+                } elseif ($char === $quote) {
+                    $quote = null;
+                }
+                continue;
+            }
+
+            if ($char === "'" || $char === '"') {
+                $quote = $char;
+            } elseif ($char === ',') {
+                $items[] = $current;
+                $current = '';
+                continue;
+            }
+
+            $current .= $char;
+        }
+
+        $items[] = $current;
+
+        return $items;
+    }
+
     private function handleEmptyArgs($snippet, $functionName) {
 
         $argsStr = preg_replace("%^".$functionName."\((.*)\)$%", "$1", $snippet);
 
-        $args_list = explode(',', $argsStr);
+        $args_list = $this->splitArguments($argsStr);
 
         $new_args_list = [];
 
@@ -498,8 +536,20 @@ class WpaeXmlProcessor
      * @throws WpaeInvalidStringException
      * @throws WpaeMethodNotFoundException
      */
+    /**
+     * The filler that makes the processor run, and the explode() calls PMXE_XMLWriter writes for array values:
+     * code the plugin generates, not code anyone wrote.
+     */
+    public static function isPluginSnippet($snippet)
+    {
+        return $snippet === self::FILLER_SNIPPET || (bool) preg_match("/^\\[explode\\('[0-9a-f]{13}', '[^']*'\\)\\]$/", $snippet);
+    }
+
     private function processSnippet($snippet, $isInFunction = false)
     {
+        if (! self::isPluginSnippet($snippet)) {
+            \Wpae\App\Service\PhpGate::requireAllowed();
+        }
 
         $sanitizedSnippet = $this->sanitizeSnippet($snippet);
 
@@ -530,7 +580,7 @@ class WpaeXmlProcessor
 
 			// We use var_export and html_entity_decode to ensure the strings passed contain the expected data.
 			// For non-string values the data could be serialized so we need to unserialize it before passing it to the function.
-			$sanitizedSnippet = str_replace( $snippetString, var_export( \maybe_unserialize(html_entity_decode( $cleanString )), 'true' ), $sanitizedSnippet );
+			$sanitizedSnippet = str_replace( $snippetString, var_export( \Wpae\App\Service\FieldValue::unserialize(html_entity_decode( $cleanString )), 'true' ), $sanitizedSnippet );
 		}
 
         $sanitizedSnippet = str_replace(WpaeXmlProcessor::SNIPPET_DELIMITER, '"', $sanitizedSnippet);
@@ -600,6 +650,9 @@ class WpaeXmlProcessor
      */
     private function replaceSnippetInAttributes(DOMNode $newValueNode, $snippet, $snippetValue)
     {
+        if (is_array($snippetValue)) {
+            $snippetValue = implode(XmlExportEngine::$implode, $snippetValue);
+        }
         $snippetValue = $this->sanitizeAttribute($snippetValue);
         if ($newValueNode->hasAttributes()) {
             for ($i = 0; $i < $newValueNode->attributes->length; $i++) {

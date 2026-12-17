@@ -89,6 +89,10 @@ class ExportQuery {
 		$filters->init( $filter_args );
 
 		if ( 'advanced' == $this->options['export_type'] ) {
+			// The edit screen still opens; runs are refused with the reason before they get here.
+			if ( ! \Wpae\App\Service\PhpGate::isAllowed() ) {
+				return null;
+			}
 // [ Update where clause]
 			$filters->parse();
 
@@ -106,15 +110,16 @@ class ExportQuery {
 
 			if ( \XmlExportEngine::$is_user_export ) {
 				if ( ! \XmlExportEngine::get_addons_service()->isUserAddonActive() ) {
-					throw new \Wpae\App\Service\Addons\AddonNotFoundException( 'The User Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>' );
+					\Wpae\Telemetry\Telemetry::addonRequired('user', $this->options, $export_obj ?: null);
+					throw new \Wpae\App\Service\Addons\AddonNotFoundException( \Wpae\Telemetry\Upsells::notice('refusal_user', 'The User Export Add-On Pro is required to run this export. If you already own it, you can download the add-on here: <a href="https://www.wpallimport.com/portal/downloads" target="_blank">https://www.wpallimport.com/portal/downloads</a>') );
 				}
 
 				add_action( 'pre_user_query', 'wp_all_export_pre_user_query', 10, 1 );
-				$exportQuery = eval( 'return new WP_User_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . $this->exported . ', \'number\' => ' . $this->options['records_per_iteration'] . '));' );
+				$exportQuery = eval( 'return new WP_User_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . (int) $this->exported . ', \'number\' => ' . (int) $this->options['records_per_iteration'] . '));' );
 				remove_action( 'pre_user_query', 'wp_all_export_pre_user_query' );
 			} elseif ( \XmlExportEngine::$is_comment_export || \XmlExportEngine::$is_woo_review_export ) {
 				add_action( 'comments_clauses', 'wp_all_export_comments_clauses', 10, 1 );
-				$exportQuery = eval( 'return new WP_Comment_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . $this->exported . ', \'number\' => ' . $this->options['records_per_iteration'] . '));' );
+				$exportQuery = eval( 'return new WP_Comment_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . (int) $this->exported . ', \'number\' => ' . (int) $this->options['records_per_iteration'] . '));' );
 				remove_action( 'comments_clauses', 'wp_all_export_comments_clauses' );
 			} else {
 				remove_all_actions( 'parse_query' );
@@ -123,7 +128,7 @@ class ExportQuery {
 
 				add_filter( 'posts_where', 'wp_all_export_posts_where', 10, 1 );
 				add_filter( 'posts_join', 'wp_all_export_posts_join', 10, 1 );
-				$exportQuery = eval( 'return new WP_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . $this->exported . ', \'posts_per_page\' => ' . $this->options['records_per_iteration'] . '));' );
+				$exportQuery = eval( 'return new WP_Query(array(' . $this->options['wp_query'] . ', \'offset\' => ' . (int) $this->exported . ', \'posts_per_page\' => ' . (int) $this->options['records_per_iteration'] . '));' );
 				remove_filter( 'posts_join', 'wp_all_export_posts_join' );
 				remove_filter( 'posts_where', 'wp_all_export_posts_where' );
 			}

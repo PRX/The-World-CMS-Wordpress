@@ -377,6 +377,8 @@ class PMXE_XMLWriter extends XMLWriter
                         throw new WpaeMethodNotFoundException($functionName);
                     }
 
+                    \Wpae\App\Service\PhpGate::requireAllowed();
+
                     try {
                         $values = eval("return " . $filtered . ";");
                     } catch (ParseError $e) {

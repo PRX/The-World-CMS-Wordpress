@@ -3,7 +3,7 @@ Contributors: shinephp
 Tags: user, role, editor, security, access
 Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 4.67.1
+Stable tag: 4.68
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -75,7 +75,16 @@ To read more about 'User Role Editor' visit [this page](https://role-editor.com/
 If you wish to check available translations or help with plugin translation to your language visit [this link](https://translate.wordpress.org/projects/wp-plugins/user-role-editor/)
 
 
-== Changelog =
+== Changelog ==
+
+= [4.68] 30.11.2026 =
+* Security fix: Users page ("Change role to..." action), user profile page, "Add New User" page, "Add Existing User" invitation for multisite, REST API: a user with the "promote_users" capability could assign themselves or others roles with capabilities beyond their own. The check of the "Change role to..." action could be bypassed with specially crafted request parameters, and the role assignment made by WordPress itself at the other places was not under control. Such roles are refused at all these places now. Thanks to Thu Ta for the responsible disclosure.
+* Security fix: the list of critical capabilities checked at the role assignment is extended: it covers the WordPress administration capabilities which open the users, plugins, themes, network and options screens, and the User Role Editor own capabilities 'ure_edit_roles' and 'ure_manage_options' which open the plugin screens. A user may grant a role carrying such a capability only if he holds that capability himself. The list can be made longer or shorter with the 'ure_get_critical_capabilities' filter. Thanks to Maulana Abdan Sakur for the responsible disclosure.
+* Update: 'unfiltered_html' is a critical capability as well: a user who does not hold it can not grant a role which carries it, e.g. the Editor role.
+* Fix: Capabilities editor (roles and users): the page layout did not adapt properly to the browser window size - the toolbar could move out of view. It fits the window now and follows its resizing.
+* Fix: User profile page: additional/other roles with critical capabilities were removed from a user when a user manager without those capabilities saved the user's profile. The roles the user already had are kept now.
+* Update: User profile page: the roles which were not assigned at the profile save, as the current user is not allowed to grant them, named in dismissible notice, the other selected roles are still granted.
+* Update: Users page ("Grant Roles"): the roles which the current user is not allowed to grant are skipped and named in a dismissible notice, the other selected roles are still granted.
 
 = [4.67.1] 16.11.2026 =
 * Security fix: User profile page: a user with the "promote_users" capability could assign themselves or others roles with capabilities beyond their own by crafting a POST request to their own profile page. The self-assignment guard and critical-capability check introduced in 4.67 for the Users page role-assignment actions are now applied to the profile_update path as well. Thanks to Ahmed Mahmoud (Haktrak Networks) and Brandlion Cyber for the responsible disclosure.
@@ -86,11 +95,6 @@ If you wish to check available translations or help with plugin translation to y
 * Fix: "Without role" button on the Users page stopped working (showed "Please select at least one item to perform this action on." after role selection).
 * Update: allow users with only the 'promote_users' capability to use the "Without role" button.
 
-= [4.66.3] 26.10.2026 =
-* Update: Marked as compatible with WordPress version 7.2
-* Update: Required PHP version increased up to 8.2
-* Fix: Multisite: only the first 100 sites of a network were processed when a role change was applied to all sites of the network and when plugin data was cleaned up on uninstall, as get_sites() (used by URE_Base_Lib::get_blog_ids() since version 4.66) returns 100 sites max by default.
-* New: 'ure_get_blog_ids_args' filter allows to exclude archived, spam and deleted sites from the list of network sites processed by the plugin (e.g. when a role change is applied to all sites of the network). Return an array with any of 'archived', 'spam', 'deleted' keys set to 0 (exclude such sites) or 1 (process such sites only), e.g. array( 'archived' => 0, 'spam' => 0, 'deleted' => 0 ). Other get_sites() arguments are ignored. Plugin data cleanup on uninstall always processes all sites.
 
 File changelog.txt contains the full list of changes.
 
@@ -100,9 +104,7 @@ You can find more information about "User Role Editor" plugin at [this page](htt
 
 == Upgrade Notice ==
 
-= [4.67.1] 16.11.2026 =
-* Security fix: User profile page: a user with the "promote_users" capability could assign themselves or others roles with capabilities beyond their own by crafting a POST request to their own profile page. The self-assignment guard and critical-capability check introduced in 4.67 for the Users page role-assignment actions are now applied to the profile_update path as well. Thanks to Ahmed Mahmoud (Haktrak Networks) and Brandlion Cyber for the responsible disclosure.
+= [4.68] 30.11.2026 =
+* Security fixes 4.67, 4.67.1 and 4.68 close one vulnerability family: a user with promote_users could assign themselves or others roles with capabilities beyond their own. Role assignment is checked now: Users page, profile, Add New User, multisite invitation, REST API. Update immediately.
 
-= [4.67] 04.11.2026 =
-* Security fix: Sites with new custom and modified user roles could be affected. Users page: Change Role, Grant Role, Add Role: a user with the "promote_users" capability could grant themselves (or others) roles with capabilities beyond their own, when custom high-privilege roles existed on the site. Role assignment now requires that the acting user already holds all critical capabilities of the target role; self-assignment of roles is no longer allowed. Thanks to Ahmed Mahmoud (Haktrak Networks) for the responsible disclosure.
 

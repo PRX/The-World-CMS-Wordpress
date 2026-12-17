@@ -86,6 +86,49 @@ class FilteringCustom extends FilteringBase
 
     }
 
+    private function is_checkbox_field($gf_addon, $meta_key)
+    {
+        if (!is_scalar($meta_key) || !ctype_digit((string)$meta_key)) {
+            return false;
+        }
+
+        if (!class_exists('GFAPI') || !method_exists($gf_addon, 'get_sub_post_type')) {
+            return false;
+        }
+
+        $field = \GFAPI::get_field((int)$gf_addon->get_sub_post_type(), (int)$meta_key);
+
+        return $field && $field->type === 'checkbox';
+    }
+
+    private function parse_checkbox_rule($rule, $gf_addon, $field_id, $alias)
+    {
+        $negated = array(
+            'not_equals' => 'equals',
+            'not_contains' => 'contains',
+            'is_not_in_list' => 'is_in_list',
+            'is_empty' => 'is_not_empty',
+        );
+
+        $inner = clone $rule;
+        $inner->clause = '';
+
+        $negate = isset($negated[$rule->condition]);
+        $inner->condition = $negate ? $negated[$rule->condition] : $rule->condition;
+
+        $condition = $inner->condition === 'is_not_empty'
+            ? "<> ''"
+            : $this->parse_condition($inner, false, $alias);
+
+        $subquery = "SELECT 1 FROM {$gf_addon->get_meta_table()} AS $alias WHERE $alias.entry_id = {$gf_addon->get_main_table()}.id AND $alias.meta_key LIKE '{$field_id}.%' AND $alias.meta_value $condition";
+
+        $this->queryWhere .= ($negate ? 'NOT ' : '') . "EXISTS ($subquery)";
+
+        if (!empty($rule->clause)) {
+            $this->queryWhere .= " {$rule->clause} ";
+        }
+    }
+
     /**
      * @param $rule
      * @return mixed|void
@@ -112,6 +155,12 @@ class FilteringCustom extends FilteringBase
             $table_alias = 'wp_gf_entry_meta_' . uniqid();
 
             $meta_key = $data_element['element_meta_key'];
+
+            if ($this->is_checkbox_field($gf_addon, $meta_key)) {
+                $this->parse_checkbox_rule($rule, $gf_addon, (int)$meta_key, $table_alias);
+                $this->recursion_parse_query($rule);
+                return;
+            }
 
             $joinString = " LEFT JOIN {$gf_addon->get_meta_table()} AS $table_alias ON ({$gf_addon->get_main_table()}.id = $table_alias.entry_id AND $table_alias.meta_key = '$meta_key') ";
 

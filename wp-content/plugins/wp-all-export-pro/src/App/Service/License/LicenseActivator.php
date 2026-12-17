@@ -20,7 +20,7 @@ class LicenseActivator
      *
      * @param  string  $eddAction  `activate_license` or `check_license`
      */
-    private function ask(array $options, $key, $productName, $eddAction, ?array &$body = null)
+    private function ask(array $options, $key, $productName, $eddAction, $context, ?array &$body = null)
     {
         $api_params = array(
             'edd_action' => $eddAction,
@@ -28,6 +28,11 @@ class LicenseActivator
             'item_name' => urlencode($productName),
             'url' => home_url()
         );
+
+        // Scheduling's state rows are shared with WP All Import's, which sends no install id.
+        if ($context == self::CONTEXT_PMXE && null !== $installId = UpdaterInstallId::get()) {
+            $api_params['install_id'] = $installId;
+        }
 
         $url = esc_url_raw(add_query_arg($api_params, $options['info_api_url_new'] . '/check_license'));
 
@@ -64,7 +69,7 @@ class LicenseActivator
 
         if ($productName !== false) {
             $body = array();
-            $status = $this->ask($options, PMXE_Plugin::decode($options[$licenseField]), $productName, 'activate_license', $body);
+            $status = $this->ask($options, PMXE_Plugin::decode($options[$licenseField]), $productName, 'activate_license', $context, $body);
 
             // Non-definitive: a transport failure, a 503, or a body that is not
             // an answer. Leave the stored status exactly as it was.
@@ -100,7 +105,7 @@ class LicenseActivator
 
             if ($productName !== false) {
 
-                $status = $this->ask($options, PMXE_Plugin::decode($options[$licenseField]), $productName, 'check_license');
+                $status = $this->ask($options, PMXE_Plugin::decode($options[$licenseField]), $productName, 'check_license', $context);
 
                 return $status === null ? false : $status->license();
 

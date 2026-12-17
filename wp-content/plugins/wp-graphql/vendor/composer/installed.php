@@ -3,7 +3,7 @@
         'name' => 'wp-graphql/wp-graphql',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '61043af2fd411927acf59e3405b65156849f14f3',
+        'reference' => 'adc5c2fe64456687b9c56f3849c0651eab1e92fc',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -40,7 +40,7 @@
         'wp-graphql/wp-graphql' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '61043af2fd411927acf59e3405b65156849f14f3',
+            'reference' => 'adc5c2fe64456687b9c56f3849c0651eab1e92fc',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

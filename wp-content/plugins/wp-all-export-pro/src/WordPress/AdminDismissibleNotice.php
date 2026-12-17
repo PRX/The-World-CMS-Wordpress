@@ -16,8 +16,8 @@ class AdminDismissibleNotice extends AdminNotice
     public function showNotice()
     {
         ?>
-        <div class="<?php echo esc_attr($this->getType());?>" style="position: relative;"><p>
-                <?php echo wp_kses_post($this->message); ?>
+        <div class="<?php echo esc_attr($this->getType());?>" style="position: relative; padding-right: 38px;"><p>
+                <?php echo wp_kses_post(\Wpae\Telemetry\Telemetry::links($this->message, 'admin_notice')); ?>
             </p>
             <button class="notice-dismiss wpae-general-notice-dismiss" type="button" data-noticeId="<?php echo esc_attr($this->noticeId); ?>"><span class="screen-reader-text">Dismiss this notice.</span></button>
         </div>

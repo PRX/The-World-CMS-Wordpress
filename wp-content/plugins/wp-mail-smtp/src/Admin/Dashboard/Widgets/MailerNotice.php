@@ -39,6 +39,18 @@ class MailerNotice extends AbstractWidget {
 	}
 
 	/**
+	 * Get the usage tracking section of the widget's controls.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @return string
+	 */
+	protected function get_section(): string {
+
+		return 'setup_mailer_notice';
+	}
+
+	/**
 	 * Get the widget title. Empty: the card carries its own heading in the body,
 	 * not as a widget heading.
 	 *
@@ -70,12 +82,10 @@ class MailerNotice extends AbstractWidget {
 	 *
 	 * @param string $variant Template variant.
 	 * @param array  $data    Aggregated data.
-	 *
-	 * @return string
 	 */
-	protected function render_body( string $variant, array $data ): string {
+	protected function render_body( string $variant, array $data ) {
 
-		return (string) wp_mail_smtp_render(
+		wp_mail_smtp_render(
 			'dashboard/widgets/mailer-notice',
 			[
 				'wizard_url' => SetupWizardLauncher::get_url(),

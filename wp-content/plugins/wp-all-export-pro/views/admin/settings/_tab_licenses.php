@@ -1,6 +1,6 @@
 <?php
-$portal_url     = 'https://www.wpallimport.com/portal/';
-$scheduling_url = 'https://www.wpallimport.com/portal/automatic-scheduling/';
+$portal_url     = \Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/portal/', 'licenses_page');
+$scheduling_url = \Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/portal/automatic-scheduling/', 'licenses_scheduling');
 ?>
 
 <div class="wpallexport-content-section wpae-set__panel">

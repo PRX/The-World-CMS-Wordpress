@@ -90,17 +90,19 @@ final class Client
 
     /**
      * @param  mixed  $value
+     * @param  int  $depth
      * @return bool
      */
-    private static function holdsAnObject($value)
+    private static function holdsAnObject($value, $depth = 0)
     {
-        if (is_object($value)) {
+        // A serialized reference can make a value contain itself; real responses nest three levels at most.
+        if ($depth > 16 || is_object($value)) {
             return true;
         }
 
         if (is_array($value)) {
             foreach ($value as $item) {
-                if (self::holdsAnObject($item)) {
+                if (self::holdsAnObject($item, $depth + 1)) {
                     return true;
                 }
             }

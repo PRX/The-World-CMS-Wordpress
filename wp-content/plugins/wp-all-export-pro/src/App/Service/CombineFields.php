@@ -16,40 +16,34 @@ class CombineFields {
 	}
 
 	/**
-	 * @param $article
-	 * @param $subjectString
-	 * @param $searchKey
+	 * @param array $article
+	 * @param string $function
+	 * @param array $bound Receives the values the returned source reads as $wpae_bound[n].
 	 *
-	 * @return array|false|mixed|string|string[]
+	 * @return string
 	 */
-	private static function parsePlaceholders( $article, $subjectString = false, $searchKey = false ) {
+	private static function bindPlaceholders( $article, $function, &$bound ) {
+		$bound = array();
 
-		if ( $searchKey !== false ) {
-			if ( isset( $article[ $searchKey ] ) ) {
-				return $article[ $searchKey ];
-			}
-		} else {
-			foreach ( $article as $snippetName => $articleValue ) {
-				// We use var_export and html_entity_decode to ensure the strings passed to contain the expected data.
-				// For non-string values the data could be serialized so we need to unserialize it before passing it to the function.
-				$subjectString = str_replace( "{" . $snippetName . "}", var_export( \maybe_unserialize(html_entity_decode( $articleValue )), 'true' ), $subjectString );
+		$function = preg_replace_callback(
+			'/{([^}]*)}/',
+			function ( $matches ) use ( $article, &$bound ) {
+				$key = $matches[1];
+				if ( isset( $article[ $key ] ) ) {
+					// For non-string values the data could be serialized so we need to unserialize it before passing it to the function.
+					$value = FieldValue::unserialize( html_entity_decode( $article[ $key ] ) );
+				} else {
+					$key   = preg_replace( '/\s\(.*\)/', '', $key );
+					$value = isset( $article[ $key ] ) ? $article[ $key ] : '';
+				}
+				$bound[] = $value;
 
-			}
+				return \wp_all_export_bound_placeholder( count( $bound ) - 1 );
+			},
+			$function
+		);
 
-			// For any as of yet unreplaced values we can check if they exist in the article.
-			// If they exist then we swap in their reference in the $article for eval processing.
-			$subjectString = preg_replace_callback(
-				'/{([^}]*)}/',
-				function($matches) use ($article) {
-					$key = preg_replace('/\s\(.*\)/', '', $matches[1]);
-					return isset($article[$key]) ? "\$article['$key']" : $matches[0];
-				},
-				$subjectString
-			);
-
-		}
-
-		return $subjectString;
+		return \wp_all_export_bind_eval_values( $function, array(), false );
 	}
 
 	/**
@@ -117,9 +111,15 @@ class CombineFields {
 
 				$originalFunction = $function;
 
-				$function = self::parsePlaceholders( $article, $function );
+				// Text in brackets that is not a call stays as written, as it did when its eval failed.
+				if ( ! PhpGate::isAllowed() ) {
+					if ( PhpGate::isCall( $function ) ) {
+						PhpGate::requireAllowed();
+					}
+					continue;
+				}
 
-				$function = preg_replace( '/\{(.*?)\}/i', "''", $function );
+				$function = self::bindPlaceholders( $article, $function, $wpae_bound );
 
 				try {
 					$multipleFieldsValue = str_replace( '[' . $originalFunction . ']', eval( 'return ' . $function . ';' ), $multipleFieldsValue );

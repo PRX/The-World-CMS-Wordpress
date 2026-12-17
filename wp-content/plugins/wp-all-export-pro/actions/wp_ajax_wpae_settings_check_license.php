@@ -144,7 +144,7 @@ function wpae_settings_unreachable_state( $blocked = false, $stateIsValid = true
  * @param  string  $gateState  the gate's own state, which the literal alone cannot name
  */
 function wpae_settings_license_state( $status, $blocked = false, $gateState = '', $graceUntil = 0 ) {
-	$portal = 'https://www.wpallimport.com/portal/';
+	$portal = \Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/portal/', 'license_status');
 
 	// The gate rules the plugin's own licence and nothing else, so a Scheduling
 	// or add-on key must never be told that exports are about to stop.

@@ -26,7 +26,7 @@ $l10n = array(
 				<h2><?php esc_html_e('Export to XML / CSV', 'wp_all_export_plugin'); ?></h2>
 			</div>
 			<div class="wpallexport-links">
-				<a href="http://www.wpallimport.com/support/" target="_blank"><?php esc_html_e('Support', 'wp_all_export_plugin'); ?></a> | <a href="http://www.wpallimport.com/documentation/" target="_blank"><?php esc_html_e('Documentation', 'wp_all_export_plugin'); ?></a>
+				<a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/support/', 'manage_update')); ?>" target="_blank"><?php esc_html_e('Support', 'wp_all_export_plugin'); ?></a> | <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/documentation/', 'manage_update')); ?>" target="_blank"><?php esc_html_e('Documentation', 'wp_all_export_plugin'); ?></a>
 			</div>
 		</div>
 		<div class="clear"></div>

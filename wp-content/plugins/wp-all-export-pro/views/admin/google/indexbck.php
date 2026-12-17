@@ -30,7 +30,7 @@ if(getenv('WPAE_DEV')) {
             <h2>Export to XML / CSV</h2>
         </div>
         <div class="wpallexport-links">
-            <a href="http://www.wpallimport.com/support/" target="_blank">Support</a> | <a href="http://www.wpallimport.com/documentation/" target="_blank">Documentation</a>
+            <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/support/', 'google_indexbck')); ?>" target="_blank">Support</a> | <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/documentation/', 'google_indexbck')); ?>" target="_blank">Documentation</a>
         </div>
     </div>
     <div class="clear"></div>

@@ -76,6 +76,10 @@ class CodeBox
 	}
 	
 	static function requireFunctionsFile(){
+		if ( ! \Wpae\App\Service\PhpGate::isAllowed() ) {
+			return;
+		}
+
 		$uploads   = wp_upload_dir();
 		$functions = $uploads['basedir'] . DIRECTORY_SEPARATOR . WP_ALL_EXPORT_UPLOADS_BASE_DIRECTORY . DIRECTORY_SEPARATOR . 'functions.php';
 		$functions = apply_filters( 'export_functions_file_path', $functions );

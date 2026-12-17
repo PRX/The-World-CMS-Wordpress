@@ -318,6 +318,7 @@ class URE_View {
         $caps_columns_quant = $this->editor->get('caps_columns_quant');                                    
 
 ?>        
+    <div class="ure-caps-wrap">
     <table id="ure_caps_container" cellpadding="0" cellspacing="0">
         <tr> 
             <td id="ure_caps_groups_title"><span style="font-weight: bold;"><?php esc_html_e('Group', 'user-role-editor');?></span> (<?php esc_html_e('Total', 'user-role-editor');?>/<?php esc_html_e('Granted', 'user-role-editor');?>)</td>
@@ -361,7 +362,8 @@ class URE_View {
                 <?php $this->toolbar(); ?>
             </td>
         </tr>
-    </table>        
+    </table>
+    </div>
 <?php
     }
     // end of display_caps()

@@ -560,6 +560,12 @@ final Class XmlCsvExport
 			        $recordId = $record->order_id ?? $record->ID;
 		        }
 
+		        $is_export_record = apply_filters( 'wp_all_export_xml_rows', true, $record, XmlExportEngine::$exportOptions, XmlExportEngine::$exportID );
+
+		        if ( ! $is_export_record ) {
+			        continue;
+		        }
+
 		        if ( ! $is_custom_xml ) {
 			        // add additional information before each node
 			        self::before_xml_node( $xmlWriter, $recordId );
@@ -791,7 +797,7 @@ final Class XmlCsvExport
     public static function prepare_csv_headers(& $headers, $ID, &$acfs)
     {
         $element_name = (!empty(XmlExportEngine::$exportOptions['cc_name'][$ID])) ? XmlExportEngine::$exportOptions['cc_name'][$ID] : 'untitled_' . $ID;
-        $element_name = apply_filters('wp_all_export_field_name', wp_all_export_parse_field_name($element_name), XmlExportEngine::$exportID);
+        $element_name = apply_filters('wp_all_export_field_name', wp_all_export_parse_field_name($element_name, wp_all_export_field_name_data_names(XmlExportEngine::$exportOptions, $ID)), XmlExportEngine::$exportID);
         $field_type = XmlExportEngine::$exportOptions['cc_type'][$ID];
 
         if (strpos(XmlExportEngine::$exportOptions['cc_label'][$ID], "item_data__") !== false) {
@@ -803,7 +809,9 @@ final Class XmlCsvExport
 
         switch (XmlExportEngine::$exportOptions['cc_type'][$ID]) {
             case 'woo':
-                XmlExportEngine::$woo_export->get_element_header($headers, XmlExportEngine::$exportOptions, $ID);
+                if (XmlExportEngine::$woo_export) {
+                    XmlExportEngine::$woo_export->get_element_header($headers, XmlExportEngine::$exportOptions, $ID);
+                }
                 break;
 
             case 'woo_order':
@@ -858,7 +866,7 @@ final Class XmlCsvExport
 
         if (in_array($field_type, $addons)) {
             $ccOptions = XmlExportEngine::$exportOptions['cc_options'][$ID];
-            $fieldOptions = maybe_unserialize($ccOptions);
+            $fieldOptions = \Wpae\App\Service\FieldValue::unserializeOptions($ccOptions);
             
             $headers = apply_filters(
                 "pmxe_{$field_type}_addon_get_headers",
@@ -1145,7 +1153,7 @@ final Class XmlCsvExport
             }
         }
 
-        if (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive() && XmlExportWooCommerceOrder::$is_active) {
+        if (XmlExportEngine::$woo_order_export && (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive() && XmlExportWooCommerceOrder::$is_active)) {
             foreach (XmlExportWooCommerceOrder::$order_sections as $slug => $section) {
                 if (!empty($section['meta'])) {
                     foreach ($section['meta'] as $cur_meta_key => $field) {

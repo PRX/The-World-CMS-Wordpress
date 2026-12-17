@@ -25,7 +25,7 @@ final class LicenseCheck
      * @param  string  $itemName  Matched exactly against package.name.
      * @return LicenseStatus|null  null when the answer was non-definitive
      */
-    public function run($apiUrl, $key, $itemName, $siteUrl, $pluginVersion = '')
+    public function run($apiUrl, $key, $itemName, $siteUrl, $pluginVersion = '', $installId = null)
     {
         // The server trims too, so an untrimmed key is cached against the wrong licence.
         $key = LicenseState::normaliseKey($key);
@@ -37,13 +37,19 @@ final class LicenseCheck
             return null;
         }
 
-        $url = rtrim((string) $apiUrl, '/') . '/check_license?' . http_build_query([
+        $params = [
             'edd_action' => 'check_license',
             'license' => $key,
             'item_name' => (string) $itemName,
             'url' => (string) $siteUrl,
             'version' => (string) $pluginVersion,
-        ]);
+        ];
+
+        if (is_string($installId) && $installId !== '') {
+            $params['install_id'] = $installId;
+        }
+
+        $url = rtrim((string) $apiUrl, '/') . '/check_license?' . http_build_query($params);
 
         $response = call_user_func($this->transport, $url);
 

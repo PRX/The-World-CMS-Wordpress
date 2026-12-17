@@ -32,6 +32,9 @@ final class Licensing
     /** @var self|null */
     private static $instance;
 
+    /** @var callable|null */
+    private static $installIdSource = null;
+
     /** @var LicenseState */
     private $state;
 
@@ -102,6 +105,17 @@ final class Licensing
         }
 
         return self::$instance;
+    }
+
+    /**
+     * Where licence checks get the install id the updater sends, so this class
+     * never depends on the updater itself.
+     *
+     * @param  callable|null  $source  returns a string id, or null to send none
+     */
+    public static function sendInstallIdFrom($source)
+    {
+        self::$installIdSource = is_callable($source) ? $source : null;
     }
 
     public static function reset()
@@ -347,7 +361,8 @@ final class Licensing
             is_string($key) && $key !== '' ? $key : $this->licenseKey(),
             PMXE_Plugin::getEddName(),
             home_url(),
-            defined('PMXE_VERSION') ? PMXE_VERSION : ''
+            defined('PMXE_VERSION') ? PMXE_VERSION : '',
+            self::$installIdSource !== null ? call_user_func(self::$installIdSource) : null
         );
 
         if ($status !== null) {

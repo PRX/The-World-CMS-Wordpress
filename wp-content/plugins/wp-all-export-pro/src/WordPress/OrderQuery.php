@@ -75,7 +75,7 @@ class OrderQuery
 
         if ($this->is_export_new_stuff()) {
 
-            if ($export->iteration > 0) {
+            if (!$export->isEmpty() && $export->iteration > 0) {
 	            $postList      = new \PMXE_Post_List();
 	            $postListTable = $postList->getTable();
 
@@ -85,7 +85,7 @@ class OrderQuery
         }
 
 
-        if ($this->is_export_modfified_stuff() && !empty($export->registered_on)) {
+        if ($this->is_export_modfified_stuff() && !$export->isEmpty() && !empty($export->registered_on)) {
 
             $export_id = $this->get_export_id();
             $export = new \PMXE_Export_Record();

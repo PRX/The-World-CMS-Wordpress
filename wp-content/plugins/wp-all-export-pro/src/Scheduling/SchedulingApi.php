@@ -65,7 +65,8 @@ class SchedulingApi {
 	/**
 	 * @param $elementId
 	 * @param $elementType
-	 * @return array|bool|mixed|null|object
+	 * @return array
+	 * @throws \Wpae\Scheduling\Exception\SchedulingHttpException
 	 */
 	public function getSchedules( $elementId, $elementType ) {
 		$response = wp_remote_request(
@@ -82,12 +83,17 @@ class SchedulingApi {
 		);
 
 		if ( $response instanceof \WP_Error ) {
-			return [];
+			throw new SchedulingHttpException( $response->get_error_message() );
 		}
 
-		$body = json_decode($response['body']);
+		$code = (int) $response['response']['code'];
+		$body = json_decode( $response['body'] );
 
-		return empty($body) ? [] : $body;
+		if ( 200 !== $code || ! is_array( $body ) ) {
+			throw new SchedulingHttpException( sprintf( 'Unexpected response (HTTP %d)', $code ) );
+		}
+
+		return $body;
 	}
 
 	/**
@@ -122,7 +128,13 @@ class SchedulingApi {
 		);
 
 		if ( $response instanceof \WP_Error ) {
-			throw new SchedulingHttpException( 'There was a problem saving the schedule' );
+			throw new SchedulingHttpException( $response->get_error_message() );
+		}
+
+		$code = (int) $response['response']['code'];
+
+		if ( $code < 200 || $code > 299 ) {
+			throw new SchedulingHttpException( sprintf( 'Unexpected response (HTTP %d)', $code ) );
 		}
 
 		return $response;
@@ -161,7 +173,13 @@ class SchedulingApi {
 		);
 
 		if ( $response instanceof \WP_Error ) {
-			throw new SchedulingHttpException( 'There was a problem saving the schedule' );
+			throw new SchedulingHttpException( $response->get_error_message() );
+		}
+
+		$code = (int) $response['response']['code'];
+
+		if ( $code < 200 || $code > 299 ) {
+			throw new SchedulingHttpException( sprintf( 'Unexpected response (HTTP %d)', $code ) );
 		}
 
 		return $response;

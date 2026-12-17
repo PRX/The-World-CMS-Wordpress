@@ -422,7 +422,7 @@ if ($multisite && !is_network_admin()) {
     public function display() {
         
 ?>
-    <div class="postbox" style="min-width:800px;width:100%">
+    <div class="postbox" style="width:100%">
         <div id="ure_role_selector">
             <span id="ure_role_select_label"><?php esc_html_e('Select Role and change its capabilities:', 'user-role-editor'); ?></span> <?php echo $this->role_select_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built in role_select_copy_prepare_html() with each dynamic piece already escaped. ?>
         </div>    

@@ -141,7 +141,7 @@ class URE_User_View extends URE_View {
         $select_primary_role = apply_filters('ure_users_select_primary_role', true);
 ?>
 
-<div class="postbox" style="float:left;min-width:1000px;width: 100%;">
+<div class="postbox" style="float:left;width: 100%;">
     <div id="ure_user_caps_header">
         <span id="ure_user_caps_title"><?php esc_html_e('Change capabilities for user', 'user-role-editor')?></span> <?php echo $user_info; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built in get_user_info() with each dynamic piece already escaped. ?>
     </div>

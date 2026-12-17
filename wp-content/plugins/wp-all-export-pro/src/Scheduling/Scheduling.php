@@ -3,6 +3,7 @@
 namespace Wpae\Scheduling;
 
 
+use Wpae\Scheduling\Exception\SchedulingHttpException;
 use Wpae\Scheduling\Interval\ScheduleTime;
 
 class Scheduling
@@ -67,13 +68,41 @@ class Scheduling
         return $this->schedulingApi->checkConnection();
     }
 
+    /**
+     * @param string $key
+     */
+    public function sendKeyToScheduledExports($key)
+    {
+        // Manual cron URLs use this key too, so neither a missing license nor a bad answer from the service may stop it saving.
+        if (empty(\PMXE_Plugin::getInstance()->getOption('scheduling_license'))) {
+            return;
+        }
+
+        try {
+            $exports = new \PMXE_Export_List();
+
+            foreach ($exports->getBy('parent_id', 0)->convertRecords() as $export) {
+                if ($export->options['scheduling_enable'] === "1") {
+                    $this->updateApiKey($export->id, $key);
+                }
+            }
+        } catch (\Throwable $e) {
+            return;
+        }
+    }
+
     public function deleteScheduleIfExists($id) {
 
         if(empty($this->checkLicense()['success'])) {
             return true;
         }
 
-        $schedule = $this->getSchedule($id);
+        try {
+            $schedule = $this->getSchedule($id);
+        } catch (SchedulingHttpException $e) {
+            return false;
+        }
+
         if($schedule) {
             $this->deleteSchedule($schedule->id);
         }
@@ -156,6 +185,7 @@ class Scheduling
 
         $scheduleTime = array(
             'enabled' => $enabled,
+            'key' => \PMXE_Plugin::getInstance()->getOption('cron_job_key'),
             'schedule' => array(
                 'timezone' => $scheduleTime->getTimezone(),
                 'monthly' => $scheduleTime->isMonthly(),
@@ -181,6 +211,20 @@ class Scheduling
         if ($remoteSchedule) {
             $this->schedulingApi->enableSchedule($remoteSchedule->id);
         }
+    }
+
+    public static function isValidTime($time)
+    {
+        return is_string($time) && (bool) preg_match('/^(0?[1-9]|1[012])(:[0-5]\d)[APap][mM]$/', $time);
+    }
+
+    public static function withValidTimes($post)
+    {
+        if (isset($post['scheduling_times']) && is_array($post['scheduling_times'])) {
+            $post['scheduling_times'] = array_values(array_filter($post['scheduling_times'], array(__CLASS__, 'isValidTime')));
+        }
+
+        return $post;
     }
 
     public static function buildTimesArray($schedulingWeeklyDays, $schedulingTimes)
@@ -222,7 +266,11 @@ class Scheduling
 
     public function updateApiKey($elementId, $newKey) {
 
-        $remoteSchedule = $this->getSchedule($elementId);
+        try {
+            $remoteSchedule = $this->getSchedule($elementId);
+        } catch (SchedulingHttpException $e) {
+            return;
+        }
 
         if ($remoteSchedule) {
             $this->schedulingApi->updateScheduleKey($remoteSchedule->id, $newKey);

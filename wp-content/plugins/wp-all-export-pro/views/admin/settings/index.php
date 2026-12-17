@@ -37,8 +37,8 @@ $tab_files = array(
             <h3><?php esc_html_e('Settings', 'wp_all_export_plugin'); ?></h3>
         </div>
         <div class="wpallexport-links wpae-set__links">
-            <a href="https://www.wpallimport.com/support/" target="_blank"><?php esc_html_e('Support', 'wp_all_export_plugin'); ?></a> |
-            <a href="https://www.wpallimport.com/documentation/" target="_blank"><?php esc_html_e('Documentation', 'wp_all_export_plugin'); ?></a>
+            <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/support/', 'settings_index')); ?>" target="_blank"><?php esc_html_e('Support', 'wp_all_export_plugin'); ?></a> |
+            <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/documentation/', 'settings_index')); ?>" target="_blank"><?php esc_html_e('Documentation', 'wp_all_export_plugin'); ?></a>
         </div>
     </div>
 

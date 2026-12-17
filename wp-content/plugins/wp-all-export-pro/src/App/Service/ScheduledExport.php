@@ -38,6 +38,8 @@ class ScheduledExport
             'last_activity' => date('Y-m-d H:i:s')
         ))->update();
 
+        \Wpae\Telemetry\Telemetry::prepare($export, 'cron');
+
         return new JsonResponse(array(
             'status' => 200,
             'message' => sprintf(esc_html__('#%s Cron job triggered.', 'wp_all_export_plugin'), $export->id)

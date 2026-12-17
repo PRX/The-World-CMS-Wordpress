@@ -233,12 +233,13 @@
                                     data: formData,
                                     dataType: "json",
                                     success: function (data) {
+                                        pmxeShowSchedulingWarning(data);
                                         $('#pmxe_button_preloader').remove();
                                         $('.close-pointer').show();
                                         $(".wpallexport-overlay").trigger('click');
                                     },
-                                    error: function () {
-                                        alert('There was a problem saving the schedule');
+                                    error: function (xhr) {
+                                        alert(pmxeSchedulingSaveError(xhr));
                                         $('#pmxe_button_preloader').remove();
                                         $('.close-pointer').show();
                                         $(".wpallexport-overlay").trigger('click');
@@ -266,6 +267,32 @@
         });
     };
 
+
+    function pmxeSchedulingResponseField(response, field) {
+        var data = response;
+
+        if (typeof response === 'string') {
+            try {
+                data = JSON.parse(response);
+            } catch (e) {
+                return '';
+            }
+        }
+
+        return data && data[field] ? data[field] : '';
+    }
+
+    function pmxeShowSchedulingWarning(response) {
+        var warning = pmxeSchedulingResponseField(response, 'warning');
+
+        if (warning) {
+            alert(warning);
+        }
+    }
+
+    function pmxeSchedulingSaveError(xhr) {
+        return pmxeSchedulingResponseField(xhr.responseText, 'message') || 'There was a problem saving the schedule';
+    }
 
     window.pmxeValidateSchedulingForm = function () {
 
@@ -401,7 +428,7 @@
 
         var isLastChild = $(this).is(':last-child');
         if (isLastChild) {
-            $(this).parent().append('<input class="timepicker" name="scheduling_times[]" style="display: none;" type="text" />');
+            $(this).parent().append('<input class="timepicker" name="scheduling_times[]" style="display: none;" type="text" autocomplete="off" />');
             $('.timepicker:last-child').timepicker({
                 'disableTimeRanges': selectedTimes
             });
@@ -448,6 +475,7 @@
             url: ajaxurl,
             data: formData,
             success: function (response) {
+                pmxeShowSchedulingWarning(response);
 
                 if (saveTextElement.length && saveTextElement.text().trim() === 'Saving Scheduling Options') {
                     $button.find('.easing-spinner').toggle();
@@ -459,12 +487,14 @@
                 $(document).trigger(submitEvent);
 
             },
-            error: function () {
+            error: function (xhr) {
                 if (saveTextElement.length && saveTextElement.text().trim() === 'Saving Scheduling Options') {
                     $button.find('.easing-spinner').toggle();
                     $button.find('.save-text').html('Save Scheduling Options');
-                    alert('There was a problem saving the schedule');
+                } else {
+                    $button.find('.save-text').html(initialValue);
                 }
+                alert(pmxeSchedulingSaveError(xhr));
             }
         });
     });
@@ -689,25 +719,25 @@
         switch (selectedPlan) {
             case 'single_site':
                 if(type === 'subscribe') {
-                    url = 'https://www.wpallimport.com/scheduling/1-site';
+                    url = wpaeSchedulingLinks.one_site;
                 }
                 break;
             case 'three_sites':
                 if(type === 'subscribe') {
-                    url = 'https://www.wpallimport.com/scheduling/3-sites';
+                    url = wpaeSchedulingLinks.three_sites;
                 }else{
-                    url = 'https://www.wpallimport.com/scheduling/upgrade-3-sites';
+                    url = wpaeSchedulingLinks.upgrade_three_sites;
                 }
                 break;
             case 'ten_sites':
                 if(type === 'subscribe') {
-                    url = 'https://www.wpallimport.com/scheduling/10-sites';
+                    url = wpaeSchedulingLinks.ten_sites;
                 }else{
-                    url = 'https://www.wpallimport.com/scheduling/upgrade-10-sites';
+                    url = wpaeSchedulingLinks.upgrade_ten_sites;
                 }
                 break;
             case 'unlimited_sites':
-                url = 'https://www.wpallimport.com/scheduling/unlimited-sites-9s9d82';
+                url = wpaeSchedulingLinks.unlimited_sites;
                 break;
             default:
                 break;
@@ -841,6 +871,7 @@
             url: ajaxurl,
             data: formData,
             success: function (response) {
+                pmxeShowSchedulingWarning(response);
                 $button.find('.easing-spinner').toggle();
                 $button.find('.save-text').html(initialValue);
                 $button.find('.save-text').removeClass('wpae-iunderstand');
@@ -854,11 +885,11 @@
                 }, 1000);
 
             },
-            error: function () {
+            error: function (xhr) {
                 $button.find('.easing-spinner').toggle();
                 $button.find('.save-text').html(initialValue);
                 $button.find('.save-text').removeClass('wpae-iunderstand');
-                alert('There was a problem saving the schedule');
+                alert(pmxeSchedulingSaveError(xhr));
             }
         });
     }

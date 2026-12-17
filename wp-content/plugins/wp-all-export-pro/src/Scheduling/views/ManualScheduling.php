@@ -42,7 +42,7 @@ $is_rapid_addon_export = PMXE_Helper::is_rapid_export_addon($exportOptions['cpt'
             </p>
         <?php } ?>
         <p style="margin:0; padding-left: 0;"><?php esc_html_e('Read more about manual scheduling'); ?>: <a target="_blank"
-                                                                                                    href="http://www.wpallimport.com/documentation/recurring/cron/">
+                                                                                                    href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/documentation/recurring/cron/', 'src_Scheduling_ManualScheduling')); ?>">
                 http://www.wpallimport.com/documentation/recurring/cron/</a>
         </p>
     </div>

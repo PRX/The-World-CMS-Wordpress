@@ -2,6 +2,7 @@
 
 namespace WPMailSMTP\Admin\Dashboard;
 
+
 // wpms:icon-[fa6-solid--bell] is built from an `icon` value, so it is named here for
 // Tailwind's scanner, which never sees it.
 /**
@@ -51,31 +52,22 @@ trait InlineCards {
 	}
 
 	/**
-	 * Render the resolved cards.
+	 * Print the resolved cards.
 	 *
 	 * @since 4.10.0
+	 * @since 4.10.5 Prints instead of returning the markup.
 	 *
 	 * @param array $cards Cards from get_inline_cards().
-	 *
-	 * @return string
 	 */
-	protected function render_inline_cards( array $cards ): string {
+	protected function render_inline_cards( array $cards ) {
 
 		if ( empty( $cards ) ) {
-			return '';
+			return;
 		}
-
-		$html = '';
 
 		foreach ( $cards as $card ) {
-			$html .= (string) wp_mail_smtp_render(
-				'dashboard/inline-card',
-				[ 'card' => $card ],
-				true
-			);
+			wp_mail_smtp_render( 'dashboard/inline-card', [ 'card' => $card ], true );
 		}
-
-		return $html;
 	}
 
 	/**
@@ -95,11 +87,12 @@ trait InlineCards {
 		}
 
 		return [
-			'id'    => 'email_alerts',
-			'icon'  => 'fa6-solid--bell',
-			'title' => esc_html__( 'Set Up Email Alerts', 'wp-mail-smtp' ),
-			'text'  => esc_html__( 'A large share of your recent emails failed to send. Set up alerts to get notified the next time it happens.', 'wp-mail-smtp' ),
-			'cta'   => $this->access->is_pro() ? $this->get_email_alerts_cta() : $this->get_email_alerts_upgrade_cta(),
+			'id'      => 'email_alerts',
+			'feature' => 'email_alerts',
+			'icon'    => 'fa6-solid--bell',
+			'title'   => esc_html__( 'Set Up Email Alerts', 'wp-mail-smtp' ),
+			'text'    => esc_html__( 'A large share of your recent emails failed to send. Set up alerts to get notified the next time it happens.', 'wp-mail-smtp' ),
+			'cta'     => $this->access->is_pro() ? $this->get_email_alerts_cta() : $this->get_email_alerts_upgrade_cta(),
 		];
 	}
 
@@ -116,6 +109,7 @@ trait InlineCards {
 			'label'        => esc_html__( 'Set Up Alerts', 'wp-mail-smtp' ),
 			'url'          => add_query_arg( 'tab', 'alerts', wp_mail_smtp()->get_admin()->get_admin_page_url() ),
 			'target_blank' => false,
+			'control'      => 'manage_feature',
 		];
 	}
 

@@ -17,7 +17,7 @@ do_action('pmxe_addons_html');
 						<h2><?php esc_html_e('New Export', 'wp_all_export_plugin'); ?></h2>
 					</div>
 					<div class="wpallexport-links">
-						<a href="http://www.wpallimport.com/support/" target="_blank"><?php esc_html_e('Support', 'wp_all_export_plugin'); ?></a> | <a href="http://www.wpallimport.com/documentation/" target="_blank"><?php esc_html_e('Documentation', 'wp_all_export_plugin'); ?></a>
+						<a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/support/', 'export_index')); ?>" target="_blank"><?php esc_html_e('Support', 'wp_all_export_plugin'); ?></a> | <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/documentation/', 'export_index')); ?>" target="_blank"><?php esc_html_e('Documentation', 'wp_all_export_plugin'); ?></a>
 					</div>
 				</div>			
 
@@ -206,14 +206,14 @@ do_action('pmxe_addons_html');
                                 <?php esc_html_e('The User Export Add-On Pro is required to Export Users', 'wp_all_export_plugin'); ?>
                             </p>
 
-                            <a href="http://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-users" target="_blank" class="upgrade_link"><?php esc_html_e('Click here to purchase the User Export Add-On', 'wp_all_export_plugin');?></a>
+                            <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-users', 'export_index')); ?>" target="_blank" class="upgrade_link"><?php esc_html_e('Click here to purchase the User Export Add-On', 'wp_all_export_plugin');?></a>
                         </div>
 
                         <div class="wpallexport-free-edition-notice wpallexport-customer-export-notice" >
                             <p>
                                 <?php esc_html_e('The User Export Add-On Pro is required to Export WooCommerce Customers', 'wp_all_export_plugin'); ?>
                             </p>
-                            <a href="http://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-customers" target="_blank" class="upgrade_link"><?php esc_html_e('Click here to purchase the User Export Add-On', 'wp_all_export_plugin');?></a>
+                            <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-customers', 'export_index')); ?>" target="_blank" class="upgrade_link"><?php esc_html_e('Click here to purchase the User Export Add-On', 'wp_all_export_plugin');?></a>
                         </div>
 
                         <div class="wpallexport-free-edition-notice wpallexport-product-export-notice" >
@@ -241,7 +241,7 @@ do_action('pmxe_addons_html');
                                 <?php esc_html_e('The WooCommerce Export Add-On Pro is required to Export WooCommerce Coupons', 'wp_all_export_plugin'); ?>
                             </p>
 
-                            <a href="http://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-coupons" target="_blank" class="upgrade_link"><?php esc_html_e('Click here to purchase the WooCommerce Export Add-On', 'wp_all_export_plugin');?></a>
+                            <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-coupons', 'export_index')); ?>" target="_blank" class="upgrade_link"><?php esc_html_e('Click here to purchase the WooCommerce Export Add-On', 'wp_all_export_plugin');?></a>
 
                         </div>
 
@@ -250,7 +250,7 @@ do_action('pmxe_addons_html');
                                 <?php esc_html_e('The WooCommerce Export Add-On Pro is required to Export WooCommerce Reviews', 'wp_all_export_plugin'); ?>
                             </p>
 
-                            <a href="http://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-reviews" target="_blank" class="upgrade_link"><?php esc_html_e('Click here to purchase the WooCommerce Export Add-On', 'wp_all_export_plugin');?></a>
+                            <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-reviews', 'export_index')); ?>" target="_blank" class="upgrade_link"><?php esc_html_e('Click here to purchase the WooCommerce Export Add-On', 'wp_all_export_plugin');?></a>
 
                         </div>
                         

@@ -25,10 +25,10 @@ if($is_rapid_addon_export) {
             <h2><?php esc_html_e('Drag & Drop', 'wp_all_export_plugin'); ?></h2>
         </div>
         <div class="wpallexport-links">
-            <a href="http://www.wpallimport.com/support/"
+            <a href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/support/', 'export_template')); ?>"
 			   target="_blank"><?php esc_html_e('Support', 'wp_all_export_plugin'); ?></a> |
 			<a
-				href="http://www.wpallimport.com/documentation/"
+				href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/documentation/', 'export_template')); ?>"
                 target="_blank"><?php esc_html_e('Documentation', 'wp_all_export_plugin'); ?></a>
         </div>
     </div>
@@ -57,6 +57,10 @@ if($is_rapid_addon_export) {
 			<?php if ($this->errors->get_error_codes()): ?>
 				<?php $this->error(); ?>
 			<?php endif ?>
+
+			<?php if ( ! \Wpae\App\Service\PhpGate::isAllowed() ): ?>
+				<div class="notice notice-warning inline wpae-php-blocked-notice"><p><?php echo esc_html(\Wpae\App\Service\PhpGate::optionsCallPhp($post) ? \Wpae\App\Service\PhpGate::blockedShortMessage() : \Wpae\App\Service\PhpGate::disabledMessage()); ?></p></div>
+			<?php endif; ?>
 
 			<form class="wpallexport-template <?php echo ! $this->isWizard ? 'edit' : '' ?> wpallexport-step-3" method="post" style="display:none;" id="templateForm">
 				
@@ -134,7 +138,7 @@ if($is_rapid_addon_export) {
 												elseif ($this->isWizard)
 												{
 													$new_export = true;
-													if ( empty($post['cpt']) and $addons->isWooCommerceAddonActive() and ! XmlExportWooCommerceOrder::$is_active and ! $addons->isUserAddonActiveAndIsUserExport() and ! XmlExportComment::$is_active and ! XmlExportWooCommerceReview::$is_active){
+													if ( empty($post['cpt']) and $addons->isWooCommerceAddonActive() and !(XmlExportEngine::$woo_order_export && XmlExportWooCommerceOrder::$is_active) and ! $addons->isUserAddonActiveAndIsUserExport() and ! XmlExportComment::$is_active and ! XmlExportWooCommerceReview::$is_active){
 														$init_fields[] = 
 															array(
 																'label' => 'post_type',
@@ -190,7 +194,7 @@ if($is_rapid_addon_export) {
 								</div>
 
                                 <!-- Warning Messages -->
-                                <?php if ( (($addons->isWooCommerceAddonActive() || $addons->isWooCommerceOrderAddonActive()) && ! XmlExportWooCommerceOrder::$is_active) && ! XmlExportComment::$is_active && ! XmlExportTaxonomy::$is_active && ! XmlExportEngine::$is_woo_guest_customer_export ) : ?>
+                                <?php if ( (($addons->isWooCommerceAddonActive() || $addons->isWooCommerceOrderAddonActive()) && !(XmlExportEngine::$woo_order_export && XmlExportWooCommerceOrder::$is_active)) && ! XmlExportComment::$is_active && ! XmlExportTaxonomy::$is_active && ! XmlExportEngine::$is_woo_guest_customer_export ) : ?>
                                     <div class="wp-all-export-warning" <?php if ( empty($post['ids']) or count($post['ids']) > 1 ) echo 'style="display:none;"'; ?>>
                                         <p></p>
                                         <input type="hidden" id="warning_template" value="<?php esc_html_e("Warning: without %s you won't be able to re-import this data back to this site using WP All Import.", "wp_all_export_plugin"); ?>"/>
@@ -202,7 +206,7 @@ if($is_rapid_addon_export) {
                                     <input type="hidden" id="is_product_export" value="1"/>
                                 <?php endif; ?>
 
-								<?php if ( ( XmlExportEngine::get_addons_service()->isWooCommerceAddonActive()  || XMLExportEngine::get_addons_service()->isWooCommerceOrderAddonActive() ) && empty($post['cpt']) && ! XmlExportWooCommerceOrder::$is_active && ! $addons->isUserAddonActiveAndIsUserExport() && ! XmlExportComment::$is_active && !XmlExportWooCommerceReview::$is_active && ! XmlExportTaxonomy::$is_active ) : ?>
+								<?php if ( ( XmlExportEngine::get_addons_service()->isWooCommerceAddonActive()  || XMLExportEngine::get_addons_service()->isWooCommerceOrderAddonActive() ) && empty($post['cpt']) && !(XmlExportEngine::$woo_order_export && XmlExportWooCommerceOrder::$is_active) && ! $addons->isUserAddonActiveAndIsUserExport() && ! XmlExportComment::$is_active && !XmlExportWooCommerceReview::$is_active && ! XmlExportTaxonomy::$is_active ) : ?>
 								<input type="hidden" id="is_wp_query" value="1"/>								
 								<?php endif; ?>
 																									
@@ -255,7 +259,7 @@ if($is_rapid_addon_export) {
 										<input type="hidden" id="custom_xml_cdata_logic" value="<?php echo esc_attr($post['custom_xml_cdata_logic']); ?>" name="custom_xml_cdata_logic" />
 										<input type="hidden" id="show_cdata_in_preview" value="<?php echo esc_attr($post['show_cdata_in_preview']); ?>" name="show_cdata_in_preview" />
                                         <div>
-                                        <?php if( (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) && XmlExportWooCommerce::$is_active)
+                                        <?php if( (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) && XmlExportEngine::$woo_export && XmlExportWooCommerce::$is_active)
                                         {
                                             include('variation_options.php');
                                         }
@@ -337,7 +341,7 @@ if($is_rapid_addon_export) {
 										</div>
 
                                         <div style="margin-left: 20px;">
-                                            <?php if( (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) && XmlExportWooCommerce::$is_active)
+                                            <?php if( (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) && XmlExportEngine::$woo_export && XmlExportWooCommerce::$is_active)
                                             {
                                                 include('variation_options.php');
                                             }
@@ -350,7 +354,7 @@ if($is_rapid_addon_export) {
 											<p><?php esc_html_e("You will not be able to reimport data to the parent products, and you will not be able to import these products to another site.", 'wp_all_export_plugin'); ?></p>
 										</div>
 										<!-- Display each product in its own row -->
-										<?php if ((XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive()) && XmlExportWooCommerceOrder::$is_active ): ?>
+										<?php if ((XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceOrderAddonActive()) && (XmlExportEngine::$woo_order_export && XmlExportWooCommerceOrder::$is_active) ): ?>
 											<div class="input" style="float: left; margin-top: 15px; margin-left:20px;" id="woo_commerce_order">
 												<input type="hidden" name="order_item_per_row" value="0"/>
 												<input type="checkbox" id="order_item_per_row" name="order_item_per_row" value="1" <?php if ($post['order_item_per_row']):?>checked="checked"<?php endif; ?> class="switcher"/>
@@ -526,7 +530,7 @@ if($is_rapid_addon_export) {
                                     </div>
                                     <div class="wpallexport-collapsed-content" style="padding: 0 0 0 5px;">
                                         <div class="wpallexport-collapsed-content-inner">
-                                            <?php if( (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) && XmlExportWooCommerce::$is_active)
+                                            <?php if( (XmlExportEngine::get_addons_service()->isWooCommerceAddonActive() || XmlExportEngine::get_addons_service()->isWooCommerceProductAddonActive()) && XmlExportEngine::$woo_export && XmlExportWooCommerce::$is_active)
                                             {
                                                 include('variation_options.php');
                                             }?>
@@ -583,6 +587,7 @@ if($is_rapid_addon_export) {
                     </div>
                 </div>
 
+                <?php if ( \Wpae\App\Service\PhpGate::isAllowed() ): ?>
                 <?php
                 $uploads = wp_upload_dir();
                 $functions = $uploads['basedir'] . DIRECTORY_SEPARATOR . WP_ALL_EXPORT_UPLOADS_BASE_DIRECTORY . DIRECTORY_SEPARATOR . 'functions.php';
@@ -606,6 +611,7 @@ if($is_rapid_addon_export) {
                     </div>
                 </div>
 
+                <?php endif; ?>
 				<hr>
 
 				<div class="input wpallexport-section load-template-container" style="padding-left: 8px;">
@@ -637,7 +643,7 @@ if($is_rapid_addon_export) {
                 <div class="input custom_xml_upgrade_notice wpallexport-free-edition-notice wpallexport-google-merchants-template" style="vertical-align:middle; position: relative; top: -5px;">
 					<span class="" style="margin: 0 0 10px;">
 						<p><?php esc_html_e('The WooCommerce Export Add-On Pro Is Required to Export to Google Merchant Center.','wp_all_export_plugin');?></p>
-						<a class="upgrade_link" target="_blank" href="https://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-google-merchants"><?php esc_html_e('Click here to purchase the WooCommerce Export Add-On','wp_all_export_plugin');?></a>
+						<a class="upgrade_link" target="_blank" href="<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('https://www.wpallimport.com/portal/discounts/?utm_source=export-plugin-pro&utm_medium=upgrade-notice&utm_campaign=export-google-merchants', 'export_template')); ?>"><?php esc_html_e('Click here to purchase the WooCommerce Export Add-On','wp_all_export_plugin');?></a>
 					</span>
                 </div>
                 <div class="wpallexport-submit-buttons">

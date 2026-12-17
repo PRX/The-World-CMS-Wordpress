@@ -56,7 +56,7 @@ if(!defined('ABSPATH')) {
 </p>
 
 <p>
-	See the <a href='http://www.wpallimport.com/documentation/recurring/cron/'>documentation</a> for more details.
+	See the <a href='<?php echo esc_url(\Wpae\Telemetry\Telemetry::link('http://www.wpallimport.com/documentation/recurring/cron/', 'manage_scheduling')); ?>'>documentation</a> for more details.
 </p>
 
 <a href="http://soflyy.com/" target="_blank" class="wpallexport-created-by"><?php esc_html_e('Created by', 'wp_all_export_plugin'); ?> <span></span></a>

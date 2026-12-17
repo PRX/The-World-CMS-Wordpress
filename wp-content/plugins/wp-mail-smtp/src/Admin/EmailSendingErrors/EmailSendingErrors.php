@@ -3,7 +3,9 @@
 namespace WPMailSMTP\Admin\EmailSendingErrors;
 
 use WPMailSMTP\EmailSendingDebug;
+use WPMailSMTP\Helpers\UI;
 use WPMailSMTP\Options;
+use WPMailSMTP\TestEmail\TestEmail;
 
 /**
  * Persistent error banner shown across WP Mail SMTP admin pages whenever a real
@@ -63,7 +65,7 @@ class EmailSendingErrors {
 		}
 
 		// Read-only sticky-banner gate during admin render. Submission nonce is verified by TestTab::process_post() before any side effects.
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$is_test_submission = $this->is_test_tab() && isset( $_POST['wp-mail-smtp'] );
 
 		// Respect the "hide delivery errors" option, except on a fresh test
@@ -88,7 +90,7 @@ class EmailSendingErrors {
 		// Test Email tab always starts fresh on initial load — the banner only
 		// surfaces after the user actually submits a test send. Read-only
 		// presence check; submission nonce is verified by TestTab::process_post().
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		if ( $this->is_test_tab() && ! isset( $_POST['wp-mail-smtp'] ) ) {
 			return;
 		}
@@ -238,26 +240,33 @@ class EmailSendingErrors {
 
 		$doc_state = $this->resolve_doc_state( $record );
 
-		ob_start();
-		$this->print_banner_body( $record, $doc_state, $connection_id );
-		$body = ob_get_clean();
+		?>
+		<div class="wpms-email-sending-errors-banner <?php echo esc_attr( $severity_class ); ?>" data-connection-id="<?php echo esc_attr( $connection_id ); ?>" data-section="email_sending_errors_banner" data-prop-connection="<?php echo esc_attr( $this->get_banner_connection_role( $role, $connection_id ) ); ?>">
+			<button type="button" class="notice-dismiss wpms-email-sending-errors-banner__dismiss" data-control="dismiss_email_sending_errors_banner" aria-label="<?php esc_attr_e( 'Dismiss this notice', 'wp-mail-smtp' ); ?>">
+				<span class="screen-reader-text"><?php esc_html_e( 'Dismiss this notice', 'wp-mail-smtp' ); ?></span>
+			</button>
+			<div class="wpms-email-sending-errors-banner__header">
+				<span class="wpms-email-sending-errors-banner__icon wpms:icon-[fa6-solid--circle-exclamation] wpms:w-[16px] wpms:h-[16px] wpms:shrink-0" role="img" aria-label="<?php echo esc_attr( $severity_label ); ?>"></span>
+				<p class="wpms-email-sending-errors-banner__title"><?php echo wp_kses_post( $title ); ?></p>
+			</div>
+			<div class="wpms-email-sending-errors-banner__body"><?php $this->print_banner_body( $record, $doc_state, $connection_id ); ?></div>
+		</div>
+		<?php
+	}
 
-		printf(
-			'<div class="wpms-email-sending-errors-banner %1$s" data-connection-id="%2$s">' .
-			'<button type="button" class="notice-dismiss wpms-email-sending-errors-banner__dismiss" aria-label="%3$s"><span class="screen-reader-text">%3$s</span></button>' .
-			'<div class="wpms-email-sending-errors-banner__header">' .
-			'<span class="wpms-email-sending-errors-banner__icon wpms:icon-[fa6-solid--circle-exclamation] wpms:w-[16px] wpms:h-[16px] wpms:shrink-0" role="img" aria-label="%4$s"></span>' .
-			'<p class="wpms-email-sending-errors-banner__title">%5$s</p>' .
-			'</div>' .
-			'<div class="wpms-email-sending-errors-banner__body">%6$s</div>' .
-			'</div>',
-			esc_attr( $severity_class ),
-			esc_attr( $connection_id ),
-			esc_attr__( 'Dismiss this notice', 'wp-mail-smtp' ),
-			esc_attr( $severity_label ),
-			$title, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			$body // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		);
+	/**
+	 * The role of the banner's connection, sent as the `connection` property.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param string $role          Role: 'primary' or 'additional'.
+	 * @param string $connection_id Connection ID.
+	 *
+	 * @return string
+	 */
+	protected function get_banner_connection_role( $role, $connection_id ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+
+		return $role;
 	}
 
 	/**
@@ -366,13 +375,13 @@ class EmailSendingErrors {
 
 				$actions = [
 					sprintf(
-						'<a href="%1$s" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-orange" target="_blank" rel="noopener noreferrer">%2$s</a>',
+						'<a href="%1$s" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-orange" target="_blank" data-control="open_doc" data-prop-doc="troubleshooting" rel="noopener noreferrer">%2$s</a>',
 						esc_url( wp_mail_smtp()->get_utm_url( $doc_state['doc_url'], [ 'medium' => 'email-sending-errors-banner', 'content' => 'Troubleshoot Guide' ] ) ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
 						esc_html__( 'Open Troubleshoot Guide', 'wp-mail-smtp' )
 					),
 					$this->build_error_log_toggle_button( $record ),
 					sprintf(
-						'<a href="%1$s" class="wp-mail-smtp-btn wp-mail-smtp-btn-link">%2$s</a>',
+						'<a href="%1$s" class="wp-mail-smtp-btn wp-mail-smtp-btn-link" data-control="send_test_email">%2$s</a>',
 						esc_url( $test_tab_url ),
 						esc_html__( 'Send Test Email', 'wp-mail-smtp' )
 					),
@@ -389,7 +398,7 @@ class EmailSendingErrors {
 				$actions = [
 					$this->build_error_log_toggle_button( $record ),
 					sprintf(
-						'<a href="%1$s" class="wp-mail-smtp-btn wp-mail-smtp-btn-link">%2$s</a>',
+						'<a href="%1$s" class="wp-mail-smtp-btn wp-mail-smtp-btn-link" data-control="send_test_email">%2$s</a>',
 						esc_url( $test_tab_url ),
 						esc_html__( 'Send Test Email', 'wp-mail-smtp' )
 					),
@@ -440,16 +449,20 @@ class EmailSendingErrors {
 
 		$allowed_tags = [
 			'a'      => [
-				'href'   => [],
-				'rel'    => [],
-				'target' => [],
-				'class'  => [],
+				'href'          => [],
+				'rel'           => [],
+				'target'        => [],
+				'class'         => [],
+				'data-control'  => [],
+				'data-prop-doc' => [],
 			],
 			'button' => [
 				'type'            => [],
 				'class'           => [],
 				'data-show-label' => [],
 				'data-hide-label' => [],
+				'data-control'    => [],
+				'aria-expanded'   => [],
 			],
 			'span'   => [
 				'class' => [],
@@ -481,7 +494,7 @@ class EmailSendingErrors {
 		}
 
 		return sprintf(
-			'<button type="button" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-light-grey wpms-email-sending-errors-banner__error-log-toggle" data-show-label="%1$s" data-hide-label="%2$s">%1$s</button>',
+			'<button type="button" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-light-grey wpms-email-sending-errors-banner__error-log-toggle" aria-expanded="false" data-control="expand_error_log" data-show-label="%1$s" data-hide-label="%2$s">%1$s</button>',
 			esc_attr__( 'View Error Log', 'wp-mail-smtp' ),
 			esc_attr__( 'Hide Error Log', 'wp-mail-smtp' )
 		);
@@ -515,7 +528,7 @@ class EmailSendingErrors {
 			'</div>',
 			esc_attr__( 'Copy error log', 'wp-mail-smtp' ),
 			esc_html__( 'Copied!', 'wp-mail-smtp' ),
-			$this->build_error_log( $record ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- build_error_log() returns wp_kses'd markup.
+			wp_kses_post( $this->build_error_log( $record ) )
 		);
 	}
 
@@ -673,7 +686,7 @@ class EmailSendingErrors {
 
 		echo '<ul>';
 		foreach ( $description as $cause ) {
-			echo '<li>' . wp_kses( $cause, $allowed_tags ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<li>' . wp_kses( $cause, $allowed_tags ) . '</li>';
 		}
 		echo '</ul>';
 		echo '</div>';
@@ -695,6 +708,21 @@ class EmailSendingErrors {
 	public function get_local_failure_info( $record ) { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.MaxExceeded,Generic.Metrics.NestingLevel.MaxExceeded -- Pattern-matching switch over a static registry of failure signatures; flattening would scatter the registry.
 
 		$details = [
+			// [any] - Another plugin replaced the WordPress mailer during a test email.
+			[
+				'mailer'      => 'any',
+				'errors'      => [
+					[ TestEmail::MAILER_REPLACED_DEBUG_PREFIX ],
+				],
+				'title'       => esc_html__( 'Another plugin replaced the WordPress mailer.', 'wp-mail-smtp' ),
+				'description' => [
+					esc_html__( 'Another plugin or theme replaced the WordPress mailer while the email was being sent, so it sent the email instead of WP Mail SMTP.', 'wp-mail-smtp' ),
+				],
+				'steps'       => [
+					esc_html__( 'Open the Error Log to see which plugin replaced the mailer, then deactivate it or turn off its own email sending feature.', 'wp-mail-smtp' ),
+					esc_html__( 'Send the test email again.', 'wp-mail-smtp' ),
+				],
+			],
 			// [any] - cURL error 60/77.
 			[
 				'mailer'      => 'any',
@@ -1315,10 +1343,12 @@ class EmailSendingErrors {
 
 		$allowed_tags = [
 			'a'      => [
-				'href'   => [],
-				'rel'    => [],
-				'target' => [],
-				'class'  => [],
+				'href'             => [],
+				'rel'              => [],
+				'target'           => [],
+				'class'            => [],
+				'data-control'     => [],
+				'data-prop-mailer' => [],
 			],
 			'strong' => [],
 			'b'      => [],
@@ -1347,7 +1377,15 @@ class EmailSendingErrors {
 
 		if ( $primary_mailer !== 'sendlayer' && $record_mailer !== 'sendlayer' ) {
 			$bullets[] = wp_kses(
-				__( 'Resolve your email sending issues with <a href="#" class="js-wp-mail-smtp-sendlayer-quick-connect-link wpms:focus:outline-none! wpms:focus:shadow-none!">SendLayer</a>, and send your <strong>first 200 emails for free</strong> with just a few clicks!', 'wp-mail-smtp' ),
+				UI::add_link_attributes(
+					__( 'Resolve your email sending issues with <a href="#" class="js-wp-mail-smtp-sendlayer-quick-connect-link wpms:focus:outline-none! wpms:focus:shadow-none!">SendLayer</a>, and send your <strong>first 200 emails for free</strong> with just a few clicks!', 'wp-mail-smtp' ),
+					[
+						'#' => [
+							'data-control'     => 'authorize_mailer',
+							'data-prop-mailer' => 'sendlayer',
+						],
+					]
+				),
 				$allowed_tags
 			);
 		}
@@ -1364,8 +1402,12 @@ class EmailSendingErrors {
 		if ( $doc_state['state'] !== 'doc_present' ) {
 			if ( wp_mail_smtp()->is_pro() ) {
 				$bullets[] = sprintf(
-					wp_kses( /* translators: %s - WPMailSMTP.com support URL. */
-						__( 'Still stuck? Please log in to your <a href="%s" target="_blank" rel="noopener noreferrer">WP Mail SMTP account</a> and submit a support ticket with the error log.', 'wp-mail-smtp' ),
+					wp_kses(
+						UI::add_link_attributes(
+							/* translators: %s - WPMailSMTP.com support URL. */
+							__( 'Still stuck? Please log in to your <a href="%s" target="_blank" rel="noopener noreferrer">WP Mail SMTP account</a> and submit a support ticket with the error log.', 'wp-mail-smtp' ),
+							[ '%s' => 'contact_support' ]
+						),
 						$allowed_tags
 					),
 					esc_url( wp_mail_smtp()->get_utm_url( 'https://wpmailsmtp.com/account/support/', [ 'medium' => 'email-sending-errors-banner', 'content' => 'submit a support ticket' ] ) ) // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
@@ -1389,7 +1431,7 @@ class EmailSendingErrors {
 		);
 		echo '<ul>';
 		foreach ( $bullets as $bullet ) {
-			echo '<li>' . $bullet . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<li>' . wp_kses( $bullet, $allowed_tags ) . '</li>';
 		}
 		echo '</ul>';
 		echo '</div>';
